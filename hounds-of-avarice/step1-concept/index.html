@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>하운즈 오브 애버리스 — Step 1 세라핀 기준 원화 3안 & G-007 상위 기술 시각 제안서</title>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --card: #121622;
+      --border: #4a3b1e;
+      --gold: #e0ae44;
+      --gold-bright: #ffd86b;
+      --lime: #c0f348;
+      --cyan: #5ce1e6;
+      --text: #ece6d8;
+      --muted: #b5bece;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #192030 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+      padding: 20px 14px 56px;
+    }
+    .wrap { max-width: 1440px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lime);
+      background: rgba(192, 243, 72, 0.12);
+      border: 1px solid rgba(192, 243, 72, 0.5);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: 23px; color: var(--gold-bright); line-height: 1.35; }
+    h2 { margin: 0 0 8px; font-size: 19px; color: var(--gold-bright); }
+    p { margin: 0 0 12px; line-height: 1.6; color: var(--muted); font-size: 14.5px; }
+    .notice {
+      background: #171410;
+      border-left: 4px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 12px 0 6px;
+      font-size: 13.8px;
+      color: #eee4d0;
+      line-height: 1.6;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #2b3346;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid #39435c;
+      margin-top: 10px;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .sim-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      background: #0d1018;
+      border: 1px solid #353f56;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #4a3b1e;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .controls { flex: 1 1 300px; max-width: 520px; }
+    .btn-toggle {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid #52607e;
+      background: #1b2234;
+      color: var(--text);
+      cursor: pointer;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-toggle.active {
+      background: var(--lime);
+      color: #0d1018;
+      border-color: var(--lime);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">ZESTWARD STUDIO OS v4.6.4 · STEP 1 (G-006 기준 원화 & G-007 상위 기술 시각 컨펌)</span>
+      <h1>하운즈 오브 애버리스 — Step 1: 세라핀 고유 기준 원화 3안 & 2D 화풍 통일 하이브리드·모션·노멀맵 제안</h1>
+      <div class="notice">
+        <strong>[현재 미완성/보류 요소 및 단계 범위 안내 — G-004 · G-001 · P-019]</strong><br />
+        • 본 페이지는 본격적인 리깅·셰이더·코드 수정 착수 <strong>이전</strong>에 디렉터님의 기준 원화 선택(G-006)과 상위 기술 설계 승인(G-007)을 받기 위한 <strong>Step 1 시각 제안 자료</strong>입니다.<br />
+        • 현재 본편(<code>v5.2.3</code>) 및 직전 스파이크(<code>v4.6.2</code>) Godot 코드는 <code>0바이트</code> 수정 없이 100% 보존되어 있으며, 디렉터님 컨펌 직후 <strong>Step 2 격리 스파이크(<code>HoundsOfAvarice_CharSpike_Win64_Setup.exe</code>)</strong>로 실제 네이티브 구현·검증됩니다.
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. [G-006] 세라핀 마스터 기준 원화 3안 & 23.5m 제1영지 판석 바닥 시인성·흑백 명도 실측</h2>
+      <p>외형 변경이 <strong>'무기(weapon 단일 소켓)'</strong>에만 집중되므로 본체 디자인의 상징성과 23.5m 쿼터뷰 바닥 분리도를 최우선으로 설계했습니다. (클릭/확대 가능)</p>
+      <img src="./step1_01_master_concepts_3way_2k.webp" alt="세라핀 기준 원화 3안 2K 비교 보드" />
+      <div class="grid3">
+        <div>
+          <p style="margin-top:12px; color:var(--lime); font-weight:700;">시안 1 [추천] — 정통 철관 처형관</p>
+          <img src="./concept_1_iron_crown.webp" alt="시안 1 원본" />
+        </div>
+        <div>
+          <p style="margin-top:12px; color:var(--cyan); font-weight:700;">시안 2 — 백금발 단죄의 발키리 (반망토 개방형)</p>
+          <img src="./concept_2_valkyrie_warden.webp" alt="시안 2 원본" />
+        </div>
+        <div>
+          <p style="margin-top:12px; color:#ffb356; font-weight:700;">시안 3 — 철장부 현상수배 사냥개 (가죽 롱코트형)</p>
+          <img src="./concept_3_hound_reaver.webp" alt="시안 3 원본" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. [G-007] 3층 합성 2D 노멀맵(_norm.png) 실시간 광원 비교 & 대화형 화톳불 체험기</h2>
+      <p>아래 캔버스 위에서 마우스(또는 손가락)를 움직여 화톳불 위치를 바꿔보시고, 인게임 옵션과 동일한 <strong>[2D 입체 광원: 켜기 ON / 끄기 OFF]</strong> 차이를 직접 확인해 보세요. <em>(G-001 고지: 원리 확인용 보조 위젯이며 본 구현은 Step 2 Godot Win64 네이티브 셰이더로 납품됩니다.)</em></p>
+      <div class="sim-box">
+        <canvas id="normCanvas" width="480" height="620"></canvas>
+        <div class="controls">
+          <p style="color:var(--gold-bright); font-weight:700; margin-bottom:8px;">인게임 옵션 미리보기 토글</p>
+          <button id="btnOn" class="btn-toggle active" onclick="setMode('on')">켜기 (ON · 3층 합성 셀 광원)</button>
+          <button id="btnOff" class="btn-toggle" onclick="setMode('off')">끄기 (OFF · 순수 2D 플랫 카툰)</button>
+          <button id="btnNorm" class="btn-toggle" onclick="setMode('norm')">법선 맵(_norm RGB) 보기</button>
+          <p style="margin-top:12px; font-size:13.5px;">
+            • <strong>구형 안면 법선:</strong> 화톳불을 얼굴 어느 각도로 옮겨도 코·입 먹선에 지저분한 얼룩 그림자가 지지 않습니다.<br/>
+            • <strong>2평면 각면 대검 & 금박 양각:</strong> 우측 광재 대검의 중앙 능선을 기준으로 금속 셀 하이라이트가 날카롭게 갈라집니다.
+          </p>
+        </div>
+      </div>
+      <img src="./step1_02_normal_map_3layer_and_option_2k.webp" alt="3층 합성 2D 노멀맵 및 인게임 옵션 2K 설계도" />
+    </section>
+
+    <section class="card">
+      <h2>3. [G-007] 100% 2D 카툰 화풍 통일 하이브리드(F-Bake + MultiMesh) & 모션 7중 교정 스택</h2>
+      <p>3D 프리렌더(D+) 몬스터 혼용을 폐기하고, 일반 몬스터도 100% 동일한 2D 카툰 리깅을 오프라인 BC7 알베도+노멀 시트로 베이크해 비주얼 이질감 0%와 25마리 ~24 DrawCalls 최적화를 동시에 달성합니다.</p>
+      <img src="./step1_03_hybrid_fbake_and_7stack_motion_2k.webp" alt="하이브리드 F-Bake 및 7중 모션 교정 아키텍처" />
+      <p style="margin-top:14px; color:#ffb356; font-weight:700;">방식 F v2 극단 액션 교체 원화(Keyframe Sprite Swap) 4컷 시안 원본</p>
+      <img src="./concept_action_keyframe_swaps.webp" alt="극단 액션 스왑 4컷 시안" />
+    </section>
+  </div>
+
+  <script>
+    const cv = document.getElementById('normCanvas');
+    const ctx = cv.getContext('2d');
+    let mode = 'on';
+    let lx = 95, ly = 190;
+    let albData = null, normData = null, maskData = null;
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById('btnOn').classList.toggle('active', m === 'on');
+      document.getElementById('btnOff').classList.toggle('active', m === 'off');
+      document.getElementById('btnNorm').classList.toggle('active', m === 'norm');
+      render();
+    }
+
+    function loadImgData(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const off = document.createElement('canvas');
+          off.width = cv.width; off.height = cv.height;
+          const octx = off.getContext('2d');
+          octx.drawImage(img, 0, 0, cv.width, cv.height);
+          resolve(octx.getImageData(0, 0, cv.width, cv.height).data);
+        };
+        img.src = src;
+      });
+    }
+
+    Promise.all([
+      loadImgData('./live_demo_albedo.webp'),
+      loadImgData('./live_demo_normal.webp'),
+      loadImgData('./live_demo_mask.webp')
+    ]).then(([a, n, m]) => {
+      albData = a; normData = n; maskData = m;
+      render();
+    });
+
+    function updateLight(clientX, clientY) {
+      const r = cv.getBoundingClientRect();
+      lx = (clientX - r.left) * (cv.width / r.width);
+      ly = (clientY - r.top) * (cv.height / r.height);
+      render();
+    }
+    cv.addEventListener('mousemove', (e) => updateLight(e.clientX, e.clientY));
+    cv.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        updateLight(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    function render() {
+      if (!albData) return;
+      const w = cv.width, h = cv.height;
+      const out = ctx.createImageData(w, h);
+      const od = out.data;
+      const kmx = 0.27, kmy = 0.66, kmz = 0.70;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const a = albData[i + 3] / 255.0;
+          const dx = lx - x, dy = ly - y;
+          const dist2 = dx * dx + dy * dy;
+          const bgGlow = Math.exp(-dist2 / (2.0 * 165.0 * 165.0));
+          const bgr = 19 + bgGlow * 72, bgg = 23 + bgGlow * 40, bgb = 34 + bgGlow * 10;
+
+          if (a < 0.05) {
+            od[i] = bgr; od[i+1] = bgg; od[i+2] = bgb; od[i+3] = 255;
+            continue;
+          }
+          if (mode === 'norm') {
+            od[i]   = bgr * (1 - a) + normData[i] * a;
+            od[i+1] = bgg * (1 - a) + normData[i+1] * a;
+            od[i+2] = bgb * (1 - a) + normData[i+2] * a;
+            od[i+3] = 255;
+            continue;
+          }
+          const ar = albData[i] / 255.0, ag = albData[i+1] / 255.0, ab = albData[i+2] / 255.0;
+          const isGold = maskData[i+1] / 255.0;
+          if (mode === 'off') {
+            const rr = Math.min(1, ar * 1.02 + isGold * 0.16);
+            const rg = Math.min(1, ag * 1.02 + isGold * 0.10);
+            const rb = Math.min(1, ab * 1.02 + isGold * 0.02);
+            od[i] = bgr * (1 - a) + rr * 255 * a;
+            od[i+1] = bgg * (1 - a) + rg * 255 * a;
+            od[i+2] = bgb * (1 - a) + rb * 255 * a;
+            od[i+3] = 255;
+            continue;
+          }
+          const nx = normData[i] / 127.5 - 1.0;
+          const ny = normData[i+1] / 127.5 - 1.0;
+          const nz = normData[i+2] / 127.5 - 1.0;
+          const isMetal = maskData[i] / 255.0;
+          const nonInk = maskData[i+2] / 255.0;
+          const isSkin = maskData[i+3] / 255.0;
+
+          const invL = 1.0 / Math.sqrt(dist2 + 195.0 * 195.0);
+          const fx = dx * invL, fy = -dy * invL, fz = 195.0 * invL;
+          const atten = Math.min(1.0, 340.0 / Math.sqrt(dist2 + 9000.0));
+
+          const ndotm = (nx * kmx + ny * kmy + nz * kmz) * 0.5 + 0.5;
+          const bMid = ndotm > 0.44 ? 1.0 : 0.0;
+          const bHi = ndotm > 0.67 ? 1.0 : 0.0;
+          const cel = 0.72 + 0.24 * bMid + 0.18 * bHi * (1.0 - isSkin * 0.65);
+
+          const ndotf = Math.max(0.0, nx * fx + ny * fy + nz * fz);
+          const fireBand = (ndotf * atten) > 0.34 ? 1.0 : ((ndotf * atten) > 0.18 ? 0.45 : 0.0);
+          const hx = fx, hy = fy, hz = fz + 1.0;
+          const hlen = Math.sqrt(hx*hx + hy*hy + hz*hz);
+          const ndoth = Math.max(0.0, (nx*hx + ny*hy + nz*hz) / hlen);
+          const spec = (ndoth > 0.945 ? 1.0 : 0.0) * isMetal * (1.0 - isSkin) * atten;
+
+          let lr = ar * cel + fireBand * 0.38 * (0.4 + 0.6 * isMetal) + spec * 0.32 + isGold * 0.45;
+          let lg = ag * cel + fireBand * 0.21 * (0.4 + 0.6 * isMetal) + spec * 0.26 + isGold * 0.28;
+          let lb = ab * cel + fireBand * 0.05 + spec * 0.22 + isGold * 0.04;
+
+          lr = ar * 0.90 * (1.0 - nonInk) + Math.min(1.0, lr) * nonInk;
+          lg = ag * 0.90 * (1.0 - nonInk) + Math.min(1.0, lg) * nonInk;
+          lb = ab * 0.90 * (1.0 - nonInk) + Math.min(1.0, lb) * nonInk;
+
+          od[i]   = bgr * (1 - a) + lr * 255 * a;
+          od[i+1] = bgg * (1 - a) + lg * 255 * a;
+          od[i+2] = bgb * (1 - a) + lb * 255 * a;
+          od[i+3] = 255;
+        }
+      }
+      ctx.putImageData(out, 0, 0);
+      ctx.beginPath();
+      ctx.arc(lx, ly, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffb356';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#fff3d1';
+      ctx.stroke();
+    }
+  </script>
+</body>
+</html>
