@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>하운즈 오브 애버리스 — 방식 F(2.5D 셀 셰이딩) vs 정석 D+ v2(슬림 프리렌더) 상용 비교 스파이크</title>
+  <title>하운즈 오브 애버리스 — Step 2 방식 F 완전체 v2 · 이원화 매체 · H-1+ MultiMesh · 3층 노멀맵 ON/OFF 실기 검증</title>
   <style>
     :root {
       --bg: #080a0f;
@@ -96,52 +96,47 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <span class="badge">ZESTWARD STUDIO OS v4.6.2 · CANDIDATE F (2.5D CEL) vs CANDIDATE D+ v2 SPIKE</span>
-      <h1>하운즈 오브 애버리스 — 방식 F (2.5D 다관절 원화 + 실시간 3D 법선 셀 셰이딩) vs 정석 D+ v2 (슬림 발키리 3D→2D 프리렌더) 상용 비교</h1>
+      <span class="badge">ZESTWARD STUDIO OS v4.6.4 · ADR-0022 STEP 2 COMPLETE VERIFICATION</span>
+      <h1>하운즈 오브 애버리스 — [Step 2] 세라핀 시안 1(방식 F 완전체 v2) · 유화 초상 이원화 · H-1+ MultiMesh · 3층 노멀맵 ON/OFF 실기 검증</h1>
       <div class="notice">
-        <strong>⚠️ 격리 스파이크 검증 및 미완성 범위 고지 (G-004 · P-019):</strong><br />
-        본 빌드는 본편 게임(v5.2.3)을 0바이트도 수정하지 않고 격리 씬(<code>res://lookdev/char_pipeline_spike.tscn</code>)에서 세라핀 1종 기준으로 <strong>① 방식 F: 2.5D 고딕 발키리 다관절 일러스트 + 2.5D 입체 법선(_norm) 기반 실시간 3단 셀 셰이딩(262 tris · 약 4.2 MiB VRAM · 2단 무릎/팔꿈치 굴절 · 스프링 망토/장발)</strong>과 <strong>② 정석 D+ v2: 양동이 후드 제거 장발·오픈 5첨탑 철관·슬림 흉갑 성형 3D→2D 프리렌더(4 tris · BC7 43.7 MiB · 608프레임)</strong>를 직접 비교 체험하기 위한 설치파일입니다. 디렉터 최종 선택 후 본편 캐릭터·몬스터 양산에 착수합니다.
+        <strong>⚠️ 현재 프로토타입/미완성 요소 및 이번 단계 평가 범위 고지 (G-004 · P-019):</strong><br />
+        본 빌드는 본편 게임(<code>v5.2.3</code>, <code>192/192</code> 테스트 무수정 보존)을 단 1바이트도 건드리지 않고 격리된 <code>res://lookdev/char_pipeline_spike.tscn</code>에서 디렉터께서 확정하신 <strong>① 시안 1(벨가드 정통 철관 처형관 · 12대 조형 상징 고정) + 이원화 매체 법칙(인게임=2D 다크 그래픽 노블 카툰 / HUD 초상·키아트=만화선 없는 사실적 다크 판타지 유화)</strong>, <strong>② 권장 H-1+ 하이브리드(방식 F v2 영웅 5원화·액션 스왑·단일 <code>weapon</code> 소켓 3종 실시간 교체 + 광재 철갑 사냥개 25마리 <code>F-Bake MultiMesh</code> 몸체 1-DC + 그림자 1-DC)</strong>, <strong>③ 3층 합성 2D 노멀맵 및 인게임 <code>[켜기 ON / 끄기 OFF]</code> 실시간 옵션</strong>을 검증하기 위한 <strong>Step 2 실기 설치파일</strong>입니다. 검토 후 승인 주시면 즉시 <strong>Step 3(본편 v5.3 정식 통합)</strong>에 착수합니다.
       </div>
       <div class="cta-row">
-        <a class="btn-primary" href="./HoundsOfAvarice_CharSpike_Win64_Setup.exe" download>⬇ HoundsOfAvarice_CharSpike_Win64_Setup.exe 다운로드 (84.20 MB · 방식 F vs 정석 D+ v2 비교 뷰어)</a>
-        <a class="btn-secondary" href="../download/">🛡 본편(v5.2.3) 설치파일 페이지로 이동</a>
+        <a class="btn-primary" href="./HoundsOfAvarice_CharSpike_Win64_Setup.exe" download>⬇ HoundsOfAvarice_CharSpike_Win64_Setup.exe 다운로드 (91.90 MB · Step 2 방식 F v2 &amp; H-1+ 실기 뷰어)</a>
+        <a class="btn-secondary" href="../step1-concept/">🎨 Step 1 기준 원화 3안 갤러리</a>
+        <a class="btn-secondary" href="../download/">🛡 본편(v5.2.3) 설치파일 페이지</a>
       </div>
       <p style="margin-bottom:8px; font-size:12.5px; color:#a9a294;">
-        <strong>SHA-256:</strong> <code>bd90b643d826b627f1a28eaf25474ebfb25700d23379815c8180738c80906f4a</code> (미서명 테스트 빌드이므로 SmartScreen 창 노출 시 <strong>[추가 정보] → [실행]</strong> 선택 · <code>Run_Compatibility_OpenGL3.bat</code> 내장)
+        <strong>SHA-256:</strong> <code>199fbd1a27cde460fef792f2e133f2c46fe0153ee5cb7195c17580bfcd883eb9</code> (미서명 테스트 빌드이므로 SmartScreen 노출 시 <strong>[추가 정보] → [실행]</strong> 선택 · <code>Run_Compatibility_OpenGL3.bat</code> 내장)
       </p>
       <p style="margin-bottom:0; font-size:13px;">
-        <strong>스파이크 뷰어 조작:</strong> 마우스 좌클릭/드래그(360° 이동·근접 자동 참격) · <code>Q</code>(비대칭 채찍 참격 + 150° 전방 사쿠가 검기) · <code>Space</code>(전술 회피 캔슬 + 발목 먹연기) · <code>[검수 전용 키: W=피격 반응 · E=사망/복귀]</code> · 상단 버튼으로 <strong>[① 아레나: 방식 F (2.5D 셀 셰이딩) / ② 아레나: 정석 D+ v2 (슬림 프리렌더) / ③ 4자 동시 비교 / ④ 25인 부하 실측 / ⑤ 방식 E 단독]</strong> 실시간 전환 가능.
+        <strong>스파이크 뷰어 실시간 검수 기능:</strong> 마우스 좌클릭/드래그(360° 이동·근접 자동 참격) · <code>Q</code>(수동 참격 + 150° 검기) · <code>Space</code>(회피 도약 스왑 + 먹연기) · <code>W</code>(피격 플래시) · <code>E</code>(처형관 굴복 사망 스왑) · 상단 버튼으로 <strong>[● 2D 입체 광원(노멀맵): 켜기 ON / 끄기 OFF]</strong>, <strong>[무기 ① 단조 처형 대검 / ② 황금 광재 대검 / ③ 적철 분쇄 대검]</strong>, <strong>[① 실전 아레나 / ② H-1+ 사냥개 25마리 MultiMesh 물량전 / ③ 노멀맵 ON vs OFF 1:1 동시 대조 / ④ 역대 4방식 대조]</strong> 즉시 전환.
       </p>
     </header>
 
     <section class="card">
-      <h2>1. 인게임 2K(2560×1440 · 실제 플레이 23.5m 배율) 4자 동시 실측 대조</h2>
-      <p>① 구형 2D 파츠 vs ② 방식 F: 2.5D 다관절 원화 + 실시간 3D 법선 셀 셰이딩(262 tris · 약 4.2 MiB) vs ③ 정석 D+ v2: 슬림 발키리 프리렌더(4 tris · BC7 43.7 MiB) vs ④ 방식 E v2: 실시간 3D</p>
-      <img src="./v46_spike_01_ingame_2k_3way.webp" alt="인게임 2K 4자 동시 비교" />
+      <h2>1. 실기 2K(2560×1440 · 23.5m 플레이 배율) 실전 아레나 &amp; 이원화 매체 법칙(카툰 인게임 × 사실적 유화 초상/키아트)</h2>
+      <p>상단: 시안 1(방식 F 완전체 v2) + H-1+ 광재 철갑 사냥개(2D 카툰 화풍 100% 통일) + 사실적 유화 초상 HUD | 하단: 인게임 카툰 정본 vs 초상화·키아트 사실적 유화 정본(12대 상징 1:1 일치)</p>
+      <img src="./v464_step2_01_arena_and_dual_medium_2k.webp" alt="Step 2 실전 아레나 및 이원화 매체 검증" />
     </section>
 
     <section class="card">
-      <h2>2. 근접 1:1 정면 승부(11.2m) · 3.6배 초근접 조형 대조 · PR-5 사쿠가 참격 대조</h2>
-      <p>상단: 방식 F vs 정석 D+ v2 정면 승부 | 하단 좌: 3.6배 확대 방식 F(2D 원화 비례·3단 냉연 강철 셀·금속 하이라이트) | 하단 중: 3.6배 확대 정석 D+ v2(후드 제거 장발·오픈 철관·슬림 흉갑) | 하단 우: PR-5 실전 참격 대조</p>
-      <img src="./v46_spike_02_closeup_guard_vs_slash.webp" alt="근접 1:1 및 3.6배 확대 대조" />
+      <h2>2. 3층 합성 2D 노멀맵 [켜기 ON vs 끄기 OFF] 1:1 실기 대조 &amp; '무기'(weapon) 단일 소켓 3종 실시간 교체</h2>
+      <p>상단: 동일 광원 아래 노멀맵 ON(구형 안면·갑주 베벨·대검 이중 능선·화톳불 동적 림) vs OFF(평면 카툰 경량 모드) 1:1 및 3.5배 확대 대조 | 하단: 단조 처형 대검 · 황금 광재 대검(정측면 질주) · 적철 결정 대검(액션 스왑 코일링 소켓 자동 결합!)</p>
+      <img src="./v464_step2_02_normal_on_off_and_3weapons_2k.webp" alt="2D 노멀맵 ON/OFF 대조 및 3종 무기 실시간 교체" />
     </section>
 
     <section class="card">
-      <h2>3. 8방향 턴어라운드 정면 비교 — 방식 F(상단) vs 정석 D+ v2(하단)</h2>
-      <p>상단 방식 F: 전면 3/4 + 배면 3/4 시트 전환 및 무반전 법선 3D 셀 조명 반응 | 하단 정석 D+ v2: 8방향 전 각도 실제 3D 투영 원근 단축(발 접지 오차 0.00mm)</p>
-      <img src="./v46_spike_03_8dir_turnaround_sheet.webp" alt="8방향 턴어라운드 정면 비교" />
+      <h2>3. 5원화 기반 8방향 턴어라운드(전용 정측면 E·W 포함) &amp; 7중 모션 교정·극단 액션 스왑 8포즈 시트</h2>
+      <p>상단: 전면3/4(S·SE·SW) + 전용 정측면(E·W: 게걸음 원천 해소) + 배면3/4(N·NE·NW) 무반전 법선 턴어라운드 | 하단: D+ 골반/접지 커브 + 2프레임 임팩트 스냅 + 코일링·회피·처형관 굴복 사망 액션 스왑(장착 무기 실시간 연동)</p>
+      <img src="./v464_step2_03_8dir_5view_and_6motion_swaps_2k.webp" alt="8방향 5원화 턴어라운드 및 6모션 액션 스왑 시트" />
     </section>
 
     <section class="card">
-      <h2>4. 6대 모션 탄성 비교(방식 F vs 정석 D+ v2) &amp; 25인 동시 물량전 부하 실측</h2>
-      <p>상단 방식 F(2단 무릎/팔꿈치 굴절 · 하체 압축 예비 → 2프레임 채찍 참격 → 잔심 탄성 · 스프링 망토/장발) | 중단 정석 D+ v2 | 하단 25인 동시 물량전(정석 D+ v2: 100 tris · DC 169 vs 방식 F: 6,550 tris · DC 398)</p>
-      <img src="./v46_spike_04_6motion_contact_sheet.webp" alt="6대 모션 및 25인 부하 실측 비교" />
-    </section>
-
-    <section class="card">
-      <h2>5. 내부 파이프라인 해부 — 방식 F 입체 법선(_norm)·재질 마스크 vs 정석 D+ v2 BC7 아틀라스(43.7 MiB)</h2>
-      <p>좌: 방식 F 2.5D 원화 알베도 · 입체 법선(구형 안면·베벨 돔·검 능선) · 재질 마스크(약 4.2 MiB · 부위별 장비 즉시 교체 가능) | 우: 정석 D+ v2 608컷 BC7 아틀라스(769.5 MiB → 43.7 MiB) &amp; 공유 2D 사쿠가 FX 시트</p>
-      <img src="./v46_spike_05_prerender_atlas_sample.webp" alt="방식 F 법선/마스크 및 정석 D+ v2 BC7 아틀라스" />
+      <h2>4. 권장 H-1+ 물량전 부하 실측 (세라핀 + 광재 사냥개 25마리 MultiMesh 1-DC) &amp; 내부 3층 법선/시트 해부</h2>
+      <p>상단: 세라핀(410 tris) + 광재 사냥개 25마리(몸체 MultiMesh 1-DC + 그림자 MultiMesh 1-DC = 합산 100 tris · BC7 8.0 MiB · 3D 전장 총 40 DC / 검수 UI 포함 219 DC) | 하단: 구형 안면 법선(코/입 먹선 요철 0%) 및 사냥개 F-Bake 32컷 BC7 시트</p>
+      <img src="./v464_step2_04_h1plus_25hounds_and_fbake_atlas_2k.webp" alt="H-1+ 25마리 MultiMesh 물량전 및 3층 법선 해부" />
     </section>
   </div>
 </body>
