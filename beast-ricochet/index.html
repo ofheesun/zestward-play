@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몬스터 리코셰 (Beast Ricochet) v0.1.0 — 실행 캡처 갤러리 & 플레이</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f131c; color: #f4f7fc; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.5; padding: 24px 16px 60px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .notice { background: #1a2130; border: 1px solid #b8802e; border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; font-size: 14px; color: #dbe5f5; }
+  .notice strong { color: #ffd147; }
+  h1 { font-size: 28px; color: #ffd147; margin-bottom: 6px; }
+  .sub { color: #2ee6c5; font-size: 15px; margin-bottom: 18px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 20px; border-radius: 10px; }
+  .btn-win { background: #d89b3c; color: #0e121a; border: 2px solid #ffd147; }
+  .btn-web { background: #1f2a3d; color: #f4f7fc; border: 2px solid #2ee6c5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .card { background: #151a24; border: 1px solid #36455c; border-radius: 12px; overflow: hidden; }
+  .card img { width: 100%; height: auto; display: block; background: #0b0e15; }
+  .card .cap { padding: 10px 14px; font-size: 13px; color: #9fb0c9; }
+  .card .cap b { color: #f4f7fc; display: block; margin-bottom: 2px; font-size: 14px; }
+  h2 { font-size: 19px; color: #e5b45b; margin: 26px 0 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>몬스터 리코셰 (Beast Ricochet) · v0.1.0 Vertical Slice</h1>
+  <p class="sub">A+B 하이브리드 확정 시안 계승 · 슬링샷 핀볼 연쇄 충돌 × 실시간 ★3 합체 진화 RPG (Godot 4.7.2)</p>
+
+  <div class="notice">
+    <strong>[프로토타입 / 미완성 요소 안내 (G-004)]</strong> 본 빌드는 4스테이지 레이드 + 12종 몬스터 진화 + 6종 전술 유물 + 무손실 48kHz WAV 효과음 10종을 담은 <b>Phase 05 Vertical Slice (v0.1.0)</b>입니다. Suno 전용 BGM 트랙, 다회차 영구 도감 세이브, 구슬 내부 다프레임 숨쉬기 모션은 디렉터 <code>LOCKED</code> 승인 후 <code>Phase 06</code>에서 확장됩니다. 최고 그래픽·오디오 품질은 <b>Windows 64-bit 네이티브 설치파일</b> 기준으로 검증해 주세요.
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn-win" href="https://drive.google.com/file/d/1pxvIxg8oDXQjQzeBMQYeTOeT17259mbG/view?usp=drivesdk" target="_blank" rel="noopener">💻 Windows 64-bit 설치파일 다운로드 (BeastRicochet_v0.1.0_Win64_Setup.exe · 36.4MB)</a>
+    <a class="btn btn-web" href="play/">🎮 브라우저 보조 플레이어블 열기 (Godot 4.7.2 WebGL2)</a>
+  </div>
+
+  <h2>실제 Godot 4.7.2 OpenGL3 1920×1080 실행 캡처 (한국어 · Dual-Native KO)</h2>
+  <div class="grid">
+    <div class="card"><img src="gallery/ko_02_aim_fusion_preview.webp" alt="KO Aim Preview"><div class="cap"><b>① 결정론적 반사 조준 & ★3 합체 예고</b>0.00px 일치 반사 예고선 · 예상 피해(-169) · 충전 아군 황금 합체 링 점등</div></div>
+    <div class="card"><img src="gallery/ko_03_fusion_crash_impact.webp" alt="KO Fusion Crash"><div class="cap"><b>② 아군 충돌 즉시 ★3 합체 진화 컷인</b>불꽃 도마뱀 + 강철 거북 충돌 즉시 ★3 용암 중장갑 거룡 변신</div></div>
+    <div class="card"><img src="gallery/ko_04_stage4_raid_action.webp" alt="KO Stage 4"><div class="cap"><b>③ 4투기장 빙하 중장갑 기룡 & x2 복제문</b>3부위 파괴 장갑 · x2 복제 게이트 · 프리즘 알 가방 비행 착탄</div></div>
+    <div class="card"><img src="gallery/ko_05_hatchery_evolution.webp" alt="KO Hatchery"><div class="cap"><b>④ 몬스터 부화장 & 전술 유물 드래프트</b>보스 부위 파괴 알로 ★1→★2→★3 진화 및 유물 장착</div></div>
+    <div class="card"><img src="gallery/ko_06_beast_codex.webp" alt="KO Codex"><div class="cap"><b>⑤ 몬스터 진화 도감 (전 12종)</b>4대 원소 계보 및 주행 타입(반사/파쇄/관통/분열) 한눈에 확인</div></div>
+    <div class="card"><img src="gallery/ko_01_title_screen.webp" alt="KO Title"><div class="cap"><b>⑥ 타이틀 & 3초 핵심 전술 가이드</b>줄글 팝업 없는 직관 3카드 구성 · 한/영 즉시 전환</div></div>
+  </div>
+
+  <h2>Global English Captures (Dual-Native EN)</h2>
+  <div class="grid">
+    <div class="card"><img src="gallery/en_02_aim_fusion_preview.webp" alt="EN Aim Preview"><div class="cap"><b>1. Deterministic Aim & ★3 Fusion Preview</b>Exact bounce ray, Damage Preview (-169), and charged ally ring</div></div>
+    <div class="card"><img src="gallery/en_03_fusion_crash_impact.webp" alt="EN Fusion Crash"><div class="cap"><b>2. Mid-Shot ★3 Fusion Crash Cut-In</b>Instant transformation into ★3 Molten Mecha-Dragon</div></div>
+    <div class="card"><img src="gallery/en_05_hatchery_evolution.webp" alt="EN Hatchery"><div class="cap"><b>3. Beast Hatchery & Tactical Relic Draft</b>Crack boss eggs to evolve ★1→★2→★3 between arenas</div></div>
+  </div>
+</div>
+</body>
+</html>
