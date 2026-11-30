@@ -3,38 +3,50 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>HoA v1.5.0 — Flow 레퍼런스 스타일라이즈드 3D &amp; 포물선 도륙 액션 통합 빌드</title>
+<title>HoA v1.5.1 — 양손 대검 템포 보정 · 3D 조형 보강 &amp; 5대 독자 개성 화풍 시안</title>
 <style>
   body { margin:0; background:#0F1115; color:#F6F8FA; font-family:system-ui,-apple-system,sans-serif; padding:20px; }
-  .wrap { max-width:1100px; margin:0 auto; }
+  .wrap { max-width:1120px; margin:0 auto; }
   .notice { background:#1B2029; border-left:4px solid #F6C453; padding:14px 16px; border-radius:6px; margin-bottom:18px; font-size:14px; line-height:1.65; }
   .cta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
   .cta a { background:#C0F348; color:#0F1115; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:6px; font-size:14px; }
   .cta a.sub { background:#252C38; color:#F6F8FA; border:1px solid #4A5568; }
   h1 { font-size:22px; color:#F6C453; margin:0 0 12px; }
-  .card { background:#161A22; border:1px solid #2C3442; border-radius:8px; padding:14px; margin-bottom:18px; }
-  .card h2 { font-size:15px; margin:0 0 10px; color:#E2E8F0; }
+  h2.sec { font-size:18px; color:#C0F348; margin:26px 0 12px; border-bottom:1px solid #2C3442; padding-bottom:6px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:16px; }
+  .card { background:#161A22; border:1px solid #2C3442; border-radius:8px; padding:14px; margin-bottom:16px; }
+  .card h3 { font-size:15px; margin:0 0 8px; color:#F6C453; }
+  .card p { font-size:13px; margin:0 0 10px; color:#CBD5E1; line-height:1.55; }
   .card img { width:100%; height:auto; border-radius:6px; display:block; border:1px solid #0A0D14; }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>HoA v1.5.0 — Google Flow 레퍼런스 3종 역설계 · 스타일라이즈드 셀-맷캡 3D &amp; 도륙 액션</h1>
+    <h1>HoA v1.5.1 — 양손 대검 템포 보정 · 3D 디테일 보강 &amp; 5대 독자 개성 화풍 시안</h1>
     <div class="notice">
-      <strong>[현재 프로토타입/미완성 요소 및 이번 단계 평가 범위 (G-004)]</strong><br/>
-      • <strong>이번 <code>v1.5.0</code> 검토 확정 대상(<code>CONTROLLED</code>):</strong> ① Google Flow 3대 레퍼런스 영상 기반 <strong>단일 상용 스타일라이즈드 셀·맷캡 3D(<code>65</code>본 <code>UAL1_v3 + UAL2</code> 60fps 대검 4연격 + <code>SpringBoneSimulator3D</code> 망토/은발 물리 + <code>1.92m</code> 대검)</strong>, ② <strong><code>Q</code> 3D 포물선 도약 지반 파쇄·<code>W</code> 황금 룬 처형진·적군 3D 포물선 에어본/협곡 추락 래그돌 + 보스 차원 균열 관문</strong>, ③ <strong>마우스 우클릭(RMB) <code>360°</code> 화면 회전 + 시점 일치형 회전 미니맵(<code>N</code> 클릭 복귀)</strong>.<br/>
-      • <strong>미완성/차기 단계 보류(<code>Backlog</code> / <code>G-006</code>):</strong> 차기 기본 클래스 2인(베른·알드릭 — 원화 선컨펌 후 리깅), 부위별 착용 장비 실시간 3D 외형 교체(Paperdoll), Suno BGM 멀티트랙 연동, 초근접 클로즈업용 손가락 개별 관절 세분화.
+      <strong>[현재 프로토타입/미완성 요소 및 이번 단계 평가 범위 (G-004 · G-006)]</strong><br/>
+      • <strong>이번 <code>v1.5.1</code> 즉시 반영 완료:</strong> ① 과속(<code>3.5x</code> 빨리감기) 제거 → <strong>묵직한 양손 대검 4연격(<code>0.45~0.66s</code>, <code>6.35m/s</code> 보폭, 도신 정점 <code>95ms</code> 타격 동기화, <code>0.42s</code> 포물선 도약, 적 속도 <code>-22%</code>)</strong>, ② <strong>3재질 혈조·금선 대검, 가르마 앞머리·안면 단차 제거, 전 캐릭터·몬스터 3D 완갑·무릎 폴린 각반·현무암 판석 파편</strong>.<br/>
+      • <strong>이번 단계 선택 요청(<code>G-006</code>):</strong> 매끈한 저폴리곤 마네킹의 <strong>"프로토타입·어설픈 3D 느낌"</strong>을 예술적 양식미로 완전히 덮을 <strong>하단 5가지 독자 화풍 시안(1~5안)</strong> 중 선호 노선을 선택해 주시면 60fps 모션을 유지한 채 본편에 즉시 통합합니다.
     </div>
     <div class="cta">
-      <a href="downloads/HoA_v1.5.0_Win64_Setup.exe">Windows 64-bit 설치파일 다운로드 (HoA_v1.5.0_Win64_Setup.exe)</a>
-      <a class="sub" href="play/index.html">브라우저 WebGL2 보조 프리뷰 즉시 실행</a>
+      <a href="downloads/HoA_v1.5.1_Win64_Setup.exe">Windows 64-bit 설치파일 다운로드 (HoA_v1.5.1_Win64_Setup.exe)</a>
+      <a class="sub" href="play/index.html">브라우저 WebGL2 보조 프리뷰 즉시 실행 (v1.5.1)</a>
     </div>
-    <section class="card"><h2>1. 전 캐릭터·몬스터 근접 조형 &amp; 파지 검수 (1.92m 대검 · 발키리 대칭 돔 견갑 · 전방 창/방패 · 수평 쇠뇌 · 용암뿔 대군주 &amp; 균열 관문)</h2><img src="preview/01_v15_lineup_close_turnaround.webp" alt="01_v15_lineup_close_turnaround" loading="lazy" /></section>
-    <section class="card"><h2>2. [Flow 영상 1 매칭] 협곡 석교 360° 이중 화염·먹선 대회전 참격 + 황금 처형진 + 밀집 대열 공중 래그돌 비산</h2><img src="preview/02_v15_bridge_spin_cleave_ragdoll.webp" alt="02_v15_bridge_spin_cleave_ragdoll" loading="lazy" /></section>
-    <section class="card"><h2>3. [Flow 영상 2 매칭] Q 3D 포물선 도약 내려찍기 + 방사형 지반 균열 &amp; 암석 파편 비산 + 전진 대검 손맛</h2><img src="preview/03_v15_parabolic_q_leap_shatter.webp" alt="03_v15_parabolic_q_leap_shatter" loading="lazy" /></section>
-    <section class="card"><h2>4. [Flow 영상 1·3 매칭] 초대형 사냥개의 군주 하콘 + 보랏빛 차원 균열 관문(Boss Rift Portal) + 지반 파쇄 충격파</h2><img src="preview/04_v15_boss_rift_portal_shatter.webp" alt="04_v15_boss_rift_portal_shatter" loading="lazy" /></section>
-    <section class="card"><h2>5. [Flow 영상 2·3 매칭] 냉기 보석 빙결 파쇄 크리스탈 + 등급별 전리품 빛기둥(Loot Beams) &amp; 금화 분수</h2><img src="preview/05_v15_frost_interplay_loot_fountain.webp" alt="05_v15_frost_interplay_loot_fountain" loading="lazy" /></section>
-    <section class="card"><h2>6. 우클릭(RMB) 360° 화면 회전(-125°) + 시선 중심 기둥/자작나무 4×4 디더 투과 + 시점 일치 회전 미니맵 &amp; 화약통 유폭</h2><img src="preview/06_v15_rmb_orbit_los_minimap.webp" alt="06_v15_rmb_orbit_los_minimap" loading="lazy" /></section>
+
+    <h2 class="sec">A. 『어설픈 3D 프로토타입 느낌』을 덮는 5대 독자 개성 화풍 시안 (G-006 선택 대기)</h2>
+    <div class="grid2">
+      <section class="card"><h3>시안 1 (추천 1순위): 칠흑 먹물 키아로스쿠로 &amp; 펜 해칭 그래픽노블</h3><p>Curse of the Dead Gods · Mignola 풍 — 어두운 면 50%를 순수 칠흑 먹물 덩어리와 펜 해칭으로 눌러 로우폴리 관절/단순면을 그림자 속에 감추고 만화 판화 개성을 극대화합니다.</p><img src="preview/style1_heavy_ink_comic.jpg" alt="시안 1" loading="lazy" /></section>
+      <section class="card"><h3>시안 2: 임파스토 유화 브러시 &amp; 쿠와하라 회화 필터</h3><p>Arcane · Disco Elysium 풍 — 방향성 붓결 노멀과 이방성 쿠와하라(Kuwahara) 회화 필터로 매끈한 CG 폴리곤 면을 두꺼운 유화/과슈 물감 터치로 치환합니다.</p><img src="preview/style2_impasto_painterly.jpg" alt="시안 2" loading="lazy" /></section>
+      <section class="card"><h3>시안 3: 수공예 다크 미니어처 피규어 &amp; 틸트시프트 디오라마</h3><p>No Rest for the Wicked · 워해머 도색 피규어 풍 — 얕은 피사계 심도(Tilt-Shift) 보케와 드라이브러시 금속 모서리 마모, 화로 스포트라이트로 단순 조형을 고급 수공예 모형으로 역발상합니다.</p><img src="preview/style3_miniature_diorama.jpg" alt="시안 3" loading="lazy" /></section>
+      <section class="card"><h3>시안 4 (추천 공동 1순위): Dead Cells식 640×360 하이비트 3D 픽셀화 &amp; 디더링</h3><p>Dead Cells · Blasphemous 원리 — 현재의 부드러운 60fps 3D 물리·360° 회전은 100% 그대로 돌리되, 화면을 1px 도트 외곽선 + 32색 팔레트 디더링으로 렌더링해 3D 어설픔을 0%로 증발시킵니다.</p><img src="preview/style4_hibit_3d_pixel.jpg" alt="시안 4" loading="lazy" /></section>
+      <section class="card"><h3>시안 5: 청묵 한지 판화 &amp; 수묵 번짐 + 순금박·진홍 옻칠 강조</h3><p>Sin City × Okami 다크 판화 — 환경은 거친 청묵 한지 질감과 번지는 먹선으로 절제하고, 오직 세라핀의 진홍 망토·대검 혈흔·화로 불꽃만 강렬하게 발광시킵니다.</p><img src="preview/style5_sumie_woodblock.jpg" alt="시안 5" loading="lazy" /></section>
+    </div>
+
+    <h2 class="sec">B. HoA v1.5.1 실기 엔진 캡처 (1920×1080 Native Forward+ · 템포 보정 &amp; 3D 갑주/도신 디테일 패치)</h2>
+    <section class="card"><h3>1. 전 캐릭터·몬스터 근접 조형 (3재질 혈조·금선 1.92m 대검 · 안면 단차 완화 · 가르마 앞머리 · 전 캐릭터 3D 완갑 &amp; 무릎 폴린 각반 · 등가시 · 용광로 늑골)</h3><img src="preview/01_v15_lineup_close_turnaround.webp" alt="01" loading="lazy" /></section>
+    <section class="card"><h3>2. 협곡 석교 360° 이중 화염·먹선 참격 + 황금 처형진 + 절제된 중량감 템포</h3><img src="preview/02_v15_bridge_spin_cleave_ragdoll.webp" alt="02" loading="lazy" /></section>
+    <section class="card"><h3>3. Q 포물선 도약 체공(0.42s) + 다크 현무암 판석 파쇄 비산</h3><img src="preview/03_v15_parabolic_q_leap_shatter.webp" alt="03" loading="lazy" /></section>
+    <section class="card"><h3>4. 초대형 사냥개의 군주 하콘 + 전조 내부 타이밍 채움 링 + 원경 협곡 테이블산 &amp; 차원 균열 관문</h3><img src="preview/04_v15_boss_rift_portal_shatter.webp" alt="04" loading="lazy" /></section>
   </div>
 </body>
 </html>
