@@ -55,7 +55,7 @@
       <section class="card"><h3>[4] 4D 매끈 셀도트 (360p 기반 대각선 계단 보정)</h3><p>360p 도트의 90도 직각 계단 모서리를 서브픽셀 대각선 보정(ScaleFX 원리)으로 깎아 창날과 검기 곡선을 매끈하게 이어 줍니다.</p><img src="preview/04_v17_4d_scalefx_smooth.webp" alt="4D" loading="lazy" /></section>
       <section class="card"><h3>[5] 4E 16색 청회색 도트 (어두운 배경 압축 + 푸른 윤곽 조명)</h3><p>배경을 5단계 어두운 청회색과 화톳불 불빛만으로 조용히 누르고, 캐릭터와 적의 좌상단 역광 외곽에 1픽셀 푸른 윤곽 조명을 세웁니다.</p><img src="preview/05_v17_4e_dark_slate_rim.webp" alt="4E" loading="lazy" /></section>
       <section class="card"><h3>[6] 미니어처 1080p (흐림 효과 제거, 전체 선명도 유지)</h3><p>기존 상하단 인위적 흐림(블러)을 완전히 빼고, 1080p 선명한 해상도에서 폭풍 전야 청회색 돌바닥과 따뜻한 화톳불 조명을 온전히 보여줍니다.</p><img src="preview/06_v17_6_miniature_1080p.webp" alt="6 Miniature" loading="lazy" /></section>
-      <section class="card"><h3>보스 결전장 대표 비교 ([3] 4C 배경 분리 도트)</h3><p>매끈한 1080p 차원 관문과 마법진 위에서 초대형 보스 하콘과 세라핀, 파편이 선명한 360p 도트 스프라이트로 맞붙는 장면입니다.</p><img src="preview/09_v17_boss_4c.webp" alt="Boss 4C" loading="lazy" /></section>
+      <section class="card"><h3>보스 결전장 대표 비교 ([3] 4C 배경 분리 도트)</h3><p>매끈한 1080p 차원 관문과 암석 파편, 마법진 위에서 초대형 보스 하콘과 세라핀이 선명한 360p 도트 스프라이트로 맞붙는 장면입니다.</p><img src="preview/09_v17_boss_4c.webp" alt="Boss 4C" loading="lazy" /></section>
     </div>
 
     <h2 class="sec">C. 1920x1080 Forward+ 동일 장면 프레임 비용 실측표</h2>
@@ -70,12 +70,12 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td class="badge1">1위 (최경량)</td><td class="badge1">[2] 4B 수채 물감 도트</td><td>420p (픽셀 연산 15.1%)</td><td>미사용 (단일 패스)</td><td class="badge1">989.8 ms</td></tr>
-        <tr><td>2위</td><td>[3] 4C 배경 분리 도트</td><td>배경 1080p / 유닛 360p</td><td>640x360 활성</td><td>1,272.6 ms</td></tr>
-        <tr><td>3위 (밸런스 추천)</td><td>[1] 4A 깔끔 면도트 (+ [M] 조명)</td><td>360p (픽셀 연산 11.1%)</td><td>640x360 활성</td><td>1,413.1 ms</td></tr>
-        <tr><td>4위</td><td>[5] 4E 16색 청회색 도트</td><td>360p (픽셀 연산 11.1%)</td><td>640x360 활성</td><td>1,552.9 ms</td></tr>
-        <tr><td>5위</td><td>[6] 미니어처 1080p (무블러)</td><td>1080p 네이티브</td><td>미사용 (단일 패스)</td><td>1,591.0 ms</td></tr>
-        <tr><td>6위 (외장 GPU 권장)</td><td>[4] 4D 매끈 셀도트 (ScaleFX)</td><td>360p + 1080p 9셀 보정</td><td>640x360 활성</td><td>2,018.2 ms</td></tr>
+        <tr><td class="badge1">1위 (최경량)</td><td class="badge1">[2] 4B 수채 물감 도트</td><td>420p (픽셀 연산 15.1%)</td><td>미사용 (단일 패스)</td><td class="badge1">1,085.2 ms</td></tr>
+        <tr><td>2위</td><td>[3] 4C 배경 분리 도트</td><td>배경 1080p / 유닛 360p</td><td>640x360 활성 (하드웨어 Z차폐)</td><td>1,442.8 ms</td></tr>
+        <tr><td>3위 (밸런스 추천)</td><td>[1] 4A 깔끔 면도트 (+ [M] 조명)</td><td>360p (픽셀 연산 11.1%)</td><td>640x360 활성 (하드웨어 Z차폐)</td><td>1,522.9 ms</td></tr>
+        <tr><td>4위</td><td>[5] 4E 16색 청회색 도트</td><td>360p (픽셀 연산 11.1%)</td><td>640x360 활성 (하드웨어 Z차폐)</td><td>1,544.4 ms</td></tr>
+        <tr><td>5위</td><td>[6] 미니어처 1080p (무블러)</td><td>1080p 네이티브</td><td>미사용 (단일 패스)</td><td>1,698.9 ms</td></tr>
+        <tr><td>6위</td><td>[4] 4D 매끈 셀도트 (22탭 이산 ScaleFX)</td><td>360p + 1080p 이산 대각선 보정</td><td>640x360 활성 (하드웨어 Z차폐)</td><td>1,703.8 ms</td></tr>
       </tbody>
     </table>
   </div>
