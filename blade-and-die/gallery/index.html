@@ -3,77 +3,84 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Blade &amp; Die v0.3.0 (A안 상하 대좌형) — Godot 4.7.2 실기 캡처 갤러리</title>
+<title>Blade and Die v0.4.0 (2안 시네마틱 실사 캔들라이트 AgX PBR) 실기 갤러리</title>
 <style>
-  :root { --bg:#100E12; --surface:#1B1618; --border:#C98A3E; --crimson:#D94652; --text:#F2EDE4; --muted:#B5ABA2; --accent:#FFD275; }
+  :root { --bg:#0D0A08; --surface:#18120E; --border:#B38446; --crimson:#CC444B; --text:#F3EAD8; --muted:#B8A894; --accent:#FFD27D; }
   * { box-sizing:border-box; }
-  body { margin:0; padding:20px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; }
-  header { max-width:1240px; margin:0 auto 22px; padding:18px 22px; background:var(--surface); border:2px solid var(--border); border-radius:10px; }
-  h1 { margin:0 0 8px; font-size:23px; color:var(--accent); }
-  .badge { display:inline-block; padding:3px 9px; border-radius:5px; font-size:12px; font-weight:700; margin-right:6px; background:#2D0E15; color:#FF9EA6; border:1px solid var(--crimson); }
-  .notice { margin:8px 0 0; font-size:14px; color:var(--muted); line-height:1.55; }
-  .grid { max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:22px; }
-  .card { margin:0; background:var(--surface); border:1px solid #4A3B32; border-radius:10px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.5); }
-  .card img { display:block; width:100%; height:auto; background:#0B0A0D; }
+  body { margin:0; padding:22px; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; }
+  header { max-width:1380px; margin:0 auto 24px; padding:20px 24px; background:var(--surface); border:2px solid var(--border); border-radius:10px; }
+  h1 { margin:0 0 8px; font-size:24px; color:var(--accent); }
+  .badge { display:inline-block; padding:4px 10px; border-radius:5px; font-size:12px; font-weight:700; margin-right:8px; background:#2A1214; color:#FFA8AE; border:1px solid var(--crimson); }
+  .notice { margin:10px 0 0; font-size:14px; color:var(--muted); line-height:1.55; }
+  .grid { max-width:1380px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:24px; }
+  .card { margin:0; background:var(--surface); border:1px solid #4A382A; border-radius:10px; overflow:hidden; box-shadow:0 10px 28px rgba(0,0,0,0.55); }
+  .card img { display:block; width:100%; height:auto; background:#090706; }
   figcaption { padding:14px 18px; }
-  figcaption h3 { margin:0 0 6px; font-size:17px; color:var(--accent); }
+  figcaption h3 { margin:0 0 6px; font-size:18px; color:var(--accent); }
   figcaption p { margin:0; font-size:14px; color:var(--muted); line-height:1.45; }
 </style>
 </head>
 <body>
 <header>
-  <span class="badge">v0.3.0 · A안 상하 정면 대좌형 적용</span>
-  <h1>《블레이드 &amp; 다이》 (Blade &amp; Die) — Godot 4.7.2 실제 실행 캡처 갤러리</h1>
-  <p class="notice">[프로토타입/Vertical Slice 고지 · G-004] 선택하신 A안(보스 상단 석판 &amp; 붉은 가시 쇠컵 vs 플레이어 하단 황동 단조 탁자 &amp; 황동 건틀릿)을 실제 Godot 4.7.2 엔진에 1:1 구현하여 촬영한 1920×1080 실기 화면입니다. 검토 후 이 레이아웃으로 확정(LOCKED)할지 결정해 주세요.</p>
+  <span class="badge">v0.4.0, 2안 시네마틱 실사 캔들라이트 AgX PBR, 2K 2560x1440</span>
+  <h1>블레이드 앤 다이 (Blade and Die) Godot 4.7.2 Forward+ 실기 캡처 갤러리</h1>
+  <p class="notice">[현재 미완성/보류 범위 및 이번 단계 평가 대상, G-004] 선택하신 2안(시네마틱 실사 캔들라이트 AgX PBR) 기준 시안을 Godot 4.7.2 Forward+ 2K(2560x1440) 네이티브 3D 테이블탑 씬으로 직행 구현한 실기 캡처입니다. Suno 다크 태번 BGM 루프, 보스 두 팔의 실시간 3D 쇠컵 스매시 모션, 승천 난이도 확장은 차기 M3 백로그(EVOLVING)이며, 검토 후 이 화풍과 구도로 확정(LOCKED)할지 확인해 주세요.</p>
 </header>
 <main class="grid">
         <figure class="card">
-          <img src="01_title.webp" alt="01 · 타이틀 화면 (KO · 1920×1080)" loading="lazy"/>
+          <img src="01_title.webp" alt="01. 타이틀 화면 (KO, 2560x1440 2K Forward+ AgX)" loading="lazy"/>
           <figcaption>
-            <h3>01 · 타이틀 화면 (KO · 1920×1080)</h3>
-            <p>상하 정면 대좌형(A안) 테이블탑 다크 판타지 — 보스 석판(상단) vs 내 황동 단조 탁자(하단)</p>
+            <h3>01. 타이틀 화면 (KO, 2560x1440 2K Forward+ AgX)</h3>
+            <p>실시간 3D 캔들라이트 참나무 결투 탁자, 원경 주점 보케 DoF, 반투명 타이틀 스크림</p>
           </figcaption>
         </figure>
         <figure class="card">
-          <img src="02_turn_start_cups.webp" alt="02 · 턴 시작: 보스가 맞은편에서 쥔 붉은 가시 쇠컵 3개 vs 내 황동 건틀릿 & 단조 주사위 (KO)" loading="lazy"/>
+          <img src="02_kardan_inquisitor_cups.webp" alt="02. 2안 기준 원화 1:1 실기 매칭: 철가면 집행관 카르단 대좌 (KO, 2560x1440)" loading="lazy"/>
           <figcaption>
-            <h3>02 · 턴 시작: 보스가 맞은편에서 쥔 붉은 가시 쇠컵 3개 vs 내 황동 건틀릿 & 단조 주사위 (KO)</h3>
-            <p>보스의 두 손 사이에서 쏟아진 적 주사위 2개 + 보라 연기가 피어오르는 비공개 가시 쇠컵(투시 버튼) + 빈 보드 드래그 유도</p>
+            <h3>02. 2안 기준 원화 1:1 실기 매칭: 철가면 집행관 카르단 대좌 (KO, 2560x1440)</h3>
+            <p>좌측 황동 촛대 헐레이션 광원, 가죽 트레이 속 다마스쿠스 3D 챔퍼 주사위 5개, 맞은편 3D 단조 쇠컵 3개(비공개 보라 연기 1 + 공개 적 주사위 2) 및 우하단 3D 주철 타격 레버</p>
           </figcaption>
         </figure>
         <figure class="card">
-          <img src="03_battle_lane_clash.webp" alt="03 · 3×3 룬 보드 배치 & 3대 콤보 실시간 점등 (KO)" loading="lazy"/>
+          <img src="03_battle_synergy_veins.webp" alt="03. 침강형 3x3 흑요석 룬 보드 3대 콤보 발광 혈맥 & 쇠컵 격파 (KO, 2560x1440)" loading="lazy"/>
           <figcaption>
-            <h3>03 · 3×3 룬 보드 배치 & 3대 콤보 실시간 점등 (KO)</h3>
-            <p>1열 반격(+9!), 가로줄 ×1.5 황금 빔, 3열 세로 3칸 완성으로 맞은편 보스의 비공개 쇠컵 즉시 격파!</p>
+            <h3>03. 침강형 3x3 흑요석 룬 보드 3대 콤보 발광 혈맥 & 쇠컵 격파 (KO, 2560x1440)</h3>
+            <p>가로 3칸 황금 광선(1.5배), 같은 색 이웃 구리 혈맥(1.5배), 세로 3칸 청록 창 광선으로 우측 비공개 쇠컵 즉시 격파</p>
           </figcaption>
         </figure>
         <figure class="card">
-          <img src="04_slash_impact.webp" alt="04 · 테이블 너머 실제 연쇄 타격 & 피격 반동 순간 (KO)" loading="lazy"/>
+          <img src="04_slash_impact.webp" alt="04. 3D 타격 레버 당김 및 용암 참격 궤적 실기 연출 (KO, 2560x1440)" loading="lazy"/>
           <figcaption>
-            <h3>04 · 테이블 너머 실제 연쇄 타격 & 피격 반동 순간 (KO)</h3>
-            <p>하단 황동 건틀릿 전진 타격, 용암 참격 궤적, Hit Flash, 데미지 팝업 및 보스 지연 체력 바</p>
+            <h3>04. 3D 타격 레버 당김 및 용암 참격 궤적 실기 연출 (KO, 2560x1440)</h3>
+            <p>우하단 주철 레버 전진 작동, 보드 주사위 돌진, 용암 초승달 참격 셰이더, 3D 불티 및 지연 체력바</p>
           </figcaption>
         </figure>
         <figure class="card">
-          <img src="05_quick_rules_modal.webp" alt="05 · 선택형 [? 규칙] 10초 요약 카드 모달 (KO)" loading="lazy"/>
+          <img src="05_quick_rules_modal.webp" alt="05. 선택형 10초 핵심 규칙 카드 모달 (KO, 2560x1440)" loading="lazy"/>
           <figcaption>
-            <h3>05 · 선택형 [? 규칙] 10초 요약 카드 모달 (KO)</h3>
-            <p>전투 화면 줄글 0% 유지 — 모달 오픈 시 좌하단 건틀릿 자동 숨김 처리로 간섭 0%</p>
+            <h3>05. 선택형 10초 핵심 규칙 카드 모달 (KO, 2560x1440)</h3>
+            <p>평시 전투 화면 줄글 0% 유지, 필요 시에만 여는 3장 요약 카드</p>
           </figcaption>
         </figure>
         <figure class="card">
-          <img src="06_forge_anvil.webp" alt="06 · 승리 보상: 대장간 모루 2회 단조 & 되돌리기 (KO)" loading="lazy"/>
+          <img src="06_forge_anvil.webp" alt="06. 승리 보상: 대장간 모루 2회 벼리기 및 되돌리기 (KO, 2560x1440)" loading="lazy"/>
           <figcaption>
-            <h3>06 · 승리 보상: 대장간 모루 2회 단조 & 되돌리기 (KO)</h3>
-            <p>주사위 5개×6면(빨간 해골 강조) 위 새 룬 덮어쓰기 + 되돌리기 + 규칙 변형 유물 선택</p>
+            <h3>06. 승리 보상: 대장간 모루 2회 벼리기 및 되돌리기 (KO, 2560x1440)</h3>
+            <p>음각 용암 PBR 룬 타일, 빨간 해골 면 덮어쓰기, 되돌리기(Undo) 및 규칙 변형 유물 선택</p>
           </figcaption>
         </figure>
         <figure class="card">
-          <img src="07_en_battle_clash.webp" alt="07 · Dual-Native 영문 모드 LQA 실기 캡처 (EN)" loading="lazy"/>
+          <img src="07_en_kardan_duel.webp" alt="07. Dual Native 영문 모드 실기 검증: Kardan Duel (EN, 2560x1440)" loading="lazy"/>
           <figcaption>
-            <h3>07 · Dual-Native 영문 모드 LQA 실기 캡처 (EN)</h3>
-            <p>▼ BOSS TERRITORY / ▼ BOSS IRON CUPS vs 🛡 MY FORGE TABLE 완벽 분리 및 영문 가독성 확인</p>
+            <h3>07. Dual Native 영문 모드 실기 검증: Kardan Duel (EN, 2560x1440)</h3>
+            <p>BOSS TERRITORY / BOSS IRON CUPS vs MY FORGE TABLE 완벽 분리 및 영문 타이포그래피 무결성 확인</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="08_en_battle_synergy.webp" alt="08. Dual Native 영문 모드 실기 검증: 3x3 Synergy Veins (EN, 2560x1440)" loading="lazy"/>
+          <figcaption>
+            <h3>08. Dual Native 영문 모드 실기 검증: 3x3 Synergy Veins (EN, 2560x1440)</h3>
+            <p>Counter +9!, Cup Crushed!, ACTIVE x2 영문 배지 간섭 0px 확인</p>
           </figcaption>
         </figure>
 </main>
