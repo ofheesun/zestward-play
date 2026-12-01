@@ -5,20 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>HoA v1.7.0 시안 4 클린 도트 5대 변형 및 미니어처 조명 인게임 실시간 전환 빌드</title>
 <style>
-  body { margin:0; background:#0F1115; color:#F6F8FA; font-family:system-ui,-apple-system,sans-serif; padding:20px; }
+  body { margin:0; background:#0F1115; color:#F6F8FA; font-family:system-ui,-apple-system,sans-serif; padding:14px; }
   .wrap { max-width:1180px; margin:0 auto; }
-  .notice { background:#1B2029; border-left:4px solid #F6C453; padding:14px 16px; border-radius:6px; margin-bottom:18px; font-size:14px; line-height:1.68; }
-  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
-  .cta a { background:#C0F348; color:#0F1115; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:6px; font-size:14px; }
+  .notice { background:#1B2029; border-left:4px solid #F6C453; padding:14px 16px; border-radius:6px; margin-bottom:16px; font-size:14px; line-height:1.65; }
+  .cta { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+  .cta a { background:#C0F348; color:#0F1115; font-weight:700; text-decoration:none; padding:12px 16px; border-radius:6px; font-size:14px; min-height:44px; display:inline-flex; align-items:center; }
   .cta a.sub { background:#252C38; color:#F6F8FA; border:1px solid #4A5568; }
-  h1 { font-size:22px; color:#F6C453; margin:0 0 12px; }
-  h2.sec { font-size:18px; color:#C0F348; margin:26px 0 12px; border-bottom:1px solid #2C3442; padding-bottom:6px; }
-  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(480px,1fr)); gap:16px; }
-  .card { background:#161A22; border:1px solid #2C3442; border-radius:8px; padding:14px; margin-bottom:16px; }
+  h1 { font-size:20px; color:#F6C453; margin:0 0 12px; line-height:1.4; }
+  h2.sec { font-size:17px; color:#C0F348; margin:24px 0 12px; border-bottom:1px solid #2C3442; padding-bottom:6px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr)); gap:14px; }
+  .card { background:#161A22; border:1px solid #2C3442; border-radius:8px; padding:12px; margin-bottom:14px; }
   .card h3 { font-size:15px; margin:0 0 8px; color:#F6C453; }
   .card p { font-size:13px; margin:0 0 10px; color:#CBD5E1; line-height:1.55; }
   .card img { width:100%; height:auto; border-radius:6px; display:block; border:1px solid #0A0D14; }
-  table { width:100%; border-collapse:collapse; margin-bottom:18px; font-size:13.5px; background:#161A22; border-radius:8px; overflow:hidden; }
+  .switcher { background:#161A22; border:1px solid #3B4659; border-radius:8px; padding:12px; margin-bottom:18px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .tabs button { min-height:42px; padding:8px 12px; border-radius:6px; border:1px solid #4A5568; background:#0F131B; color:#ECEFF4; font-size:13px; font-weight:600; cursor:pointer; }
+  .tabs button.on { background:#3A2D14; border-color:#F6C453; color:#F6C453; }
+  .swcap { font-size:13px; color:#CBD5E1; margin-bottom:8px; line-height:1.5; }
+  .tablewrap { width:100%; overflow-x:auto; }
+  table { width:100%; min-width:520px; border-collapse:collapse; margin-bottom:18px; font-size:13px; background:#161A22; border-radius:8px; overflow:hidden; }
   th, td { border:1px solid #2C3442; padding:10px 12px; text-align:left; }
   th { background:#1F2532; color:#F6C453; }
   .badge1 { color:#C0F348; font-weight:700; }
@@ -35,9 +41,47 @@
     </div>
     <div class="cta">
       <a href="downloads/HoA_v1.7.0_Win64_Setup.exe">Windows 64비트 설치파일 다운로드 (HoA_v1.7.0_Win64_Setup.exe)</a>
-      <a class="sub" href="https://drive.google.com/file/d/1cougYQA3nbWDTu8oh6Kofm4pey8ukXKx/view?usp=sharing" target="_blank" rel="noopener">Google Drive 설치파일 미러 다운로드</a>
-      <a class="sub" href="play/index.html">브라우저 WebGL2 보조 프리뷰 실행 ([1]부터 [6], [M] 실시간 전환)</a>
+      <a class="sub" href="https://drive.google.com/file/d/1cougYQA3nbWDTu8oh6Kofm4pey8ukXKx/view?usp=sharing" target="_blank" rel="noopener">Google Drive 설치파일 미러</a>
+      <a class="sub" href="play/index.html">브라우저 WebGL2 실시간 플레이 실행</a>
     </div>
+
+    <div class="switcher">
+      <h2 class="sec" style="margin-top:0">모바일 및 PC 제자리 탭 전환 비교기 (버튼을 누르면 같은 위치에서 즉시 교체됩니다)</h2>
+      <div class="tabs" id="swTabs"></div>
+      <div class="swcap" id="swCap"></div>
+      <a id="swLink" href="preview/11_v17_pixel_zoom_6way_grid.webp" target="_blank" rel="noopener">
+        <img id="swImg" src="preview/11_v17_pixel_zoom_6way_grid.webp" alt="HoA v1.7.0 비교 이미지" style="width:100%;height:auto;border-radius:6px;display:block;border:1px solid #0A0D14;" />
+      </a>
+    </div>
+    <script>
+    (function(){
+      var items = [
+        ["[1] 2배 픽셀 확대 비교", "preview/11_v17_pixel_zoom_6way_grid.webp", "6개 대표 모드의 실제 인게임 픽셀 구조를 2배 정수 확대한 비교 화면 (디더링 점박이 0%, 바닥 검정 줄눈 0%, 이미지를 누르면 원본 확대)"],
+        ["[2] 4A 깔끔 면도트", "preview/01_v17_4a_clean_selout.webp", "360p 무디더링 대형 석판 색면 + 캐릭터와 검기 전용 1픽셀 컬러 테두리 (3위 1,522.9 ms)"],
+        ["[3] 4A + [M] 미니어처 조명", "preview/07_v17_4a_plus_mini_mood.webp", "추천 1순위: 4A 깔끔 면도트 기법 위에 [M] 미니어처 조명(청회색 그림자와 따뜻한 화톳불 무드) 실시간 결합"],
+        ["[4] 4B 수채 물감 도트", "preview/02_v17_4b_gouache_pixel.webp", "420p 검은 테두리 0% 제거 + 4사분면 수채 평탄화 (저사양 속도 1위 1,085.2 ms)"],
+        ["[5] 4C 배경 분리 도트", "preview/03_v17_4c_matte_world_pixel.webp", "배경 석교와 나무는 매끈한 1080p 무광 3D로 유지하고 캐릭터와 몬스터만 360p 선명 도트로 깊이 합성 (2위 1,442.8 ms)"],
+        ["[6] 4D 매끈 셀도트", "preview/04_v17_4d_scalefx_smooth.webp", "22탭 이산 ScaleFX 대각선 베벨 보정 (뭉개짐 없는 예리한 대각선 창날과 검기 곡선, 1,703.8 ms)"],
+        ["[7] 4E 16색 청회색 도트", "preview/05_v17_4e_dark_slate_rim.webp", "5단계 어두운 청회색 배경 압축 + 비차폐 유닛 좌상단 1픽셀 푸른 윤곽 조명 (4위 1,544.4 ms)"],
+        ["[8] 미니어처 1080p", "preview/06_v17_6_miniature_1080p.webp", "상하 흐림 효과 0% 제거, 1080p 전체 선명도를 유지한 폭풍 전야 돌바닥과 따뜻한 화톳불 무드 (5위 1,698.9 ms)"],
+        ["[9] 보스전 (4C 배경 분리)", "preview/09_v17_boss_4c.webp", "매끈한 1080p 차원 관문과 암석 파편 위에서 360p 도트 보스 하콘과 세라핀이 격돌하는 장면"]
+      ];
+      var tabs = document.getElementById("swTabs"), img = document.getElementById("swImg"), lnk = document.getElementById("swLink"), cap = document.getElementById("swCap");
+      function pick(k){
+        img.src = items[k][1]; lnk.href = items[k][1]; cap.textContent = items[k][2];
+        for (var i = 0; i < tabs.children.length; i++) tabs.children[i].className = (i === k) ? "on" : "";
+      }
+      for (var i = 0; i < items.length; i++) {
+        (function(idx){
+          var b = document.createElement("button");
+          b.textContent = items[idx][0];
+          b.onclick = function(){ pick(idx); };
+          tabs.appendChild(b);
+        })(i);
+      }
+      pick(0);
+    })();
+    </script>
 
     <h2 class="sec">A. 2배 정수 확대 픽셀 디테일 직접 비교 (1920x1080 실제 인게임 렌더링 크롭)</h2>
     <section class="card">
@@ -59,6 +103,7 @@
     </div>
 
     <h2 class="sec">C. 1920x1080 Forward+ 동일 장면 프레임 비용 실측표</h2>
+    <div class="tablewrap">
     <table>
       <thead>
         <tr>
@@ -78,6 +123,7 @@
         <tr><td>6위</td><td>[4] 4D 매끈 셀도트 (22탭 이산 ScaleFX)</td><td>360p + 1080p 이산 대각선 보정</td><td>640x360 활성 (하드웨어 Z차폐)</td><td>1,703.8 ms</td></tr>
       </tbody>
     </table>
+    </div>
   </div>
 </body>
 </html>
