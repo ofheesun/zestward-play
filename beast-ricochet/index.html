@@ -3,66 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>몬스터 리코셰 (Beast Ricochet) v0.3.0 아케이드 캐비닛 실기 갤러리 및 플레이</title>
+<title>몬스터 리코셰 (Beast Ricochet) v0.4.0 2K 실기 갤러리 및 플레이</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0d1119; color: #f6f9ff; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.5; padding: 22px 16px 60px; }
-  .wrap { max-width: 1200px; margin: 0 auto; }
-  .notice { background: linear-gradient(180deg, #251b0e 0%, #141b27 100%); border: 2px solid #ecc16a; border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; font-size: 14px; color: #dbe5f5; }
-  .notice strong { color: #ffd247; }
-  h1 { font-size: 28px; color: #ffd247; margin-bottom: 6px; }
-  .sub { color: #39f7ce; font-size: 15px; margin-bottom: 18px; }
+  body { background: #eef6ff; color: #16345c; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.5; padding: 22px 16px 60px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .notice { background: #fffdf8; border: 3px solid #3b93ec; border-radius: 16px; padding: 14px 18px; margin-bottom: 20px; font-size: 14px; color: #234775; box-shadow: 0 6px 18px rgba(22,52,92,0.08); }
+  .notice strong { color: #e6422b; display: block; margin-bottom: 4px; font-size: 15px; }
+  h1 { font-size: 28px; color: #16345c; margin-bottom: 4px; }
+  .sub { color: #256ec2; font-weight: 700; font-size: 15px; margin-bottom: 18px; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-  .btn { display: inline-block; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 20px; border-radius: 10px; }
-  .btn-win { background: linear-gradient(180deg, #f5cf76 0%, #bd862d 100%); color: #0b0e15; border: 2px solid #fff4ca; }
-  .btn-web { background: #182334; color: #39f7ce; border: 2px solid #39f7ce; }
-  h2 { font-size: 19px; color: #ecc16a; margin: 26px 0 12px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 22px; border-radius: 99px; box-shadow: 0 4px 12px rgba(22,52,92,0.16); }
+  .btn-win { background: linear-gradient(180deg, #ff7459 0%, #e6422b 100%); color: #ffffff; border: 3px solid #fffdf8; }
+  .btn-web { background: linear-gradient(180deg, #66bcff 0%, #3b93ec 100%); color: #ffffff; border: 3px solid #fffdf8; }
+  h2 { font-size: 19px; color: #16345c; margin: 26px 0 12px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-  .card { background: #151c28; border: 1.5px solid #5a4019; border-radius: 12px; overflow: hidden; }
-  .card.v3 { border-color: #ecc16a; }
-  .card img { width: 100%; height: auto; display: block; background: #0b0e15; }
-  .card .cap { padding: 10px 14px; font-size: 13px; color: #b5c6df; }
-  .card .cap b { color: #ffd247; display: block; margin-bottom: 2px; font-size: 14px; }
+  .card { background: #fffdf8; border: 3px solid #8ec5f8; border-radius: 16px; overflow: hidden; cursor: zoom-in; box-shadow: 0 6px 16px rgba(22,52,92,0.08); transition: transform 0.14s ease; }
+  .card:hover { transform: translateY(-3px); }
+  .card.v4 { border-color: #3b93ec; }
+  .card img { width: 100%; height: auto; display: block; }
+  .card .cap { padding: 10px 14px; font-size: 13px; color: #395b85; }
+  .card .cap b { color: #16345c; display: block; margin-bottom: 2px; font-size: 14px; }
+  .zoom-bg { display: none; position: fixed; inset: 0; background: rgba(12, 30, 56, 0.88); z-index: 99; align-items: center; justify-content: center; padding: 14px; cursor: zoom-out; }
+  .zoom-bg.open { display: flex; }
+  .zoom-bg img { max-width: 98%; max-height: 94vh; border: 3px solid #fffdf8; border-radius: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>몬스터 리코셰 (Beast Ricochet) v0.3.0</h1>
-  <p class="sub">A+B 하이브리드 원화 감성 및 UX 시안 1 입체 황동 아케이드 캐비닛 전면 재구축 (Godot 4.7.2)</p>
-
+  <h1>몬스터 리코셰 (Beast Ricochet) v0.4.0</h1>
+  <p class="sub">시안 1 미니어처 토이 피규어 3D PBR 디오라마 x 시안 5 비비드 네온 팝 아케이드 타격 연출 (네이티브 2K 2560x1440, Godot 4.7.2)</p>
   <div class="notice">
-    <strong>[프로토타입 및 미완성 요소 안내 (G-004)]</strong> 본 <b>v0.3.0</b> 빌드는 승인된 <b>A+B 하이브리드</b> 및 <b>UX 시안 1</b>의 노멀맵 브러시드 황동 캐비닛, 2.5D 황동 접시 크리스탈 유리돔 구슬, 셀 애니메이션 먹선(Linear Mipmap), 만화 말풍선, 사선 스피드라인 3단계 합체 컷인을 실제 Godot 4.7.2 네이티브 렌더링으로 재구축한 버전입니다. 전용 BGM, 다회차 영구 세이브, 보스 이동 패턴은 확정 승인 후 다음 단계에서 결합됩니다. 최상 그래픽 품질은 <b>Windows 64비트 설치파일</b>로 확인해 주세요.
+    <strong>[현재 미완성/보류 범위 및 이번 단계 평가 대상 안내 (G-004)]</strong>
+    본 <b>v0.4.0</b> 빌드는 선택하신 <b>시안 1(미니어처 토이 피규어 3D PBR)</b>과 <b>시안 5(네온 팝 아케이드 타격 이펙트)</b>를 네이티브 <b>2K(2560x1440)</b> 상용 비주얼로 직행 구현한 버전입니다(유리구슬 및 다크 판타지 석판/황동/먹선 100% 제거, 120Hz 결정론 물리, 영구 도감 저장 완료). <b>Suno 전용 BGM, 보스 페이즈 이동/장판 패턴, 다방향 3D 회전 모션</b>은 이번 비주얼 LOCKED 확정 직후 다음 단계에서 결합됩니다. 최상의 2K 칼핀 그래픽은 <b>Windows 64비트 설치파일</b>로 확인해 주세요.
   </div>
-
   <div class="cta-row">
-    <a class="btn btn-win" href="https://drive.google.com/file/d/1pxvIxg8oDXQjQzeBMQYeTOeT17259mbG/view?usp=drivesdk" target="_blank" rel="noopener">Windows 64비트 설치파일 다운로드 (BeastRicochet_v0.3.0_Win64_Setup.exe, 48.21MB)</a>
-    <a class="btn btn-web" href="play/">브라우저 보조 플레이어블 열기 (Godot 4.7.2 WebGL2)</a>
+    <a class="btn btn-win" href="https://drive.google.com/file/d/1pxvIxg8oDXQjQzeBMQYeTOeT17259mbG/view?usp=drivesdk" target="_blank" rel="noopener">Windows 64비트 설치파일 다운로드 (BeastRicochet_v0.4.0_Win64_Setup.exe, 46.85MB)</a>
+    <a class="btn btn-web" href="play/">보조 브라우저 플레이어블 열기 (Godot 4.7.2 WebGL2)</a>
   </div>
-
-  <h2>승인 기준 시안 (UX 시안 1 및 A+B 하이브리드) vs 실제 Godot v0.3.0 실기 대조</h2>
+  <h2>승인 기준 시안 (시안 1 + 시안 5) vs 실제 Godot v0.4.0 2K(2560x1440) 실행 화면 1:1 대조</h2>
   <div class="grid">
-    <div class="card"><img src="gallery/ref_ux_option1.webp" alt="UX Option 1"><div class="cap"><b>승인 정본: UX 시안 1</b>입체 황동 캐비닛, 상단 중앙 적색 방패 2, 육각 알 방패, 하단 4타일 독</div></div>
-    <div class="card v3"><img src="gallery/v3_ko_02_stage1_first_glance.webp" alt="v0.3.0 Stage 1"><div class="cap"><b>실제 실행: v0.3.0 첫 화면</b>노멀맵 황동 캐비닛, 정면 2.5D 유리돔 구슬, 선명한 수정뿔 드래곤, 입체 카드 독</div></div>
-    <div class="card"><img src="gallery/ref_style_ab.webp" alt="A+B Hybrid"><div class="cap"><b>승인 정본: A+B 하이브리드</b>유리돔 구슬, 네온 민트 레이저, 사선 스피드라인 합체 컷인</div></div>
-    <div class="card v3"><img src="gallery/v3_ko_04_fusion_crash_impact.webp" alt="v0.3.0 Fusion"><div class="cap"><b>실제 실행: v0.3.0 3단계 거대 합체</b>스텐실 클리핑 사선 스피드라인 컷인과 가산 합성 민트 레이저</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/ref_cand1_toy_pbr.webp" alt="Candidate 1"><div class="cap"><b>승인 시안 1 (베이스 월드, 피규어, UI)</b>햇살 초원, 조각 크림 석재 투기장, 유광 3D 토이 피규어, 스카이 에나멜 카드</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_02_stage1_first_glance.webp" alt="v0.4.0 Stage 1"><div class="cap"><b>실제 2K 실행: 1스테이지 첫 화면</b>3/4 입체 라임스톤 연석, 유광 토이 피규어, 연꽃 알 방패, 스카이 에나멜 독</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/ref_cand5_pop_arcade.webp" alt="Candidate 5"><div class="cap"><b>승인 시안 5 (타격 쾌감 및 팝 아케이드 이펙트)</b>시안/마젠타/옐로 리본 궤적, 톱니 스타버스트 충돌 섬광, x2 홀로그램 게이트</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_04_fusion_crash_impact.webp" alt="v0.4.0 Fusion"><div class="cap"><b>실제 2K 실행: 3단계 거대 합체 및 스타버스트</b>9각 팝 스타버스트 충돌 섬광과 스텐실 사선 스피드라인 3단계 합체 컷인</div></div>
   </div>
-
-  <h2>실제 Godot 4.7.2 OpenGL3 1920x1080 실행 캡처 (한국어, v0.3.0)</h2>
+  <h2>실제 Godot 4.7.2 OpenGL3 2560x1440 (2K QHD) 실행 캡처 (한국어 7매)</h2>
   <div class="grid">
-    <div class="card v3"><img src="gallery/v3_ko_01_title_screen.webp" alt="KO Title"><div class="cap"><b>1. 일러스트 키아트 타이틀</b>상단 황동 명판 정중앙 타이틀 안착 및 황금알 둥지 개방</div></div>
-    <div class="card v3"><img src="gallery/v3_ko_02_stage1_first_glance.webp" alt="KO Stage 1"><div class="cap"><b>2. 1스테이지 첫 화면</b>단색 웹 박스 0건, 입체 아케이드 캐비닛과 육각 알 방패</div></div>
-    <div class="card v3"><img src="gallery/v3_ko_03_aim_callout_preview.webp" alt="KO Aim"><div class="cap"><b>3. 새총 조준과 만화 말풍선</b>동료 협동공격 번개 말풍선과 0오차 예상 피해 표기</div></div>
-    <div class="card v3"><img src="gallery/v3_ko_04_fusion_crash_impact.webp" alt="KO Fusion"><div class="cap"><b>4. 3단계 거대 합체 컷인</b>스텐실 마스킹 코믹 프레임과 용암 거대용 변신</div></div>
-    <div class="card v3"><img src="gallery/v3_ko_05_stage4_x2_laser_gate.webp" alt="KO Stage 4"><div class="cap"><b>5. 4스테이지 핀볼 기믹 총출동</b>지시선 분리 말풍선, x2 복제 레이저 관문, 입체 가속 발판</div></div>
-    <div class="card v3"><img src="gallery/v3_ko_06_hatchery_evolution.webp" alt="KO Hatchery"><div class="cap"><b>6. 4면 볼트 황동 명판 부화장</b>5열 균등 석판 카드와 브러시드 황동 버튼 (SHA256: 3e924dae15c1)</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_01_title_screen.webp" alt="1. 2K 초원 디오라마 타이틀"><div class="cap"><b>1. 2K 초원 디오라마 타이틀</b>상단 하늘 스카이 에나멜 배지와 코랄 시작 버튼, 보스/알 100% 개방</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_02_stage1_first_glance.webp" alt="2. 1스테이지 첫 화면 (2560x1440)"><div class="cap"><b>2. 1스테이지 첫 화면 (2560x1440)</b>3/4 조각 크림 라임스톤 연석, 유광 3D 비닐 토이 피규어, 2중 구치 그림자</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_03_aim_callout_preview.webp" alt="3. 슬링샷 조준과 120Hz 예상 피해"><div class="cap"><b>3. 슬링샷 조준과 120Hz 예상 피해</b>3색 팝 점선 궤적, 동료 협동공격 말풍선, 0오차 예상 피해 표기</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_04_fusion_crash_impact.webp" alt="4. 3단계 거대 합체 및 스타버스트"><div class="cap"><b>4. 3단계 거대 합체 및 스타버스트</b>9각 팝 스타버스트 충돌 섬광과 스텐실 사선 스피드라인 3단계 컷인</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_05_stage4_x2_laser_gate.webp" alt="5. 4스테이지 만년설 얼음용과 x2 게이트"><div class="cap"><b>5. 4스테이지 만년설 얼음용과 x2 게이트</b>왕관 알 분리로 보스 얼굴 완전 개방, 우측 기둥 x2 배지 및 미니언 무충돌 콜아웃</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_06_hatchery_evolution.webp" alt="6. 2톤 유광 스카이 에나멜 부화장"><div class="cap"><b>6. 2톤 유광 스카이 에나멜 부화장</b>성채 대포 거북 거신 진화 포함 5선택지 파스텔 카드와 컴팩트 하단 마감</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_07_beast_codex.webp" alt="7. 영구 보존 12종 몬스터 진화 도감"><div class="cap"><b>7. 영구 보존 12종 몬스터 진화 도감</b>user:// 영구 해금 연동, 2단계와 즉시 구별되는 3단계 거신 전용 실루엣</div></div>
   </div>
-
-  <h2>Global English Captures (Dual Native EN, v0.3.0)</h2>
+  <h2>Global English 2560x1440 (2K QHD) Native Captures (7 Shots, SHA256: d08e1a1fcabe)</h2>
   <div class="grid">
-    <div class="card v3"><img src="gallery/v3_en_01_title_screen.webp" alt="EN Title"><div class="cap"><b>1. Illustrated Arcade Title</b>Unobstructed Golden Egg nest &amp; sculpted brass plaque</div></div>
-    <div class="card v3"><img src="gallery/v3_en_03_aim_callout_preview.webp" alt="EN Aim"><div class="cap"><b>2. Slingshot Aim &amp; Comic Callouts</b>Ally Assist bolt bubble &amp; exact Est. damage</div></div>
-    <div class="card v3"><img src="gallery/v3_en_06_hatchery_evolution.webp" alt="EN Hatchery"><div class="cap"><b>3. Bolted Brass Plaque Hatchery</b>5-card evolution row &amp; carved slate passive plaques</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_01_title_screen.webp" alt="1. 2K Sunlit Diorama Title"><div class="cap"><b>1. 2K Sunlit Diorama Title</b>Clear sky header pills, Coral PLAY CTA, zero character occlusion</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_02_stage1_first_glance.webp" alt="2. Stage 1 First Glance (2560x1440)"><div class="cap"><b>2. Stage 1 First Glance (2560x1440)</b>3/4 sculpted limestone stadium, glossy 3D vinyl toy figurines & lotus eggs</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_03_aim_callout_preview.webp" alt="3. Slingshot Aim & 120Hz Preview"><div class="cap"><b>3. Slingshot Aim & 120Hz Preview</b>Dual-tone Pop trajectory, Ally Assist bubble & exact Est. damage</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_04_fusion_crash_impact.webp" alt="4. 3 Star Fusion Crash & Starburst"><div class="cap"><b>4. 3 Star Fusion Crash & Starburst</b>Jagged 9-point Pop starburst & diagonal speedline Molten Dragon cut-in</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_05_stage4_x2_laser_gate.webp" alt="5. Stage 4 Glacier Ice Dragon & x2 Gate"><div class="cap"><b>5. Stage 4 Glacier Ice Dragon & x2 Gate</b>Unobstructed boss face, side-mounted x2 prism badge & clean callouts</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_06_hatchery_evolution.webp" alt="6. Glossy Sky-Cream Egg Hatchery"><div class="cap"><b>6. Glossy Sky-Cream Egg Hatchery</b>5-card evolution row featuring Tier 3 Aegis Colossus fortress tortoise</div></div>
+    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_07_beast_codex.webp" alt="7. Persistent 12-Form Evolution Codex"><div class="cap"><b>7. Persistent 12-Form Evolution Codex</b>Distinct Tier 2 vs Tier 3 silhouettes & Dual-Native English copy</div></div>
   </div>
 </div>
+<div id="zoom" class="zoom-bg" onclick="this.classList.remove('open')"><img id="zoom-img" src="" alt="Zoom"></div>
+<script>
+function openZoom(el){document.getElementById('zoom-img').src=el.querySelector('img').src;document.getElementById('zoom').classList.add('open');}
+</script>
 </body>
 </html>
