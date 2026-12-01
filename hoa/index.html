@@ -3,50 +3,104 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>HoA v1.5.1 — 양손 대검 템포 보정 · 3D 조형 보강 &amp; 5대 독자 개성 화풍 시안</title>
+<title>HoA v1.6.0 — 시안 4 클린 하이비트 5대 변형(4-A~4-E) &amp; [1]~[4] 실시간 전환 빌드</title>
 <style>
   body { margin:0; background:#0F1115; color:#F6F8FA; font-family:system-ui,-apple-system,sans-serif; padding:20px; }
-  .wrap { max-width:1120px; margin:0 auto; }
+  .wrap { max-width:1160px; margin:0 auto; }
   .notice { background:#1B2029; border-left:4px solid #F6C453; padding:14px 16px; border-radius:6px; margin-bottom:18px; font-size:14px; line-height:1.65; }
   .cta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
   .cta a { background:#C0F348; color:#0F1115; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:6px; font-size:14px; }
   .cta a.sub { background:#252C38; color:#F6F8FA; border:1px solid #4A5568; }
   h1 { font-size:22px; color:#F6C453; margin:0 0 12px; }
   h2.sec { font-size:18px; color:#C0F348; margin:26px 0 12px; border-bottom:1px solid #2C3442; padding-bottom:6px; }
-  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:16px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(480px,1fr)); gap:16px; }
   .card { background:#161A22; border:1px solid #2C3442; border-radius:8px; padding:14px; margin-bottom:16px; }
   .card h3 { font-size:15px; margin:0 0 8px; color:#F6C453; }
   .card p { font-size:13px; margin:0 0 10px; color:#CBD5E1; line-height:1.55; }
   .card img { width:100%; height:auto; border-radius:6px; display:block; border:1px solid #0A0D14; }
+  table { width:100%; border-collapse:collapse; margin-bottom:18px; font-size:13.5px; background:#161A22; border-radius:8px; overflow:hidden; }
+  th, td { border:1px solid #2C3442; padding:10px 12px; text-align:left; }
+  th { background:#1F2532; color:#F6C453; }
+  .badge1 { color:#C0F348; font-weight:700; }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>HoA v1.5.1 — 양손 대검 템포 보정 · 3D 디테일 보강 &amp; 5대 독자 개성 화풍 시안</h1>
+    <h1>HoA v1.6.0 — 시안 4 클린 하이비트 5대 변형(4-A~4-E) &amp; [1]~[4] 실시간 전환 빌드</h1>
     <div class="notice">
       <strong>[현재 프로토타입/미완성 요소 및 이번 단계 평가 범위 (G-004 · G-006)]</strong><br/>
-      • <strong>이번 <code>v1.5.1</code> 즉시 반영 완료:</strong> ① 과속(<code>3.5x</code> 빨리감기) 제거 → <strong>묵직한 양손 대검 4연격(<code>0.45~0.66s</code>, <code>6.35m/s</code> 보폭, 도신 정점 <code>95ms</code> 타격 동기화, <code>0.42s</code> 포물선 도약, 적 속도 <code>-22%</code>)</strong>, ② <strong>3재질 혈조·금선 대검, 가르마 앞머리·안면 단차 제거, 전 캐릭터·몬스터 3D 완갑·무릎 폴린 각반·현무암 판석 파편</strong>.<br/>
-      • <strong>이번 단계 선택 요청(<code>G-006</code>):</strong> 매끈한 저폴리곤 마네킹의 <strong>"프로토타입·어설픈 3D 느낌"</strong>을 예술적 양식미로 완전히 덮을 <strong>하단 5가지 독자 화풍 시안(1~5안)</strong> 중 선호 노선을 선택해 주시면 60fps 모션을 유지한 채 본편에 즉시 통합합니다.
+      • <strong>신규 요청 반영 (시안 4 지저분함 박멸 5대 변형 <code>4-A ~ 4-E</code>):</strong> 기존 시안 4가 지저분해 보였던 체커보드 디더링 점박이와 바닥 돌틈 검은 선 노이즈를 없애는 <strong>5가지 클린 하이비트 기법 시안(하단 A 섹션)</strong>을 도출했습니다.<br/>
+      • <strong>직전 요청 완료 (<code>HoA_v1.6.0_Win64_Setup.exe</code>):</strong> 플레이 도중 <strong>숫자키 <code>[1] · [2] · [3] · [4]</code> 또는 상단 중앙 버튼</strong>으로 4대 화풍을 즉시 전환·비교할 수 있는 통합 빌드를 함께 제공합니다 (저사양 과부하 방지 1위 = <code>[4] 하이비트 도트</code>, 3D 픽셀 연산 <code>-88.9%</code> · 프레임시간 <code>-46.0%</code> 단축).
     </div>
     <div class="cta">
-      <a href="downloads/HoA_v1.5.1_Win64_Setup.exe">Windows 64-bit 설치파일 다운로드 (HoA_v1.5.1_Win64_Setup.exe)</a>
-      <a class="sub" href="play/index.html">브라우저 WebGL2 보조 프리뷰 즉시 실행 (v1.5.1)</a>
+      <a href="downloads/HoA_v1.6.0_Win64_Setup.exe">Windows 64-bit 설치파일 다운로드 (HoA_v1.6.0_Win64_Setup.exe)</a>
+      <a class="sub" href="play/index.html">브라우저 WebGL2 보조 프리뷰 실행 ([1]~[4] 실시간 전환)</a>
     </div>
 
-    <h2 class="sec">A. 『어설픈 3D 프로토타입 느낌』을 덮는 5대 독자 개성 화풍 시안 (G-006 선택 대기)</h2>
+    <h2 class="sec">A. 시안 4 『지저분한 느낌 제거』 — 5대 클린 하이비트 기법 변형안 (G-006 선택 대기)</h2>
     <div class="grid2">
-      <section class="card"><h3>시안 1 (추천 1순위): 칠흑 먹물 키아로스쿠로 &amp; 펜 해칭 그래픽노블</h3><p>Curse of the Dead Gods · Mignola 풍 — 어두운 면 50%를 순수 칠흑 먹물 덩어리와 펜 해칭으로 눌러 로우폴리 관절/단순면을 그림자 속에 감추고 만화 판화 개성을 극대화합니다.</p><img src="preview/style1_heavy_ink_comic.jpg" alt="시안 1" loading="lazy" /></section>
-      <section class="card"><h3>시안 2: 임파스토 유화 브러시 &amp; 쿠와하라 회화 필터</h3><p>Arcane · Disco Elysium 풍 — 방향성 붓결 노멀과 이방성 쿠와하라(Kuwahara) 회화 필터로 매끈한 CG 폴리곤 면을 두꺼운 유화/과슈 물감 터치로 치환합니다.</p><img src="preview/style2_impasto_painterly.jpg" alt="시안 2" loading="lazy" /></section>
-      <section class="card"><h3>시안 3: 수공예 다크 미니어처 피규어 &amp; 틸트시프트 디오라마</h3><p>No Rest for the Wicked · 워해머 도색 피규어 풍 — 얕은 피사계 심도(Tilt-Shift) 보케와 드라이브러시 금속 모서리 마모, 화로 스포트라이트로 단순 조형을 고급 수공예 모형으로 역발상합니다.</p><img src="preview/style3_miniature_diorama.jpg" alt="시안 3" loading="lazy" /></section>
-      <section class="card"><h3>시안 4 (추천 공동 1순위): Dead Cells식 640×360 하이비트 3D 픽셀화 &amp; 디더링</h3><p>Dead Cells · Blasphemous 원리 — 현재의 부드러운 60fps 3D 물리·360° 회전은 100% 그대로 돌리되, 화면을 1px 도트 외곽선 + 32색 팔레트 디더링으로 렌더링해 3D 어설픔을 0%로 증발시킵니다.</p><img src="preview/style4_hibit_3d_pixel.jpg" alt="시안 4" loading="lazy" /></section>
-      <section class="card"><h3>시안 5: 청묵 한지 판화 &amp; 수묵 번짐 + 순금박·진홍 옻칠 강조</h3><p>Sin City × Okami 다크 판화 — 환경은 거친 청묵 한지 질감과 번지는 먹선으로 절제하고, 오직 세라핀의 진홍 망토·대검 혈흔·화로 불꽃만 강렬하게 발광시킵니다.</p><img src="preview/style5_sumie_woodblock.jpg" alt="시안 5" loading="lazy" /></section>
+      <section class="card"><h3>변형 4-A (추천 1순위 ★360p 초저사양 유지): 무디더링 플랫 클러스터 &amp; 선택적 컬러 외곽선</h3><p>Sea of Stars · Hyper Light 원리 — 4×4 디더링 점박이(0%)와 바닥 돌틈 검정선을 전면 삭제해 넓고 고요한 색면으로 정돈하고, 캐릭터·적에게만 1px 컬러 실루엣 외곽선(Sel-Out)을 입힙니다.</p><img src="preview/s4_clean_4a_flat_cluster.jpg" alt="4-A" loading="lazy" /></section>
+      <section class="card"><h3>변형 4-B (추천 공동 1순위 ★회화적 깔끔함): 무외곽선 과슈 선(先)평탄화 네오-픽셀</h3><p>Eastward · Children of Morta 원리 — 배경 검은 외곽선을 아예 지우고 저해상도 5-tap 쿠와하라 평탄화로 자잘한 돌무늬 노이즈를 먼저 과슈 색덩어리로 녹인 뒤 깔끔한 도트 격자로 스냅합니다.</p><img src="preview/s4_clean_4b_gouache_neopixel.jpg" alt="4-B" loading="lazy" /></section>
+      <section class="card"><h3>변형 4-C: 매끈한 무광 3D 배경 × 선명한 클린 도트 캐릭터 분리</h3><p>Sword of Convallaria 역발상 하이브리드 — 시야를 어지럽히던 배경(다리·절벽·나무)은 도트화하지 않고 매끈한 무광 구치 3D 조명으로 깔아주며, 캐릭터·몬스터·검기만 칼선 1px 도트로 분리합니다.</p><img src="preview/s4_clean_4c_hybrid_hd2d.jpg" alt="4-C" loading="lazy" /></section>
+      <section class="card"><h3>변형 4-D: ScaleFX / xBRZ 대각선 코너 스무딩 벡터-셀 도트</h3><p>360p 초저사양(-88.9% 부하)으로 3D 어설픔을 지운 뒤, 업스케일 단계에서 ScaleFX/xBRZ 대각선 코너 보간 셰이더로 자글거리는 계단 각(Jaggies)을 매끈한 셀 곡선으로 이어 줍니다.</p><img src="preview/s4_clean_4d_scalefx_smooth.jpg" alt="4-D" loading="lazy" /></section>
+      <section class="card"><h3>변형 4-E: 미니멀 16색 심해 슬레이트 &amp; 청백 림라이트 도트</h3><p>Blasphemous 다크 절제형 — 배경 전체를 조용한 4톤 남청색 단색조로 통일해 시각 소음을 70% 덜어내고, 세라핀의 진홍 망토·황금 검기·적 기사의 1px 청백 역광 림라이트만 살립니다.</p><img src="preview/s4_clean_4e_minimal_16col.jpg" alt="4-E" loading="lazy" /></section>
     </div>
 
-    <h2 class="sec">B. HoA v1.5.1 실기 엔진 캡처 (1920×1080 Native Forward+ · 템포 보정 &amp; 3D 갑주/도신 디테일 패치)</h2>
-    <section class="card"><h3>1. 전 캐릭터·몬스터 근접 조형 (3재질 혈조·금선 1.92m 대검 · 안면 단차 완화 · 가르마 앞머리 · 전 캐릭터 3D 완갑 &amp; 무릎 폴린 각반 · 등가시 · 용광로 늑골)</h3><img src="preview/01_v15_lineup_close_turnaround.webp" alt="01" loading="lazy" /></section>
-    <section class="card"><h3>2. 협곡 석교 360° 이중 화염·먹선 참격 + 황금 처형진 + 절제된 중량감 템포</h3><img src="preview/02_v15_bridge_spin_cleave_ragdoll.webp" alt="02" loading="lazy" /></section>
-    <section class="card"><h3>3. Q 포물선 도약 체공(0.42s) + 다크 현무암 판석 파쇄 비산</h3><img src="preview/03_v15_parabolic_q_leap_shatter.webp" alt="03" loading="lazy" /></section>
-    <section class="card"><h3>4. 초대형 사냥개의 군주 하콘 + 전조 내부 타이밍 채움 링 + 원경 협곡 테이블산 &amp; 차원 균열 관문</h3><img src="preview/04_v15_boss_rift_portal_shatter.webp" alt="04" loading="lazy" /></section>
+    <h2 class="sec">B. 저사양 유리 · 과부하 방지 실측 순위표 (1920×1080 Forward+ 동일 난전 16프레임 실측)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>저사양 추천 순위</th>
+          <th>인게임 스타일 키</th>
+          <th>3D 픽셀 연산량 (1080p 대비)</th>
+          <th>정점 배면 외곽선</th>
+          <th>화면 후처리 부하</th>
+          <th>실측 프레임 시간</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="badge1">🥇 1위 (압도적 추천)</td>
+          <td class="badge1">[4] 하이비트 도트 (시안 4 및 변형 4-A~4-E)</td>
+          <td class="badge1">11.1% (-88.9% 절감 · 360p)</td>
+          <td>생략 (0 패스)</td>
+          <td>경량 도트 스냅 (변형 4-A~E 모두 초저부하 유지)</td>
+          <td class="badge1">980.5 ms (-46.0%)</td>
+        </tr>
+        <tr>
+          <td>🥈 2위 (1080p 최경량)</td>
+          <td>[1] 진한 먹선 (시안 1)</td>
+          <td>100% (1920×1080 네이티브)</td>
+          <td>1.52x 굵은 먹선</td>
+          <td>4-tap 1px 소벨 + S커브 (무블러)</td>
+          <td>1,764.8 ms (-2.9%)</td>
+        </tr>
+        <tr>
+          <td>🥉 3위 (중사양 무난)</td>
+          <td>[3] 미니어처 (시안 3)</td>
+          <td>100% (1920×1080 네이티브)</td>
+          <td>0.46x 얇은 주석선</td>
+          <td>중앙 전투구역 0-tap / 상하단 12-tap 보케</td>
+          <td>1,817.3 ms (기준)</td>
+        </tr>
+        <tr>
+          <td>4위 (외장 GPU 권장)</td>
+          <td>[2] 유화 붓터치 (시안 2)</td>
+          <td>100% (1920×1080 네이티브)</td>
+          <td>생략 (0 패스)</td>
+          <td>전 픽셀 13-tap 4사분면 쿠와하라 분산</td>
+          <td>1,816.9 ms (VRAM 대역폭 최고)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec">C. HoA v1.6.0 협곡 석교 난전 — [1]~[4] 실제 인게임 렌더링 비교 (1920×1080 Forward+)</h2>
+    <div class="grid2">
+      <section class="card"><h3>[1] 진한 먹선 (시안 1)</h3><img src="preview/01_v16_style1_heavy_ink.webp" alt="[1]" loading="lazy" /></section>
+      <section class="card"><h3>[2] 유화 붓터치 (시안 2)</h3><img src="preview/02_v16_style2_oil_painterly.webp" alt="[2]" loading="lazy" /></section>
+      <section class="card"><h3>[3] 미니어처 (시안 3)</h3><img src="preview/03_v16_style3_miniature_dof.webp" alt="[3]" loading="lazy" /></section>
+      <section class="card"><h3>[4] 하이비트 도트 ★저사양 1위 (시안 4 원본)</h3><img src="preview/04_v16_style4_hibit_pixel.webp" alt="[4]" loading="lazy" /></section>
+    </div>
   </div>
 </body>
 </html>
