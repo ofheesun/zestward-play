@@ -1,116 +1,81 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>블레이드 &amp; 다이 (Blade &amp; Die) v0.2.0 — 실제 Godot 4.7.2 실행 캡처 갤러리</title>
-  <style>
-    :root { --bg:#0d1018; --panel:#171d2b; --border:#c98a3e; --steel:#38435a; --text:#f2ede4; --muted:#9fb0c7; --gold:#ffd275; --cyan:#58c4dd; }
-    * { box-sizing:border-box; }
-    body { margin:0; padding:16px 14px 48px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Segoe UI",sans-serif; }
-    .wrap { max-width:1180px; margin:0 auto; }
-    header { background:var(--panel); border:2px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
-    h1 { margin:0 0 8px; font-size:21px; color:var(--gold); line-height:1.35; }
-    .notice { margin:0 0 12px; font-size:13.5px; color:var(--muted); line-height:1.55; }
-    .cta-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-    .dl-btn { display:inline-block; background:#e89b48; color:#12151e; font-weight:700; text-decoration:none; padding:10px 16px; border-radius:8px; font-size:14px; }
-    .nav-bar { position:sticky; top:0; z-index:10; background:rgba(13,16,24,0.94); backdrop-filter:blur(6px); padding:10px 0; margin-bottom:14px; display:flex; gap:7px; overflow-x:auto; white-space:nowrap; border-bottom:1px solid var(--steel); }
-    .nav-pill { display:inline-block; padding:7px 12px; border-radius:999px; background:var(--panel); border:1px solid var(--steel); color:var(--text); text-decoration:none; font-size:13px; font-weight:600; }
-    .grid { display:grid; grid-template-columns:1fr; gap:20px; }
-    .card { background:var(--panel); border:1px solid var(--steel); border-radius:12px; overflow:hidden; box-shadow:0 10px 28px rgba(0,0,0,0.45); }
-    .card-hdr { padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; border-bottom:1px solid var(--steel); }
-    .badge { background:var(--cyan); color:#0c131d; font-weight:700; font-size:12px; padding:3px 9px; border-radius:6px; }
-    .card-hdr h2 { margin:0; font-size:16px; color:var(--gold); }
-    .card img { display:block; width:100%; height:auto; background:#07090e; }
-    .desc { margin:0; padding:12px 16px; font-size:14px; color:var(--muted); line-height:1.5; }
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Blade &amp; Die v0.3.0 (A안 상하 대좌형) — Godot 4.7.2 실기 캡처 갤러리</title>
+<style>
+  :root { --bg:#100E12; --surface:#1B1618; --border:#C98A3E; --crimson:#D94652; --text:#F2EDE4; --muted:#B5ABA2; --accent:#FFD275; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:20px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; }
+  header { max-width:1240px; margin:0 auto 22px; padding:18px 22px; background:var(--surface); border:2px solid var(--border); border-radius:10px; }
+  h1 { margin:0 0 8px; font-size:23px; color:var(--accent); }
+  .badge { display:inline-block; padding:3px 9px; border-radius:5px; font-size:12px; font-weight:700; margin-right:6px; background:#2D0E15; color:#FF9EA6; border:1px solid var(--crimson); }
+  .notice { margin:8px 0 0; font-size:14px; color:var(--muted); line-height:1.55; }
+  .grid { max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:22px; }
+  .card { margin:0; background:var(--surface); border:1px solid #4A3B32; border-radius:10px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.5); }
+  .card img { display:block; width:100%; height:auto; background:#0B0A0D; }
+  figcaption { padding:14px 18px; }
+  figcaption h3 { margin:0 0 6px; font-size:17px; color:var(--accent); }
+  figcaption p { margin:0; font-size:14px; color:var(--muted); line-height:1.45; }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>⚔️ 《블레이드 &amp; 다이》 v0.2.0 — 무도움말 3×3 직관 개편 실기 캡처 (1920×1080)</h1>
-      <p class="notice">[G-004 프로토타입 안내] 실제 Godot 4.7.2 프레임버퍼 캡처입니다(이미지를 탭하면 1920×1080 원본 확대). 현재 Suno BGM은 보류 상태이며, 검토 후 3×3 직관 규칙·화면 구도를 고정(LOCKED)할지 결정합니다.</p>
-      <div class="cta-row">
-        <a class="dl-btn" href="https://drive.google.com/file/d/1n71XDSFswHRtuH-z257ORpOh4ivriEHZ/view" target="_blank" rel="noopener">⬇ Windows 64-bit 설치파일 다운로드 (v0.2.0 Setup.exe · 36MB)</a>
-      </div>
-    </header>
-    <nav class="nav-bar"><a class="nav-pill" href="#shot-0">1. 3×3 전투 대치</a>
-<a class="nav-pill" href="#shot-1">2. 대장간 단조</a>
-<a class="nav-pill" href="#shot-2">3. 연쇄 타격</a>
-<a class="nav-pill" href="#shot-3">4. ? 규칙 요약</a>
-<a class="nav-pill" href="#shot-4">5. 타이틀</a>
-<a class="nav-pill" href="#shot-5">6. EN 전투</a>
-<a class="nav-pill" href="#shot-6">7. EN 대장간</a></nav>
-    <main class="grid"><article class="card" id="shot-0">
-      <div class="card-hdr">
-        <span class="badge">1. 3×3 전투 대치</span>
-        <h2>01 · 직관 3×3 보드 + 3열 보스 쇠컵 1:1 대치 (KO)</h2>
-      </div>
-      <a href="02_battle_lane_clash.webp" target="_blank" title="클릭하면 1920×1080 원본 해상도로 열립니다">
-        <img src="02_battle_lane_clash.webp" alt="01 · 직관 3×3 보드 + 3열 보스 쇠컵 1:1 대치 (KO)" loading="eager" />
-      </a>
-      <p class="desc">상단 보스 쇠컵 3개와 하단 3×3 보드 열이 1:1 일치: 1열 반격(+9!), 가로줄 ×1.5 황금 빔, 3열 세로 완성으로 숨겨진 보스 쇠컵 즉시 격파!</p>
-    </article>
-<article class="card" id="shot-1">
-      <div class="card-hdr">
-        <span class="badge">2. 대장간 단조</span>
-        <h2>02 · 대장간 모루 2회 망치질 & 되돌리기 (KO)</h2>
-      </div>
-      <a href="05_forge_anvil.webp" target="_blank" title="클릭하면 1920×1080 원본 해상도로 열립니다">
-        <img src="05_forge_anvil.webp" alt="02 · 대장간 모루 2회 망치질 & 되돌리기 (KO)" loading="eager" />
-      </a>
-      <p class="desc">주사위 5개(30면)가 계열 색상으로 한눈에 구분되며, 빨간 해골 면을 새 룬으로 덮어쓰고 규칙 변형 유물을 선택합니다.</p>
-    </article>
-<article class="card" id="shot-2">
-      <div class="card-hdr">
-        <span class="badge">3. 연쇄 타격</span>
-        <h2>03 · 좌→우 연쇄 참격 & 지연 체력 바 (KO)</h2>
-      </div>
-      <a href="04_slash_impact.webp" target="_blank" title="클릭하면 1920×1080 원본 해상도로 열립니다">
-        <img src="04_slash_impact.webp" alt="03 · 좌→우 연쇄 참격 & 지연 체력 바 (KO)" loading="eager" />
-      </a>
-      <p class="desc">실행 시 좌→우 스텝 순서로 영웅이 돌진 참격하며 피격 플래시, 데미지 팝업, 보스 지연 체력 바가 동기화됩니다.</p>
-    </article>
-<article class="card" id="shot-3">
-      <div class="card-hdr">
-        <span class="badge">4. ? 규칙 요약</span>
-        <h2>04 · 선택형 [? 규칙] 10초 요약 카드 (KO)</h2>
-      </div>
-      <a href="03_quick_rules_modal.webp" target="_blank" title="클릭하면 1920×1080 원본 해상도로 열립니다">
-        <img src="03_quick_rules_modal.webp" alt="04 · 선택형 [? 규칙] 10초 요약 카드 (KO)" loading="eager" />
-      </a>
-      <p class="desc">본 전투 화면에서는 줄글 설명을 완전히 없애고, 원할 때만 상단 [? 규칙] 버튼으로 열어보는 3장 핵심 카드입니다.</p>
-    </article>
-<article class="card" id="shot-4">
-      <div class="card-hdr">
-        <span class="badge">5. 타이틀</span>
-        <h2>05 · 타이틀 화면 (KO · 1920×1080)</h2>
-      </div>
-      <a href="01_title.webp" target="_blank" title="클릭하면 1920×1080 원본 해상도로 열립니다">
-        <img src="01_title.webp" alt="05 · 타이틀 화면 (KO · 1920×1080)" loading="eager" />
-      </a>
-      <p class="desc">3×3 룬 보드 · 3열 쇠컵 대치 · 주사위 단조 — 결투장 입장 원클릭 시작.</p>
-    </article>
-<article class="card" id="shot-5">
-      <div class="card-hdr">
-        <span class="badge">6. EN 전투</span>
-        <h2>06 · Dual-Native 영문 전투 화면 (EN)</h2>
-      </div>
-      <a href="06_en_battle.webp" target="_blank" title="클릭하면 1920×1080 원본 해상도로 열립니다">
-        <img src="06_en_battle.webp" alt="06 · Dual-Native 영문 전투 화면 (EN)" loading="eager" />
-      </a>
-      <p class="desc">영문 UI 조판 및 3대 실시간 콤보 카드(ACTIVE ×2 / ×1) 가독성 검증.</p>
-    </article>
-<article class="card" id="shot-6">
-      <div class="card-hdr">
-        <span class="badge">7. EN 대장간</span>
-        <h2>07 · Dual-Native 영문 대장간 화면 (EN)</h2>
-      </div>
-      <a href="07_en_forge.webp" target="_blank" title="클릭하면 1920×1080 원본 해상도로 열립니다">
-        <img src="07_en_forge.webp" alt="07 · Dual-Native 영문 대장간 화면 (EN)" loading="eager" />
-      </a>
-      <p class="desc">영문 룬 면·유물 3종 줄바꿈 및 폭 안전성 검증.</p>
-    </article></main>
-  </div>
+<header>
+  <span class="badge">v0.3.0 · A안 상하 정면 대좌형 적용</span>
+  <h1>《블레이드 &amp; 다이》 (Blade &amp; Die) — Godot 4.7.2 실제 실행 캡처 갤러리</h1>
+  <p class="notice">[프로토타입/Vertical Slice 고지 · G-004] 선택하신 A안(보스 상단 석판 &amp; 붉은 가시 쇠컵 vs 플레이어 하단 황동 단조 탁자 &amp; 황동 건틀릿)을 실제 Godot 4.7.2 엔진에 1:1 구현하여 촬영한 1920×1080 실기 화면입니다. 검토 후 이 레이아웃으로 확정(LOCKED)할지 결정해 주세요.</p>
+</header>
+<main class="grid">
+        <figure class="card">
+          <img src="01_title.webp" alt="01 · 타이틀 화면 (KO · 1920×1080)" loading="lazy"/>
+          <figcaption>
+            <h3>01 · 타이틀 화면 (KO · 1920×1080)</h3>
+            <p>상하 정면 대좌형(A안) 테이블탑 다크 판타지 — 보스 석판(상단) vs 내 황동 단조 탁자(하단)</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="02_turn_start_cups.webp" alt="02 · 턴 시작: 보스가 맞은편에서 쥔 붉은 가시 쇠컵 3개 vs 내 황동 건틀릿 & 단조 주사위 (KO)" loading="lazy"/>
+          <figcaption>
+            <h3>02 · 턴 시작: 보스가 맞은편에서 쥔 붉은 가시 쇠컵 3개 vs 내 황동 건틀릿 & 단조 주사위 (KO)</h3>
+            <p>보스의 두 손 사이에서 쏟아진 적 주사위 2개 + 보라 연기가 피어오르는 비공개 가시 쇠컵(투시 버튼) + 빈 보드 드래그 유도</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="03_battle_lane_clash.webp" alt="03 · 3×3 룬 보드 배치 & 3대 콤보 실시간 점등 (KO)" loading="lazy"/>
+          <figcaption>
+            <h3>03 · 3×3 룬 보드 배치 & 3대 콤보 실시간 점등 (KO)</h3>
+            <p>1열 반격(+9!), 가로줄 ×1.5 황금 빔, 3열 세로 3칸 완성으로 맞은편 보스의 비공개 쇠컵 즉시 격파!</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="04_slash_impact.webp" alt="04 · 테이블 너머 실제 연쇄 타격 & 피격 반동 순간 (KO)" loading="lazy"/>
+          <figcaption>
+            <h3>04 · 테이블 너머 실제 연쇄 타격 & 피격 반동 순간 (KO)</h3>
+            <p>하단 황동 건틀릿 전진 타격, 용암 참격 궤적, Hit Flash, 데미지 팝업 및 보스 지연 체력 바</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="05_quick_rules_modal.webp" alt="05 · 선택형 [? 규칙] 10초 요약 카드 모달 (KO)" loading="lazy"/>
+          <figcaption>
+            <h3>05 · 선택형 [? 규칙] 10초 요약 카드 모달 (KO)</h3>
+            <p>전투 화면 줄글 0% 유지 — 모달 오픈 시 좌하단 건틀릿 자동 숨김 처리로 간섭 0%</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="06_forge_anvil.webp" alt="06 · 승리 보상: 대장간 모루 2회 단조 & 되돌리기 (KO)" loading="lazy"/>
+          <figcaption>
+            <h3>06 · 승리 보상: 대장간 모루 2회 단조 & 되돌리기 (KO)</h3>
+            <p>주사위 5개×6면(빨간 해골 강조) 위 새 룬 덮어쓰기 + 되돌리기 + 규칙 변형 유물 선택</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <img src="07_en_battle_clash.webp" alt="07 · Dual-Native 영문 모드 LQA 실기 캡처 (EN)" loading="lazy"/>
+          <figcaption>
+            <h3>07 · Dual-Native 영문 모드 LQA 실기 캡처 (EN)</h3>
+            <p>▼ BOSS TERRITORY / ▼ BOSS IRON CUPS vs 🛡 MY FORGE TABLE 완벽 분리 및 영문 가독성 확인</p>
+          </figcaption>
+        </figure>
+</main>
 </body>
 </html>
