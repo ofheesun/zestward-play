@@ -30,13 +30,13 @@
     <h1>HoA v2.1.0 2K 도자기 질감 미니어처 단일 파이프라인 및 3D 조형 개편 실기 보드</h1>
     <div class="notice">
       <strong>[현재 미완성 및 보류 범위, 이번 단계 평가 대상 (G004, G005, G015, G016, G017)]</strong><br/>
-      1. <strong>이번 완료 범위:</strong> 선택하신 <strong>시안 2 도자기 질감 미니어처</strong>를 네이티브 <strong>2K (2560x1440)</strong> 단일 패스 파이프라인(420p 축소 및 뭉침 필터 전면 제거, 3D 중복 드로우콜 50% 절감)으로 구현하고, 첨부하신 4K 3D 원화에 맞춰 세라핀과 적군 5종의 각면 조형을 전면 개편했습니다.<br/>
-      2. <strong>검증 경계 정직 안내:</strong> 리눅스 클라우드 환경에서 네이티브 Forward+ 2K 렌더링 캡처 8종과 단위 테스트 126건, 웹 E2E 검증, Windows 설치파일 패키징까지 실측 완료했으며 물리 Windows PC Direct3D 12 구동은 아래 설치파일로 직접 확인하실 수 있습니다.<br/>
-      3. <strong>차기 보류 항목:</strong> 이번 v2.1.0 화풍 및 조형 고정 승인 후 추가 클래스 2인(베른, 알드릭), 부위별 장비 외형 교체, Suno 배경음악 연동을 진행합니다.
+      1. <strong>이번 완료 범위:</strong> 선택하신 <strong>시안 2 도자기 질감 미니어처</strong>를 네이티브 <strong>2K (2560x1440)</strong> AgX 단일 패스 파이프라인(420p 축소 및 뭉침 필터 전면 제거, 3D 중복 드로우콜 50% 절감)으로 구현하고, 첨부하신 4K 3D 캐릭터 레퍼런스에 맞춰 세라핀과 적군 5종의 각면 조형 및 다중 마석 연쇄, 고유와 전설 5대 전술 각인을 전면 개편했습니다.<br/>
+      2. <strong>검증 경계 정직 안내:</strong> 리눅스 클라우드 환경에서 네이티브 Forward+ 2K 렌더링 캡처 8종과 단위 테스트 132건, 웹 E2E 검증, Windows 설치파일 패키징까지 실측 완료했으며 물리 Windows PC Direct3D 12 구동은 아래 설치파일로 직접 확인하실 수 있습니다.<br/>
+      3. <strong>차기 보류 항목:</strong> 이번 v2.1.0 화풍 및 조형 고정 승인 후 추가 클래스 2인(베른, 알드릭), 가방 일괄 분해, 부위별 장비 외형 교체, Suno 배경음악 연동을 진행합니다.
     </div>
 
     <div class="cta">
-      <a href="downloads/HoA_v2.1.0_Win64_Setup.exe" download>Windows 64비트 설치파일 다운로드 (HoA v2.1.0, 37.74 MB)</a>
+      <a href="downloads/HoA_v2.1.0_Win64_Setup.exe" download>Windows 64비트 설치파일 다운로드 (HoA v2.1.0, 37.78 MB)</a>
       <a class="sub" href="https://drive.google.com/file/d/1Q8sXKfPg_NW_WxwFLxAoMCiDOzrQzZfW/view?usp=sharing" target="_blank" rel="noopener">Google Drive 설치파일 열기</a>
       <a class="sub" href="play/index.html" target="_blank" rel="noopener">보조 WebGL2 프리뷰 실행 (2K 도자기 미니어처)</a>
     </div>
@@ -52,14 +52,14 @@
     <script>
     (function(){
       var items = [
-        ["1. 벨가드 석교 전투 2K 실기", "preview/02_v21_bridge_combat_2k.webp", "시안 2 도자기 질감 미니어처 2K 실기: 뭉침 없는 사암 석판, 적 투구 상단 황금 도자기 유약 반사광, 예리한 상아 황금 초승달 검기와 2K UI"],
-        ["2. 세라핀 3D 조형 1대1 대조 시트", "preview/00_v21_seraphine_3d_overhaul_vs_ref_2k.webp", "좌측 첨부 4K 3D 캐릭터 원화 전체 및 확대본 대 우측 실시간 Godot 4.7 2K 도자기 셰이더 전후면, 흉상, 허리 성구 패 실기"],
+        ["1. 벨가드 석교 전투 2K 실기", "preview/02_v21_bridge_combat_2k.webp", "시안 2 도자기 질감 미니어처 2K 실기: 뭉침 없는 사암 석판, 적 투구와 방패 상단 황금 도자기 유약 반사광, 초승달 검기와 2K UI"],
+        ["2. 세라핀 3D 조형 1대1 대조 시트", "preview/00_v21_seraphine_3d_overhaul_vs_ref_2k.webp", "좌측 첨부 4K 3D 캐릭터 레퍼런스 전체 및 확대본 대 우측 실시간 Godot 4.7 2K 도자기 셰이더 전후면, 흉상, 허리 성구 패 실기"],
         ["3. 전 유닛 6종 3D 피규어 라인업", "preview/01_v21_3d_lineup_all6_2k.webp", "세라핀, 철갑 군견, 창방패 보병, 석궁병, 중장 집행자, 초대형 군주 하콘 2K 각면 조형 및 무절단 도자기 윤곽선"],
-        ["4. 시안 2 기준 이미지 (대조용)", "candidates_v21/02_v21_cand2_ceramic_gouache_diorama.webp", "직전 단계에서 선택하신 시안 2 도자기 질감 미니어처 기준 원화 이미지"],
+        ["4. 시안 2 기준 이미지 (대조용)", "candidates_v21/02_v21_cand2_ceramic_gouache_diorama.webp", "직전 단계에서 선택하신 시안 2 도자기 질감 미니어처 기준 이미지"],
         ["5. Q 도약 강타 및 지면 파쇄", "preview/03_v21_q_leap_slam_2k.webp", "포물선 도약 강타와 방사형 파편, 원형 문양, 화톳불 상승 불티 파티클"],
-        ["6. 초대형 군주 하콘 보스전", "preview/04_v21_boss_sovereign_2k.webp", "청록 균열 관문 앞 초대형 군주 하콘 조우 및 바닥 예고 장판 시인성"],
-        ["7. 2영지 수로 (미니어처 심도 꺼짐)", "preview/05_v21_domain2_sluiceway_2k.webp", "M 키로 상하단 미니어처 흐림을 끄고 화면 전체 2K 칼핀 선명도와 서리 마석 얼음 폭발을 확인한 화면"],
-        ["8. 검은 말뚝 야영지 2K 대장간", "preview/06_v21_outpost_forge_2k.webp", "2560x1440 해상도에 맞춰 2배 고해상도 타이포그래피로 정돈된 +20 대장간과 마석 장착 창"],
+        ["6. 초대형 군주 하콘 보스전", "preview/04_v21_boss_sovereign_2k.webp", "청록 황금 소용돌이 균열 관문 앞 초대형 군주 하콘 조우 및 외곽 석조 옹벽 마감"],
+        ["7. 2영지 수로 (미니어처 심도 꺼짐)", "preview/05_v21_domain2_sluiceway_2k.webp", "M 키로 상하단 미니어처 흐림을 끄고 2영지 석조 수로 기둥과 서리 마석 얼음 폭발을 확인한 화면"],
+        ["8. 검은 말뚝 야영지 2K 대장간", "preview/06_v21_outpost_forge_2k.webp", "2560x1440 해상도 무말줄임 가방, 고유와 전설 전술 각인, 무기 및 방어구 다중 마석 연쇄 장착 창"],
         ["9. 영문 HUD 및 조작 도움말", "preview/07_v21_english_hud_help_2k.webp", "실시간 한영 전환 및 특수기호와 하이픈을 배제한 깔끔한 조작 및 원소 연쇄 안내 카드"]
       ];
       var tabs = document.getElementById("swTabs"), img = document.getElementById("swImg"), lnk = document.getElementById("swLink"), cap = document.getElementById("swCap");
@@ -82,7 +82,7 @@
     <h2 class="sec">전체 2K (2560x1440) 네이티브 실기 갤러리</h2>
     <div class="grid2">
       <div class="card">
-        <h3>세라핀 3D 조형 개편 1대1 대조 시트 (첨부 4K 원화 대 실시간 2K 실기)</h3>
+        <h3>세라핀 3D 조형 개편 1대1 대조 시트 (첨부 4K 3D 레퍼런스 대 실시간 2K 실기)</h3>
         <p>7첨 왕관, 필리그리 목 갑주와 하트형 흉갑, 3단 코르셋, 2중 허리 사슬과 각인 성구 패 4개, 사선 허벅지 장갑과 거치 대검 비교</p>
         <a href="preview/00_v21_seraphine_3d_overhaul_vs_ref_2k.webp" target="_blank" rel="noopener"><img src="preview/00_v21_seraphine_3d_overhaul_vs_ref_2k.webp" alt="세라핀 3D 대조 시트" /></a>
       </div>
