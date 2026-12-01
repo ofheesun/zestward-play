@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>몬스터 리코셰 (Beast Ricochet) v0.1.0 — 실행 캡처 갤러리 & 플레이</title>
+<title>몬스터 리코셰 (Beast Ricochet) v0.2.0 — 1초 직관 아케이드 화면구성 & 플레이</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0f131c; color: #f4f7fc; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.5; padding: 24px 16px 60px; }
@@ -26,33 +26,33 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>몬스터 리코셰 (Beast Ricochet) · v0.1.0 Vertical Slice</h1>
-  <p class="sub">A+B 하이브리드 확정 시안 계승 · 슬링샷 핀볼 연쇄 충돌 × 실시간 ★3 합체 진화 RPG (Godot 4.7.2)</p>
+  <h1>몬스터 리코셰 (Beast Ricochet) · v0.2.0 (UX 시안 1 개편본)</h1>
+  <p class="sub">1초 직관 아케이드 화면구성 · 아군 번호 구슬(#1~4) · 보스 육각 알 방패 · 슬림 1~4 순서카드 (Godot 4.7.2)</p>
 
   <div class="notice">
-    <strong>[프로토타입 / 미완성 요소 안내 (G-004)]</strong> 본 빌드는 4스테이지 레이드 + 12종 몬스터 진화 + 6종 전술 유물 + 무손실 48kHz WAV 효과음 10종을 담은 <b>Phase 05 Vertical Slice (v0.1.0)</b>입니다. Suno 전용 BGM 트랙, 다회차 영구 도감 세이브, 구슬 내부 다프레임 숨쉬기 모션은 디렉터 <code>LOCKED</code> 승인 후 <code>Phase 06</code>에서 확장됩니다. 최고 그래픽·오디오 품질은 <b>Windows 64-bit 네이티브 설치파일</b> 기준으로 검증해 주세요.
+    <strong>[프로토타입 / 미완성 요소 안내 (G-004)]</strong> 본 빌드는 <b>UX 시안 1</b> 기반 1초 직관 레이아웃 + 4스테이지 단계적 기믹 + 12종 몬스터 진화 + 무손실 48kHz WAV 효과음 10종을 담은 <b>v0.2.0 Vertical Slice</b>입니다. Suno 전용 BGM, 다회차 영구 세이브, 보스 이동 패턴은 <code>LOCKED</code> 승인 후 <code>Phase 06</code>에서 확장됩니다. 최고 품질은 <b>Windows 64-bit 설치파일</b>로 확인해 주세요.
   </div>
 
   <div class="cta-row">
-    <a class="btn btn-win" href="https://drive.google.com/file/d/1pxvIxg8oDXQjQzeBMQYeTOeT17259mbG/view?usp=drivesdk" target="_blank" rel="noopener">💻 Windows 64-bit 설치파일 다운로드 (BeastRicochet_v0.1.0_Win64_Setup.exe · 39.7MB)</a>
+    <a class="btn btn-win" href="https://drive.google.com/file/d/1pxvIxg8oDXQjQzeBMQYeTOeT17259mbG/view?usp=drivesdk" target="_blank" rel="noopener">💻 Windows 64-bit 설치파일 다운로드 (BeastRicochet_v0.2.0_Win64_Setup.exe · 39.7MB)</a>
     <a class="btn btn-web" href="play/">🎮 브라우저 보조 플레이어블 열기 (Godot 4.7.2 WebGL2)</a>
   </div>
 
-  <h2>실제 Godot 4.7.2 OpenGL3 1920×1080 실행 캡처 (한국어 · Dual-Native KO)</h2>
+  <h2>실제 Godot 4.7.2 OpenGL3 1920×1080 실행 캡처 (한국어 · v0.2.0 UX 시안 1)</h2>
   <div class="grid">
-    <div class="card"><img src="gallery/ko_02_aim_fusion_preview.webp" alt="KO Aim Preview"><div class="cap"><b>① 결정론적 반사 조준 & ★3 합체 예고</b>45° 황동 레일 · 부분 충전(1/2) 호 · 합체 직후 반사 0.00px 일치 예고선 · 예상 피해(-83)</div></div>
-    <div class="card"><img src="gallery/ko_03_fusion_crash_impact.webp" alt="KO Fusion Crash"><div class="cap"><b>② 아군 충돌 즉시 ★3 합체 진화 컷인</b>불꽃 도마뱀 + 강철 거북 충돌 즉시 ★3 용암 중장갑 거룡 변신 & 필드 비가림 사선 컷인</div></div>
-    <div class="card"><img src="gallery/ko_04_stage4_raid_action.webp" alt="KO Stage 4"><div class="cap"><b>③ 4투기장 빙하 중장갑 기룡 & x2 복제문</b>부위 장갑 파괴(+1턴 보스 경직) · x2 복제 게이트 · 프리즘 알 가방 비행 착탄</div></div>
-    <div class="card"><img src="gallery/ko_05_hatchery_evolution.webp" alt="KO Hatchery"><div class="cap"><b>④ 몬스터 부화장(5선택지) & 유물 드래프트</b>부대원 4종 상위 진화 + 전 부대 야성 단련(완전 회복) 5카드 전면 노출</div></div>
-    <div class="card"><img src="gallery/ko_06_beast_codex.webp" alt="KO Codex"><div class="cap"><b>⑤ 3열 진화 계보 도감 (★1→★2→★3)</b>4대 원소 계보 트리 및 미발견 ★3 합체종 실루엣 도감</div></div>
-    <div class="card"><img src="gallery/ko_01_title_screen.webp" alt="KO Title"><div class="cap"><b>⑥ 타이틀 & 3초 핵심 전술 가이드</b>줄글 팝업 없는 직관 3카드 구성 · 한/영 즉시 전환</div></div>
+    <div class="card"><img src="gallery/v2_ko_02_stage1_first_glance.webp" alt="KO First Glance"><div class="cap"><b>① 첫 화면 1초 직관 구성</b>아군만 번호 구슬(#1~4) · #1 하향 당김(▼) 가이드 · [⚔ 2턴 뒤 -44] · 육각 알 방패(♥210) · 슬림 1~4 순서카드</div></div>
+    <div class="card"><img src="gallery/v2_ko_03_aim_callout_preview.webp" alt="KO Aim Callout"><div class="cap"><b>② 새총 당김 & 0오차 예상 피해</b>첫 반사 고스트 구슬 원 · [⚡ 동료 협동공격! / 🎯 약점 2배 피해!] 말풍선 & 예상 피해(-671)</div></div>
+    <div class="card"><img src="gallery/v2_ko_04_fusion_crash_impact.webp" alt="KO Fusion Crash"><div class="cap"><b>③ 3번 동료 충돌 즉시 ★3 거대 합체</b>360° 황금 링(◆ ◆) 3번 동료 충돌 즉시 ★3 용암 중장갑 거룡 변신 & 비차폐 상단 컷인</div></div>
+    <div class="card"><img src="gallery/v2_ko_05_stage4_x2_laser_gate.webp" alt="KO Stage 4"><div class="cap"><b>④ 가로형 [┣━━ x2 ━━┫] 복제 레이저 관문</b>다이아몬드 >>> 가속 발판 · 8각 폭탄 통 · 육각 알 방패 기믹 완전 분리</div></div>
+    <div class="card"><img src="gallery/v2_ko_06_hatchery_evolution.webp" alt="KO Hatchery"><div class="cap"><b>⑤ 쉬운 용어 알 부화장 (5선택지)</b>동료 상위 진화 또는 [❤️ 체력 100% 회복 + 전원 공격력 +18%]</div></div>
+    <div class="card"><img src="gallery/v2_ko_01_title_screen.webp" alt="KO Title"><div class="cap"><b>⑥ 줄글 없는 3초 핵심 타이틀</b>① 구슬 당겨 발사 · ② 동료 맞춰 ★3 합체 · ③ 뿔 부숴 알 획득·진화</div></div>
   </div>
 
-  <h2>Global English Captures (Dual-Native EN)</h2>
+  <h2>Global English Captures (Dual-Native EN · v0.2.0)</h2>
   <div class="grid">
-    <div class="card"><img src="gallery/en_02_aim_fusion_preview.webp" alt="EN Aim Preview"><div class="cap"><b>1. Deterministic Aim & ★3 Fusion Preview</b>45° corner rails, 1/2 charge arc, 0.00px post-fusion bounce ray & Est. -83</div></div>
-    <div class="card"><img src="gallery/en_03_fusion_crash_impact.webp" alt="EN Fusion Crash"><div class="cap"><b>2. Mid-Shot ★3 Fusion Crash Cut-In</b>Instant transformation into ★3 Molten Mecha-Dragon</div></div>
-    <div class="card"><img src="gallery/en_05_hatchery_evolution.webp" alt="EN Hatchery"><div class="cap"><b>3. Beast Hatchery (5 Options) & Relic Draft</b>All 4 squad evolutions + Temper & Full Heal + 3 Tactical Relics</div></div>
+    <div class="card"><img src="gallery/v2_en_02_stage1_first_glance.webp" alt="EN First Glance"><div class="cap"><b>1. 1-Second Intuitive Playfield</b>Numbered ally marbles (#1~4), [⚔ In 2T: -44 HP], ♥210 Egg-Shields & Slim Cards</div></div>
+    <div class="card"><img src="gallery/v2_en_03_aim_callout_preview.webp" alt="EN Aim Callout"><div class="cap"><b>2. Contextual Aim Callouts & Exact Preview</b>Ghost marble footprint, directional ray & [⚡ Ally Assist!] bubble</div></div>
+    <div class="card"><img src="gallery/v2_en_05_stage4_x2_laser_gate.webp" alt="EN Stage 4"><div class="cap"><b>3. Horizontal x2 Laser Gate</b>Distinct mechanical shapes for pads, kegs, and pass-through laser gates</div></div>
   </div>
 </div>
 </body>
