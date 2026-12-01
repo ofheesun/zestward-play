@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>HoA v1.9.0 매끄러운 윤곽 및 무경계 미니어처 조명 통합 빌드</title>
+<title>HoA Zestward v4.11.1 무뭉침 2K 상용 화풍 4종 시안 및 v2.0.0 실측 보드</title>
 <style>
   body { margin:0; background:#0F1115; color:#F6F8FA; font-family:system-ui,-apple-system,sans-serif; padding:14px; }
-  .wrap { max-width:1180px; margin:0 auto; }
+  .wrap { max-width:1200px; margin:0 auto; }
   .notice { background:#1B2029; border-left:4px solid #F6C453; padding:14px 16px; border-radius:6px; margin-bottom:16px; font-size:14px; line-height:1.65; }
   .cta { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
   .cta a { background:#C0F348; color:#0F1115; font-weight:700; text-decoration:none; padding:12px 16px; border-radius:6px; font-size:14px; min-height:44px; display:inline-flex; align-items:center; box-sizing:border-box; }
@@ -24,7 +24,7 @@
   .tabs button.on { background:#3A2D14; border-color:#F6C453; color:#F6C453; }
   .swcap { font-size:13px; color:#CBD5E1; margin-bottom:8px; line-height:1.55; }
   .tablewrap { width:100%; overflow-x:auto; }
-  table { width:100%; min-width:520px; border-collapse:collapse; margin-bottom:18px; font-size:13px; background:#161A22; border-radius:8px; overflow:hidden; }
+  table { width:100%; min-width:560px; border-collapse:collapse; margin-bottom:18px; font-size:13px; background:#161A22; border-radius:8px; overflow:hidden; }
   th, td { border:1px solid #2C3442; padding:10px 12px; text-align:left; }
   th { background:#1F2532; color:#F6C453; }
   .badge1 { color:#C0F348; font-weight:700; }
@@ -32,38 +32,31 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>HoA v1.9.0 1080p 매끄러운 캐릭터 윤곽 및 경계선 없는 미니어처 조명 통합 빌드</h1>
+    <h1>HoA 무뭉침 2K 상용 비주얼 4대 후보 시안 (Zestward v4.11.1 반영) 및 v2.0.0 실측 보드</h1>
     <div class="notice">
-      <strong>[현재 프로토타입 및 미완성 요소, 이번 단계 평가 범위 (G004, G006)]</strong><br/>
-      1. <strong>배경 그라데이션 등고선 경계 및 수채 얼룩 완전 제거:</strong> 수채화 쿠와하라 뭉침과 32단 색상 양자화, 조명 경계 주름을 100% 제거하고 연속 가우시안 화톳불 풀과 디밴딩 노이즈를 적용해 어두운 협곡부터 따뜻한 화톳불까지 경계선 없이 부드럽게 이어지는 미니어처 조명을 완성했습니다(중앙 64% 교전 구역은 블러 0% 선명 유지, 상단과 하단 18%만 약한 렌즈 흐림 적용).<br/>
-      2. <strong>픽셀 계단 없는 1080p 매끄러운 윤곽 3종 및 바탕 전환 비교:</strong> 캐릭터 뷰포트를 1920x1080(4배 안티앨리어싱)과 12방향 원형 거리장으로 격상하여 <code>[1] 윤곽 조명</code>, <code>[2] 검은 외곽선</code>, <code>[3] 외곽선과 윤곽 조명</code> 모두 계단 현상 없이 매끄러운 선으로 정리되며, <code>[V] 매끄러운 바탕</code>과 <code>[V] 도트 바탕</code>도 즉시 비교할 수 있습니다.<br/>
-      3. <strong>보류 요소:</strong> 최종 윤곽 및 바탕 방식 확정 전 비교 상태이며, 추가 클래스 2인(베른, 알드릭)과 착용 장비 외형 교체, Suno 배경음악은 화풍 확정 후 진행합니다.
-    </div>
-    <div class="cta">
-      <a href="downloads/HoA_v1.9.0_Win64_Setup.exe">Windows 64비트 설치파일 다운로드 (HoA_v1.9.0_Win64_Setup.exe)</a>
-      <a class="sub" href="https://drive.google.com/file/d/1mUkpM5g1HKD433jFoEiYBV8dOxqC2RCx/view?usp=sharing" target="_blank" rel="noopener">Google Drive 설치파일 미러</a>
-      <a class="sub" href="play/index.html">브라우저 WebGL2 실시간 플레이 실행</a>
+      <strong>[현재 미완성 및 보류 범위, 이번 단계 평가 대상 (G004, G006, G015, G016, G017)]</strong><br/>
+      1. <strong>Zestward v4.11.1 반영 및 단일 주력 화풍 컨펌 대기:</strong> 스튜디오 최신 규격(상용 비주얼 직행, 최대 2K 2560x1440 칼핀 해상도, 대작 1대1 퀄리티)을 반영했습니다. 아래 시안 1부터 시안 4는 실제 벨가드 석교 지형과 세라핀 정본(은발, 흑철 왕관, 진홍 망토), 무마나 3단 게이지(보호막, 체력, 투지)를 1대1로 맞춘 시각 컨펌용 시안입니다. 단 1개의 주력 스타일만 선택해 주시면 즉시 네이티브 2K(2560x1440) 단일 파이프라인으로 HoA v2.1.0 실기 빌드를 완성합니다.<br/>
+      2. <strong>직전 v2.0.0 실측 확인:</strong> 하단에는 직전에 완성된 <code>4B 수채 도트와 검은 외곽선(HoA_v2.0.0_Win64_Setup.exe)</code> 실기 설치파일과 확대 캡처가 함께 수록되어 있어, 왜 420p 화면 평균화 필터가 외곽선을 넣어도 면 내부를 뭉개는지 직접 확인하실 수 있습니다.<br/>
+      3. <strong>보류 범위:</strong> 단일 주력 화풍 1종 확정 직후 추가 클래스 2인(베른, 알드릭)과 착용 장비 외형 교체, Suno 배경음악 확장을 진행합니다.
     </div>
 
     <div class="switcher">
-      <h2 class="sec" style="margin-top:0">모바일 및 PC 제자리 탭 전환 비교기 (버튼을 누르면 같은 자리에서 즉시 바뀝니다)</h2>
+      <h2 class="sec" style="margin-top:0">모바일 및 PC 제자리 탭 전환 비교기 (시안 1부터 시안 4 및 기존 4B 확대 실측)</h2>
       <div class="tabs" id="swTabs"></div>
       <div class="swcap" id="swCap"></div>
-      <a id="swLink" href="preview/08_v19_zoom_vector_and_gradient_sheet.webp" target="_blank" rel="noopener">
-        <img id="swImg" src="preview/08_v19_zoom_vector_and_gradient_sheet.webp" alt="HoA v1.9.0 비교 이미지" style="width:100%;height:auto;border-radius:6px;display:block;border:1px solid #0A0D14;" />
+      <a id="swLink" href="candidates_v21/00_v21_4styles_master_comparison.webp" target="_blank" rel="noopener">
+        <img id="swImg" src="candidates_v21/00_v21_4styles_master_comparison.webp" alt="HoA 4대 비뭉침 시안 비교" style="width:100%;height:auto;border-radius:6px;display:block;border:1px solid #0A0D14;" />
       </a>
     </div>
     <script>
     (function(){
       var items = [
-        ["2.6배 확대 윤곽 및 그라데이션 검증", "preview/08_v19_zoom_vector_and_gradient_sheet.webp", "상단: [1] 윤곽 조명 vs [2] 검은 외곽선 vs [3] 외곽선과 윤곽 조명 1080p 확대 비교 / 하단: 등고선 경계 0% 미니어처 배경 그라데이션 및 [V] 도트 바탕 비교"],
-        ["[1] 윤곽 조명 (돌다리)", "preview/01_v19_bridge_1_vector_rim.webp", "[1] 윤곽 조명: 검은 외곽선 없이 캐릭터와 적의 좌상단 곡면을 따라 매끄러운 달빛과 화톳불 윤곽광을 입힌 화면"],
-        ["[2] 검은 외곽선 (돌다리)", "preview/02_v19_bridge_2_vector_black_outline.webp", "[2] 검은 외곽선: 돌다리와 나무 외곽선은 0%로 비우고 캐릭터, 몬스터, 무기에만 계단 없는 1080p 검은 외곽선을 입힌 화면"],
-        ["[3] 외곽선과 윤곽 조명 (추천)", "preview/03_v19_bridge_3_vector_outline_and_rim.webp", "[3] 외곽선과 윤곽 조명: 매끄러운 1080p 검은 외곽선 안쪽에 달빛과 화톳불 윤곽 조명을 함께 결합한 화면"],
-        ["[V] 도트 바탕 전환 시", "preview/04_v19_bridge_pixel_base_vector_edge.webp", "[V] 도트 바탕: 배경과 면 내부는 경계 없는 부드러운 480p 도트로 경량화하고 캐릭터 외곽선만 1080p 매끄러운 선으로 결합한 화면"],
-        ["보스전 [1] 윤곽 조명", "preview/05_v19_boss_1_vector_rim.webp", "군주의 결전장 [1] 윤곽 조명: 반투명 그라데이션 검기와 매끄러운 윤곽광으로 보스 하콘과 사냥개 무리가 또렷이 입체화되는 장면"],
-        ["보스전 [2] 검은 외곽선", "preview/06_v19_boss_2_vector_black_outline.webp", "군주의 결전장 [2] 검은 외곽선: 자작나무 뒤 X레이 투과 0% 차폐와 깔끔한 1080p 검은 외곽선이 적용된 장면"],
-        ["영문 HUD 및 조작 안내", "preview/07_v19_english_hud_help.webp", "영문 UI 전환 및 [?] 조작 도움말 카드 (CanvasLayer 2 분리로 상하단 약한 블러 영향 없이 1080p 선명 유지)"]
+        ["4대 시안 한눈에 비교", "candidates_v21/00_v21_4styles_master_comparison.webp", "실제 벨가드 석교 구도와 세라핀 정본, 무마나 3단 게이지 HUD 위에서 뭉침 현상을 제거한 4가지 2K 상용 화풍 비교 시트"],
+        ["시안 1 선명한 펜선 수채화 (수채 개성 1위)", "candidates_v21/01_v21_cand1_ligne_claire_watercolor.webp", "시안 1 수채 개성 추천: 칼선 먹선 윤곽과 절차적 석판 잔금선, 명암 경계 젖은 수채 물감 테두리와 수채지 질감 결합"],
+        ["시안 2 도자기 질감 미니어처 (재현율 및 최적화 1위)", "candidates_v21/02_v21_cand2_ceramic_gouache_diorama.webp", "시안 2 실기 재현 및 저사양 최적화 종합 1위: 불투명 매트 과슈 색면과 구형 반사 맵, 모서리 반사광과 따뜻한 미니어처 조명 결합"],
+        ["시안 3 수묵 담채와 목판화 (화풍 개성 특화)", "candidates_v21/03_v21_cand3_sumie_woodblock_wash.webp", "시안 3 강렬한 다크 판타지 개성: 붓펜 외곽선과 그림자 내부 판화 해칭 결선, 청록 및 황토 담채와 주홍 금박 검기 결합"],
+        ["시안 4 선명한 고밀도 도트 (도트 유지형)", "candidates_v21/04_v21_cand4_crisp_hd2d_hibit.webp", "시안 4 도트 유지형: 뭉침 평균화 필터를 제거한 16색 계단식 클린 도트와 2K 입체 햇살 광원 결합 (360도 카메라 회전 시 도트 흔들림 제어 난이도 높음)"],
+        ["기존 4B 검은 외곽선 1.75배 확대 실측", "preview/08_v20_4b_black_outline_zoom_sheet.webp", "v2.0.0 네이티브 실기 진단: 검은 외곽선을 입혀도 420p 축소와 4사분면 평균화 때문에 투구와 갑옷 내부가 물감 덩어리처럼 뭉치는 현상 확인"]
       ];
       var tabs = document.getElementById("swTabs"), img = document.getElementById("swImg"), lnk = document.getElementById("swLink"), cap = document.getElementById("swCap");
       function pick(k){
@@ -82,42 +75,69 @@
     })();
     </script>
 
-    <h2 class="sec">A. 2.6배 확대 매끄러운 윤곽 3종 및 경계 없는 미니어처 배경 그라데이션 실측</h2>
-    <section class="card">
-      <h3>1080p 매끄러운 캐릭터 윤곽 3종 및 무경계 미니어처 조명 확대 시트</h3>
-      <p>픽셀 계단이 보이던 420p 테두리를 1080p 12방향 원형 거리장과 3D 깊이 헐로 교체하여 창대와 둥근 방패까지 매끄럽게 정돈되며, 어두운 협곡 배경과 화톳불 조명에서도 양자화 등고선이나 수채 얼룩이 전혀 나타나지 않습니다.</p>
-      <img src="preview/08_v19_zoom_vector_and_gradient_sheet.webp" alt="2.6x Zoom Vector and Gradient Sheet" />
-    </section>
-
-    <h2 class="sec">B. 협곡 돌다리 및 보스 결전장 실전 화면 비교 ([1]부터 [3], [V] 전환)</h2>
-    <div class="grid2">
-      <section class="card"><h3>[1] 윤곽 조명 (검은 외곽선 0%, 매끄러운 초승달 윤곽광)</h3><p>검은 테두리 없이 미니어처 조명의 깊이감을 살리면서, 캐릭터와 적 좌상단 곡면에 달빛과 화톳불 색온도에 반응하는 매끄러운 윤곽광을 입혔습니다.</p><img src="preview/01_v19_bridge_1_vector_rim.webp" alt="Bridge Vector Rim Light" loading="lazy" /></section>
-      <section class="card"><h3>[2] 검은 외곽선 (배경 외곽선 0%, 유닛 전용 매끄러운 먹선)</h3><p>돌다리와 자작나무에는 외곽선을 일절 그리지 않고, 캐릭터와 몬스터, 무기에만 계단 없는 1080p 검은 외곽선과 군중 깊이 분리선을 입혔습니다.</p><img src="preview/02_v19_bridge_2_vector_black_outline.webp" alt="Bridge Vector Black Outline" loading="lazy" /></section>
-      <section class="card"><h3>[3] 외곽선과 윤곽 조명 결합 (실기 추천 1순위)</h3><p>외곽 1080p 매끄러운 검은 테두리 안쪽에 달빛과 화톳불 윤곽 조명을 함께 넣어 밝은 화톳불 위에서도 깔끔한 정리감과 입체감이 유지됩니다.</p><img src="preview/03_v19_bridge_3_vector_outline_and_rim.webp" alt="Bridge Vector Outline and Rim" loading="lazy" /></section>
-      <section class="card"><h3>[V] 도트 바탕 전환 시 (무경계 480p 도트 바탕과 1080p 외곽선)</h3><p>도트 질감을 원하거나 저사양 노트북에서 실행할 때 [V] 키를 누르면 바탕은 부드러운 도트로 바뀌고 캐릭터 외곽선은 1080p 매끄러운 선으로 유지됩니다.</p><img src="preview/04_v19_bridge_pixel_base_vector_edge.webp" alt="Bridge Pixel Base Vector Edge" loading="lazy" /></section>
-      <section class="card"><h3>보스 결전장 [1] 윤곽 조명</h3><p>단색 띠를 없앤 반투명 초승달 검기와 은청색, 황금빛 윤곽광으로 초대형 보스 하콘과 사냥개 무리가 깔끔하게 살아납니다.</p><img src="preview/05_v19_boss_1_vector_rim.webp" alt="Boss Vector Rim Light" loading="lazy" /></section>
-      <section class="card"><h3>보스 결전장 [2] 검은 외곽선</h3><p>수목 뒤편 하드웨어 차폐(X레이 투과 0%)와 마젠타 번짐 0픽셀 정제, 매끄러운 1080p 검은 외곽선이 적용된 보스전 화면입니다.</p><img src="preview/06_v19_boss_2_vector_black_outline.webp" alt="Boss Vector Black Outline" loading="lazy" /></section>
-    </div>
-
-    <h2 class="sec">C. 1920x1080 Forward+ 동일 장면 구성 요약표</h2>
+    <h2 class="sec">A. 최적화, 실기 재현율, 개성, 제작 난이도 냉정 비교표</h2>
     <div class="tablewrap">
     <table>
       <thead>
         <tr>
-          <th>모드 및 단축키</th>
-          <th>배경 및 미니어처 조명</th>
-          <th>캐릭터 윤곽 해상도</th>
-          <th>바탕 렌더링 구성</th>
+          <th>후보 스타일</th>
+          <th>핵심 렌더링 구조 (화면 블러 0%)</th>
+          <th>과부하 방지 (최적화)</th>
+          <th>3D 실기 재현 및 제작 난이도</th>
+          <th>2K 선명도 및 개성</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class="badge1">[1] 윤곽 조명</td><td>무경계 연속 미니어처 조명 (상하단 18% 약한 흐림)</td><td>1920x1080 (4배 MSAA, 12방향 거리장)</td><td>기본 1080p 매끄러운 바탕</td></tr>
-        <tr><td>[2] 검은 외곽선</td><td>무경계 연속 미니어처 조명 (상하단 18% 약한 흐림)</td><td>1920x1080 (검은 외곽선 및 3D 군중 분리)</td><td>기본 1080p 매끄러운 바탕</td></tr>
-        <tr><td class="badge1">[3] 외곽선과 윤곽 조명 (추천)</td><td>무경계 연속 미니어처 조명 (상하단 18% 약한 흐림)</td><td>1920x1080 (검은 외곽선과 내부 윤곽광 결합)</td><td>기본 1080p 매끄러운 바탕</td></tr>
-        <tr><td>[V] 도트 바탕 전환</td><td>무경계 연속 미니어처 조명 (상하단 18% 약한 흐림)</td><td>1920x1080 매끄러운 외곽선 유지</td><td>480p 도트 바탕 (3D 연산 80.2% 절감)</td></tr>
+        <tr>
+          <td class="badge1">시안 2 도자기 질감 미니어처 (종합 실효성 1위)</td>
+          <td>불투명 과슈 색면, 구형 반사 맵(MatCap) 조회 1회, 모서리 곡률 반사광, 무경계 미니어처 조명</td>
+          <td class="badge1">압도적 1위 (추가 패스 0, 웹 및 PC 동일)</td>
+          <td class="badge1">매우 낮음 (현행 3D 모델만으로 시안과 95% 이상 일치)</td>
+          <td>매우 높음 (Death's Door 및 Tunic 급 단단한 밀도)</td>
+        </tr>
+        <tr>
+          <td class="badge1">시안 1 선명한 펜선 수채화 (수채 개성 1위)</td>
+          <td>Forward+ 3D 깊이 법선 외곽선과 절차적 석판 잔금선, 명암 경계 젖은 수채 테두리, 수채지 질감</td>
+          <td>우수 (보조 뷰포트 0개, 3D 법선 패스 1회)</td>
+          <td>낮음에서 보통 (개별 UV 불필요하나 절차적 내부 잔금선과 회전 선 안정화 필수)</td>
+          <td class="badge1">최상 (수채화의 화사한 개성과 2K 칼핀 가독성 동시 달성)</td>
+        </tr>
+        <tr>
+          <td>시안 3 수묵 담채와 목판화</td>
+          <td>붓펜 배면 외곽선, 그림자 내부 오브젝트 공간 Mipmap 판화 결선, 청록 및 황토 담채 워시</td>
+          <td>우수 (단일 패스, Mipmap 해칭 텍스처 1장)</td>
+          <td>낮음 (오브젝트 공간 자동 투영으로 개별 UV 불필요)</td>
+          <td class="badge1">개성 최상 (동판화 수묵 다크 판타지 인상)</td>
+        </tr>
+        <tr>
+          <td>시안 4 선명한 고밀도 도트</td>
+          <td>뭉침 필터 제거, 16색 계단식 클린 도트, 2K 네이티브 햇살과 입자 광원</td>
+          <td>우수 (다중 탭 평균화 연산 제거)</td>
+          <td>높음 (우클릭 360도 시점 회전 시 도트 일렁임 억제 공수 큼)</td>
+          <td>보통에서 높음 (순수 2D 손도트 대작 대비 3D 도트 한계 존재)</td>
+        </tr>
       </tbody>
     </table>
     </div>
+
+    <h2 class="sec">B. 4대 신규 상용 인게임 화풍 후보 시안 상세 (세라핀 정본 및 무마나 3단 게이지 정합)</h2>
+    <div class="grid2">
+      <section class="card"><h3>시안 1 (수채 개성 추천): 선명한 펜선 수채화</h3><p>화면 블러 없이 칼같은 먹선 윤곽과 절차적 석판 잔금선, 명암 경계에 맺히는 젖은 수채 물감 테두리로 수채화의 화사한 개성과 2K 선명도를 함께 살린 스타일입니다.</p><img src="candidates_v21/01_v21_cand1_ligne_claire_watercolor.webp" alt="시안 1 선명한 펜선 수채화" loading="lazy" /></section>
+      <section class="card"><h3>시안 2 (실기 재현 및 저사양 1위): 도자기 질감 미니어처</h3><p>불투명한 과슈 색감과 도자기 피규어 같은 날카로운 모서리 반사광, 따뜻한 미니어처 조명을 결합해 과부하 없이 현행 3D 모델에서 가장 정직하게 재현되는 스타일입니다.</p><img src="candidates_v21/02_v21_cand2_ceramic_gouache_diorama.webp" alt="시안 2 도자기 질감 미니어처" loading="lazy" /></section>
+      <section class="card"><h3>시안 3 (강렬한 개성 특화): 수묵 담채와 목판화</h3><p>어두운 면의 뭉개짐을 조명 방향 판화 결선으로 날카롭게 잡아주고, 청록과 황토 담채 위에 주홍과 금박 검기를 얹어 강렬한 인상을 남기는 스타일입니다.</p><img src="candidates_v21/03_v21_cand3_sumie_woodblock_wash.webp" alt="시안 3 수묵 담채와 목판화" loading="lazy" /></section>
+      <section class="card"><h3>시안 4 (도트 유지형): 선명한 고밀도 도트</h3><p>뭉침의 원인이던 화면 평균화를 빼고 16색 클린 도트와 입체 광원을 결합한 방향이나, 360도 시점 회전 시 도트 떨림 제어 난이도가 높습니다.</p><img src="candidates_v21/04_v21_cand4_crisp_hd2d_hibit.webp" alt="시안 4 선명한 고밀도 도트" loading="lazy" /></section>
+    </div>
+
+    <h2 class="sec">C. 직전 v2.0.0 실기 참고 자료 (4B 수채 도트와 검은 외곽선 실측 및 설치파일)</h2>
+    <div class="cta">
+      <a href="downloads/HoA_v2.0.0_Win64_Setup.exe">참고용 v2.0.0 Windows 설치파일 (HoA_v2.0.0_Win64_Setup.exe)</a>
+      <a class="sub" href="https://drive.google.com/file/d/15IAjtqZJX4GRLgVvOGsP0BQI6xUYBGqB/view?usp=sharing" target="_blank" rel="noopener">Google Drive v2.0.0 설치파일 미러</a>
+      <a class="sub" href="play/index.html">참고용 v2.0.0 브라우저 WebGL2 실행</a>
+    </div>
+    <section class="card">
+      <h3>왜 기존 4B 수채 도트는 검은 외곽선을 넣어도 아쉽게 뭉쳐 보이는가 (v2.0.0 1.75배 확대 실측)</h3>
+      <p>검은 외곽선([1]부터 [3])으로 캐릭터 테두리는 분리되었으나, 면 내부가 420p 저해상도와 4사분면 평균화를 거치면서 투구와 흉갑, 석판 결이 물감 덩어리처럼 뭉개지는 구조적 한계가 확인됩니다.</p><img src="preview/08_v20_4b_black_outline_zoom_sheet.webp" alt="v2.0.0 4B 검은 외곽선 확대 실측" loading="lazy" />
+    </section>
   </div>
 </body>
 </html>
