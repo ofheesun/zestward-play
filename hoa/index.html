@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>HoA v1.6.0 — 시안 4 클린 하이비트 5대 변형(4-A~4-E) &amp; [1]~[4] 실시간 전환 빌드</title>
+<title>HoA v1.7.0 시안 4 클린 도트 5대 변형 및 미니어처 조명 인게임 실시간 전환 빌드</title>
 <style>
   body { margin:0; background:#0F1115; color:#F6F8FA; font-family:system-ui,-apple-system,sans-serif; padding:20px; }
-  .wrap { max-width:1160px; margin:0 auto; }
-  .notice { background:#1B2029; border-left:4px solid #F6C453; padding:14px 16px; border-radius:6px; margin-bottom:18px; font-size:14px; line-height:1.65; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  .notice { background:#1B2029; border-left:4px solid #F6C453; padding:14px 16px; border-radius:6px; margin-bottom:18px; font-size:14px; line-height:1.68; }
   .cta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
   .cta a { background:#C0F348; color:#0F1115; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:6px; font-size:14px; }
   .cta a.sub { background:#252C38; color:#F6F8FA; border:1px solid #4A5568; }
@@ -26,81 +26,58 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>HoA v1.6.0 — 시안 4 클린 하이비트 5대 변형(4-A~4-E) &amp; [1]~[4] 실시간 전환 빌드</h1>
+    <h1>HoA v1.7.0 시안 4 클린 도트 5대 변형 ([1]부터 [5]) 및 미니어처 조명 ([6], [M]) 실시간 전환 빌드</h1>
     <div class="notice">
-      <strong>[현재 프로토타입/미완성 요소 및 이번 단계 평가 범위 (G-004 · G-006)]</strong><br/>
-      • <strong>신규 요청 반영 (시안 4 지저분함 박멸 5대 변형 <code>4-A ~ 4-E</code>):</strong> 기존 시안 4가 지저분해 보였던 체커보드 디더링 점박이와 바닥 돌틈 검은 선 노이즈를 없애는 <strong>5가지 클린 하이비트 기법 시안(하단 A 섹션)</strong>을 도출했습니다.<br/>
-      • <strong>직전 요청 완료 (<code>HoA_v1.6.0_Win64_Setup.exe</code>):</strong> 플레이 도중 <strong>숫자키 <code>[1] · [2] · [3] · [4]</code> 또는 상단 중앙 버튼</strong>으로 4대 화풍을 즉시 전환·비교할 수 있는 통합 빌드를 함께 제공합니다 (저사양 과부하 방지 1위 = <code>[4] 하이비트 도트</code>, 3D 픽셀 연산 <code>-88.9%</code> · 프레임시간 <code>-46.0%</code> 단축).
+      <strong>[현재 프로토타입 및 미완성 요소, 이번 단계 평가 범위 (G-004, G-006)]</strong><br/>
+      1. <strong>시안 4 클린 도트 5대 변형 인게임 직접 구현 완료:</strong> 단순 이미지 시안이 아니라 실제 게임 안에서 숫자키 <code>[1] [2] [3] [4] [5]</code> 또는 상단 버튼으로 5가지 깔끔한 도트 기법을 즉시 비교할 수 있습니다.<br/>
+      2. <strong>미니어처 톤과 조명 무드 통합 완료:</strong> <code>[6] 미니어처 1080p</code>(상하 흐림 효과 제거, 전체 선명도 유지)는 물론, <strong><code>[M] 미니어처 조명</code> 버튼 하나로 4A부터 4E 어느 도트 변형 위에든 폭풍 전야 청회색 그림자와 따뜻한 화톳불 무드를 실시간으로 입히고 뺄 수 있습니다.</strong><br/>
+      3. <strong>보류 요소:</strong> 최종 주력 모드 확정 전 비교용 멀티 스타일 상태이며, 추가 클래스 2인(베른, 알드릭)과 착용 부위별 장비 외형 교체, Suno BGM은 화풍 확정 후 진행합니다.
     </div>
     <div class="cta">
-      <a href="downloads/HoA_v1.6.0_Win64_Setup.exe">Windows 64-bit 설치파일 다운로드 (HoA_v1.6.0_Win64_Setup.exe)</a>
-      <a class="sub" href="play/index.html">브라우저 WebGL2 보조 프리뷰 실행 ([1]~[4] 실시간 전환)</a>
+      <a href="downloads/HoA_v1.7.0_Win64_Setup.exe">Windows 64비트 설치파일 다운로드 (HoA_v1.7.0_Win64_Setup.exe)</a>
+      <a class="sub" href="https://drive.google.com/file/d/1cougYQA3nbWDTu8oh6Kofm4pey8ukXKx/view?usp=sharing" target="_blank" rel="noopener">Google Drive 설치파일 미러 다운로드</a>
+      <a class="sub" href="play/index.html">브라우저 WebGL2 보조 프리뷰 실행 ([1]부터 [6], [M] 실시간 전환)</a>
     </div>
 
-    <h2 class="sec">A. 시안 4 『지저분한 느낌 제거』 — 5대 클린 하이비트 기법 변형안 (G-006 선택 대기)</h2>
+    <h2 class="sec">A. 2배 정수 확대 픽셀 디테일 직접 비교 (1920x1080 실제 인게임 렌더링 크롭)</h2>
+    <section class="card">
+      <h3>4A, 4B, 4C, 4D, 4E 및 4A + [M] 미니어처 조명 켬 6종 픽셀 비교</h3>
+      <p>체커보드 디더링 점박이 0%, 바닥 검정 줄눈 노이즈 0% 제거 후 실제 엔진이 렌더링한 픽셀 구조 차이입니다.</p>
+      <img src="preview/11_v17_pixel_zoom_6way_grid.webp" alt="2x Pixel Zoom Grid" />
+    </section>
+
+    <h2 class="sec">B. 협곡 돌다리 실전 화면 비교 ([1]부터 [6] 및 [1]+[M] 미니어처 조명 결합)</h2>
     <div class="grid2">
-      <section class="card"><h3>변형 4-A (추천 1순위 ★360p 초저사양 유지): 무디더링 플랫 클러스터 &amp; 선택적 컬러 외곽선</h3><p>Sea of Stars · Hyper Light 원리 — 4×4 디더링 점박이(0%)와 바닥 돌틈 검정선을 전면 삭제해 넓고 고요한 색면으로 정돈하고, 캐릭터·적에게만 1px 컬러 실루엣 외곽선(Sel-Out)을 입힙니다.</p><img src="preview/s4_clean_4a_flat_cluster.jpg" alt="4-A" loading="lazy" /></section>
-      <section class="card"><h3>변형 4-B (추천 공동 1순위 ★회화적 깔끔함): 무외곽선 과슈 선(先)평탄화 네오-픽셀</h3><p>Eastward · Children of Morta 원리 — 배경 검은 외곽선을 아예 지우고 저해상도 5-tap 쿠와하라 평탄화로 자잘한 돌무늬 노이즈를 먼저 과슈 색덩어리로 녹인 뒤 깔끔한 도트 격자로 스냅합니다.</p><img src="preview/s4_clean_4b_gouache_neopixel.jpg" alt="4-B" loading="lazy" /></section>
-      <section class="card"><h3>변형 4-C: 매끈한 무광 3D 배경 × 선명한 클린 도트 캐릭터 분리</h3><p>Sword of Convallaria 역발상 하이브리드 — 시야를 어지럽히던 배경(다리·절벽·나무)은 도트화하지 않고 매끈한 무광 구치 3D 조명으로 깔아주며, 캐릭터·몬스터·검기만 칼선 1px 도트로 분리합니다.</p><img src="preview/s4_clean_4c_hybrid_hd2d.jpg" alt="4-C" loading="lazy" /></section>
-      <section class="card"><h3>변형 4-D: ScaleFX / xBRZ 대각선 코너 스무딩 벡터-셀 도트</h3><p>360p 초저사양(-88.9% 부하)으로 3D 어설픔을 지운 뒤, 업스케일 단계에서 ScaleFX/xBRZ 대각선 코너 보간 셰이더로 자글거리는 계단 각(Jaggies)을 매끈한 셀 곡선으로 이어 줍니다.</p><img src="preview/s4_clean_4d_scalefx_smooth.jpg" alt="4-D" loading="lazy" /></section>
-      <section class="card"><h3>변형 4-E: 미니멀 16색 심해 슬레이트 &amp; 청백 림라이트 도트</h3><p>Blasphemous 다크 절제형 — 배경 전체를 조용한 4톤 남청색 단색조로 통일해 시각 소음을 70% 덜어내고, 세라핀의 진홍 망토·황금 검기·적 기사의 1px 청백 역광 림라이트만 살립니다.</p><img src="preview/s4_clean_4e_minimal_16col.jpg" alt="4-E" loading="lazy" /></section>
+      <section class="card"><h3>[1] 4A 깔끔 면도트 (360p, 캐릭터 전용 컬러 테두리)</h3><p>바닥과 벽의 검은 선과 디더링을 완전히 없애고 대형 석판 색면으로 정돈한 뒤, 유닛과 검기 외곽에만 1픽셀 컬러 테두리를 입혔습니다.</p><img src="preview/01_v17_4a_clean_selout.webp" alt="4A" loading="lazy" /></section>
+      <section class="card"><h3>[1] 4A 깔끔 면도트 + [M] 미니어처 조명 켬 (추천 조합)</h3><p>깔끔한 4A 면도트 기법 위에 [M] 미니어처 조명을 켜서 차분한 청회색 그림자와 따뜻한 화톳불 불빛 분위기를 입힌 모습입니다.</p><img src="preview/07_v17_4a_plus_mini_mood.webp" alt="4A + M" loading="lazy" /></section>
+      <section class="card"><h3>[2] 4B 수채 물감 도트 (420p, 테두리 없음, 저사양 1위)</h3><p>검은 테두리를 모두 지우고 4사분면 수채 평탄화로 자잘한 표면 결을 부드러운 색덩어리로 묶은 뒤 420p 도트 격자로 정렬합니다.</p><img src="preview/02_v17_4b_gouache_pixel.webp" alt="4B" loading="lazy" /></section>
+      <section class="card"><h3>[3] 4C 배경 분리 도트 (1080p 매끈한 배경 + 360p 선명 유닛)</h3><p>돌다리와 나무 배경은 도트화하지 않고 1080p 매끈한 무광 3D로 유지하며, 세라핀과 몬스터, 검기만 선명한 360p 도트로 분리 합성합니다.</p><img src="preview/03_v17_4c_matte_world_pixel.webp" alt="4C" loading="lazy" /></section>
+      <section class="card"><h3>[4] 4D 매끈 셀도트 (360p 기반 대각선 계단 보정)</h3><p>360p 도트의 90도 직각 계단 모서리를 서브픽셀 대각선 보정(ScaleFX 원리)으로 깎아 창날과 검기 곡선을 매끈하게 이어 줍니다.</p><img src="preview/04_v17_4d_scalefx_smooth.webp" alt="4D" loading="lazy" /></section>
+      <section class="card"><h3>[5] 4E 16색 청회색 도트 (어두운 배경 압축 + 푸른 윤곽 조명)</h3><p>배경을 5단계 어두운 청회색과 화톳불 불빛만으로 조용히 누르고, 캐릭터와 적의 좌상단 역광 외곽에 1픽셀 푸른 윤곽 조명을 세웁니다.</p><img src="preview/05_v17_4e_dark_slate_rim.webp" alt="4E" loading="lazy" /></section>
+      <section class="card"><h3>[6] 미니어처 1080p (흐림 효과 제거, 전체 선명도 유지)</h3><p>기존 상하단 인위적 흐림(블러)을 완전히 빼고, 1080p 선명한 해상도에서 폭풍 전야 청회색 돌바닥과 따뜻한 화톳불 조명을 온전히 보여줍니다.</p><img src="preview/06_v17_6_miniature_1080p.webp" alt="6 Miniature" loading="lazy" /></section>
+      <section class="card"><h3>보스 결전장 대표 비교 ([3] 4C 배경 분리 도트)</h3><p>매끈한 1080p 차원 관문과 마법진 위에서 초대형 보스 하콘과 세라핀, 파편이 선명한 360p 도트 스프라이트로 맞붙는 장면입니다.</p><img src="preview/09_v17_boss_4c.webp" alt="Boss 4C" loading="lazy" /></section>
     </div>
 
-    <h2 class="sec">B. 저사양 유리 · 과부하 방지 실측 순위표 (1920×1080 Forward+ 동일 난전 16프레임 실측)</h2>
+    <h2 class="sec">C. 1920x1080 Forward+ 동일 장면 프레임 비용 실측표</h2>
     <table>
       <thead>
         <tr>
-          <th>저사양 추천 순위</th>
-          <th>인게임 스타일 키</th>
-          <th>3D 픽셀 연산량 (1080p 대비)</th>
-          <th>정점 배면 외곽선</th>
-          <th>화면 후처리 부하</th>
-          <th>실측 프레임 시간</th>
+          <th>저사양 순위</th>
+          <th>인게임 모드</th>
+          <th>3D 내부 해상도</th>
+          <th>추가 유닛 뷰포트</th>
+          <th>실측 프레임 시간 (낮을수록 가벼움)</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td class="badge1">🥇 1위 (압도적 추천)</td>
-          <td class="badge1">[4] 하이비트 도트 (시안 4 및 변형 4-A~4-E)</td>
-          <td class="badge1">11.1% (-88.9% 절감 · 360p)</td>
-          <td>생략 (0 패스)</td>
-          <td>경량 도트 스냅 (변형 4-A~E 모두 초저부하 유지)</td>
-          <td class="badge1">980.5 ms (-46.0%)</td>
-        </tr>
-        <tr>
-          <td>🥈 2위 (1080p 최경량)</td>
-          <td>[1] 진한 먹선 (시안 1)</td>
-          <td>100% (1920×1080 네이티브)</td>
-          <td>1.52x 굵은 먹선</td>
-          <td>4-tap 1px 소벨 + S커브 (무블러)</td>
-          <td>1,764.8 ms (-2.9%)</td>
-        </tr>
-        <tr>
-          <td>🥉 3위 (중사양 무난)</td>
-          <td>[3] 미니어처 (시안 3)</td>
-          <td>100% (1920×1080 네이티브)</td>
-          <td>0.46x 얇은 주석선</td>
-          <td>중앙 전투구역 0-tap / 상하단 12-tap 보케</td>
-          <td>1,817.3 ms (기준)</td>
-        </tr>
-        <tr>
-          <td>4위 (외장 GPU 권장)</td>
-          <td>[2] 유화 붓터치 (시안 2)</td>
-          <td>100% (1920×1080 네이티브)</td>
-          <td>생략 (0 패스)</td>
-          <td>전 픽셀 13-tap 4사분면 쿠와하라 분산</td>
-          <td>1,816.9 ms (VRAM 대역폭 최고)</td>
-        </tr>
+        <tr><td class="badge1">1위 (최경량)</td><td class="badge1">[2] 4B 수채 물감 도트</td><td>420p (픽셀 연산 15.1%)</td><td>미사용 (단일 패스)</td><td class="badge1">989.8 ms</td></tr>
+        <tr><td>2위</td><td>[3] 4C 배경 분리 도트</td><td>배경 1080p / 유닛 360p</td><td>640x360 활성</td><td>1,272.6 ms</td></tr>
+        <tr><td>3위 (밸런스 추천)</td><td>[1] 4A 깔끔 면도트 (+ [M] 조명)</td><td>360p (픽셀 연산 11.1%)</td><td>640x360 활성</td><td>1,413.1 ms</td></tr>
+        <tr><td>4위</td><td>[5] 4E 16색 청회색 도트</td><td>360p (픽셀 연산 11.1%)</td><td>640x360 활성</td><td>1,552.9 ms</td></tr>
+        <tr><td>5위</td><td>[6] 미니어처 1080p (무블러)</td><td>1080p 네이티브</td><td>미사용 (단일 패스)</td><td>1,591.0 ms</td></tr>
+        <tr><td>6위 (외장 GPU 권장)</td><td>[4] 4D 매끈 셀도트 (ScaleFX)</td><td>360p + 1080p 9셀 보정</td><td>640x360 활성</td><td>2,018.2 ms</td></tr>
       </tbody>
     </table>
-
-    <h2 class="sec">C. HoA v1.6.0 협곡 석교 난전 — [1]~[4] 실제 인게임 렌더링 비교 (1920×1080 Forward+)</h2>
-    <div class="grid2">
-      <section class="card"><h3>[1] 진한 먹선 (시안 1)</h3><img src="preview/01_v16_style1_heavy_ink.webp" alt="[1]" loading="lazy" /></section>
-      <section class="card"><h3>[2] 유화 붓터치 (시안 2)</h3><img src="preview/02_v16_style2_oil_painterly.webp" alt="[2]" loading="lazy" /></section>
-      <section class="card"><h3>[3] 미니어처 (시안 3)</h3><img src="preview/03_v16_style3_miniature_dof.webp" alt="[3]" loading="lazy" /></section>
-      <section class="card"><h3>[4] 하이비트 도트 ★저사양 1위 (시안 4 원본)</h3><img src="preview/04_v16_style4_hibit_pixel.webp" alt="[4]" loading="lazy" /></section>
-    </div>
   </div>
 </body>
 </html>
