@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HoA Gen2 시안 C 신규 세라핀 기준 원화 3안 비교</title>
+<style>
+  :root { --bg:#07151a; --panel:#122026; --border:#294d52; --text:#eef2f5; --muted:#9fafb8; --accent:#daa55a; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.55; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  .notice { background:#14343c; border:1px solid var(--accent); border-radius:10px; padding:14px 18px; margin-bottom:22px; font-size:14px; }
+  .notice strong { color:var(--accent); }
+  h1 { margin:0 0 8px; font-size:25px; }
+  .sub { margin:0 0 22px; color:var(--muted); font-size:15px; }
+  .grid { display:grid; gap:24px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .head { padding:16px 20px 12px; display:flex; align-items:center; gap:10px; }
+  .badge { background:var(--accent); color:#07151a; font-weight:700; font-size:12px; padding:3px 10px; border-radius:999px; }
+  .head h2 { margin:0; font-size:20px; }
+  .img-wrap { display:block; background:#232c33; }
+  .img-wrap img { display:block; width:100%; height:auto; }
+  .meta { padding:16px 20px 20px; display:grid; gap:10px; font-size:14px; }
+  .row { display:grid; grid-template-columns:124px 1fr; gap:12px; }
+  .row strong { color:#acd5e7; }
+  @media (max-width:680px) { .row { grid-template-columns:1fr; gap:4px; } }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="notice">
+      <strong>현재 미완성 범위 및 이번 단계 평가 대상</strong><br />
+      시안 C 화풍과 2K 공식 팔레트는 확정 완료되었으며 아직 게임 코드와 3D 모델 반입 전입니다. 아래 신규 세라핀 디자인 V1, V2, V3 중 1안과 캐릭터 3D 조달 방식(방식 1 외부 AI 3D 7등신 협업 vs 방식 2 VM 단독 KayKit 4등신 고딕 리스킨)을 선택해 주세요.
+    </div>
+    <h1>HoA Gen2 시안 C 신규 세라핀 기준 원화 3안 (기존 이미지 재사용 0%)</h1>
+    <p class="sub">확정된 시안 C 스타일라이즈드 고딕 3D 화풍 정합 턴어라운드 시트</p>
+    <section class="grid">
+    <article class="card">
+      <div class="head"><span class="badge">V1</span><h2>V1 철의 처형관 (추천 1순위)</h2></div>
+      <a class="img-wrap" href="seraphine_c_v1_vanguard.webp" target="_blank" rel="noopener">
+        <img src="seraphine_c_v1_vanguard.webp" alt="V1 철의 처형관 (추천 1순위)" loading="eager" />
+      </a>
+      <div class="meta">
+        <div class="row"><strong>디자인 특징</strong><span>각면 다크 실버 판금 흉갑, 왼쪽 어깨 비대칭 진홍 반망토, 바람에 날리는 짧은 은발, 허리 쇠사슬과 옛 부하들의 철제 인식표, 날렵한 은백 경량 양손 대검</span></div>
+        <div class="row"><strong>3D 구현 안정성</strong><span>짧은 은발과 검팔 완전 개방 비대칭 망토로 3D 관절 클리핑 위험 최저, 쿼터뷰 실루엣 분리 최상</span></div>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="head"><span class="badge">V2</span><h2>V2 잿빛 성채의 반역 기사</h2></div>
+      <a class="img-wrap" href="seraphine_c_v2_duelist.webp" target="_blank" rel="noopener">
+        <img src="seraphine_c_v2_duelist.webp" alt="V2 잿빛 성채의 반역 기사" loading="eager" />
+      </a>
+      <div class="meta">
+        <div class="row"><strong>디자인 특징</strong><span>금테가 들어간 다크 차콜 고딕 코트형 갑주, 각면 은백 견갑, 높은 은발 포니테일과 흑철 서클릿, 길게 흩날리는 진홍 롱 스카프, 금빛 능선 클레이모어</span></div>
+        <div class="row"><strong>3D 구현 안정성</strong><span>포니테일과 롱 스카프가 SpringBone 물리 본으로 경쾌하게 흔들려 고속 4연격 속도감 극대화</span></div>
+      </div>
+    </article>
+    
+    <article class="card">
+      <div class="head"><span class="badge">V3</span><h2>V3 황금 광재 사냥꾼</h2></div>
+      <a class="img-wrap" href="seraphine_c_v3_reaper.webp" target="_blank" rel="noopener">
+        <img src="seraphine_c_v3_reaper.webp" alt="V3 황금 광재 사냥꾼" loading="eager" />
+      </a>
+      <div class="meta">
+        <div class="row"><strong>디자인 특징</strong><span>어두운 흑철 풀플레이트 위에 절제된 황금 테두리 각인, 묵직한 진홍 처형관 후드 케이프, 턱선 은발과 뺨의 전투 흉터, 묵직한 각면 절단형 양손 대검</span></div>
+        <div class="row"><strong>3D 구현 안정성</strong><span>진홍 후드와 황금 테두리 대비가 강해 청남색 전장 시인성 최강 (채택 시 후드 착용 또는 탈착 1안 통일)</span></div>
+      </div>
+    </article>
+    </section>
+  </main>
+</body>
+</html>
