@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HoA Gen2 오리지널 3D 모델링용 3면도 마스터 기준 시트 6종 (G-018)</title>
+<style>
+  :root {
+    --bg: #07151a;
+    --panel: #121a1e;
+    --border: #4a4538;
+    --gold: #fad478;
+    --text: #eef2f5;
+    --muted: #9fafb8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 56px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  .notice {
+    background: #132227;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .notice strong { color: var(--gold); }
+  header { margin-bottom: 24px; }
+  h1 { margin: 0 0 8px; font-size: 25px; font-weight: 700; color: var(--gold); }
+  .sub { margin: 0; color: var(--muted); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .card-head { padding: 16px 20px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .badge { background: var(--gold); color: #0b1216; font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 999px; }
+  .card-head h2 { margin: 0; font-size: 19px; }
+  .desc { margin: 0; color: var(--muted); font-size: 14px; width: 100%; }
+  .img-wrap { display: block; background: #5a5a5a; }
+  .img-wrap img { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="notice">
+      <strong>3D 모델링 전환 안내 (Tripo AI / Meshy Multi-View / 무료 Google Colab T4)</strong><br />
+      아래 6종은 무료 에셋 0% 원칙(G-018)에 따라 시안 C 및 V1 정본으로 직접 제작한 정면, 측면, 후면 A포즈 직교 3면도 마스터 시트입니다. 무기는 몸체와 분리 배치하여 자동 리깅(UniRig)과 Quaternius UAL CC0 순수 모션 16종 리타게팅에 최적화되어 있습니다. 원본 PNG 팩과 전용 Colab 노트북은 Google Drive 프로젝트 폴더에서 바로 내려받을 수 있습니다.
+    </div>
+    <header>
+      <h1>HoA Gen2 오리지널 7등신 및 4족 캐릭터 3면도 기준 시트 6종</h1>
+      <p class="sub">시안 C 스타일라이즈드 고딕 액션 3D 정본 · 무기 분리 A포즈 · incoming_3d/ 투입 시 1명령어 자동 정규화 및 UAL 모션 결합</p>
+    </header>
+    <section class="grid">
+      <article class="card">
+        <div class="card-head">
+          <span class="badge">주인공 V1</span>
+          <h2>세라핀 V1 (강철 집행관 · 1.78m)</h2>
+          <p class="desc">파일명 규칙: seraphine_v1.glb · 은발 단발, 흑철 플루티드 판금, 비대칭 진홍 반망토, 경량 양손 대검 별도 분리</p>
+        </div>
+        <a class="img-wrap" href="01_seraphine_v1_3view.webp" target="_blank" rel="noopener">
+          <img src="01_seraphine_v1_3view.webp" alt="세라핀 V1 3면도" loading="eager" />
+        </a>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <span class="badge">소형 4족 괴수</span>
+          <h2>금박 사냥개 (재빛 사냥개 · 0.95m)</h2>
+          <p class="desc">파일명 규칙: ash_hound.glb · 4족 보행 리깅 스탠스, 가시 박힌 철제 목줄과 황동 테두리 어깨 갑주, 호박색 안광</p>
+        </div>
+        <a class="img-wrap" href="02_ash_hound_3view.webp" target="_blank" rel="noopener">
+          <img src="02_ash_hound_3view.webp" alt="사냥개 3면도" loading="lazy" />
+        </a>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <span class="badge">중형 근접</span>
+          <h2>조폐국 방패병 (철갑 방패병 · 1.82m)</h2>
+          <p class="desc">파일명 규칙: shieldbearer.glb · 고딕 살렛 투구, 찢어진 청회색 겉옷, 이빨 빠진 단검과 철제 히터 방패 별도 분리</p>
+        </div>
+        <a class="img-wrap" href="03_shieldbearer_3view.webp" target="_blank" rel="noopener">
+          <img src="03_shieldbearer_3view.webp" alt="방패병 3면도" loading="lazy" />
+        </a>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <span class="badge">중형 원거리</span>
+          <h2>관문 석궁병 (1.76m)</h2>
+          <p class="desc">파일명 규칙: arbalest.glb · 어두운 두건과 철제 가면, 가죽 브리간딘과 화살통, 중형 철제 전투 석궁 별도 분리</p>
+        </div>
+        <a class="img-wrap" href="04_arbalest_3view.webp" target="_blank" rel="noopener">
+          <img src="04_arbalest_3view.webp" alt="석궁병 3면도" loading="lazy" />
+        </a>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <span class="badge">대형 정예</span>
+          <h2>처형 집행자 (2.25m)</h2>
+          <p class="desc">파일명 규칙: executioner.glb · 뾰족한 철제 처형인 두건, 사슬 감긴 중장 어깨 갑주, 가죽 앞치마, 대형 처형 도끼 별도 분리</p>
+        </div>
+        <a class="img-wrap" href="05_executioner_3view.webp" target="_blank" rel="noopener">
+          <img src="05_executioner_3view.webp" alt="처형 집행자 3면도" loading="lazy" />
+        </a>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <span class="badge">초대형 보스</span>
+          <h2>사냥개의 군주 하콘 (2.85m)</h2>
+          <p class="desc">파일명 규칙: warlord_hakon.glb · 검은 뿔투구 왕관과 타오르는 안광, 찢어진 진홍 군주 망토, 룬 각인 양손 대형 처형 도끼 별도 분리</p>
+        </div>
+        <a class="img-wrap" href="06_warlord_hakon_3view.webp" target="_blank" rel="noopener">
+          <img src="06_warlord_hakon_3view.webp" alt="군주 하콘 3면도" loading="lazy" />
+        </a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

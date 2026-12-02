@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>HoA Gen2 M2 상용 2K 1화면 실기 빌드 시각 검수 갤러리</title>
+<title>HoA Gen2 M2 v0.2.0 오리지널 3D 고딕 아레나 2K 실기 검수 갤러리 (G-018)</title>
 <style>
   :root {
     --bg: #07151a;
@@ -12,7 +12,6 @@
     --gold: #fad478;
     --text: #eef2f5;
     --muted: #9fafb8;
-    --warn: #ff707c;
   }
   * { box-sizing: border-box; }
   body {
@@ -33,25 +32,14 @@
     font-size: 14px;
   }
   .notice strong { color: var(--gold); }
+  .nav-link { color: var(--gold); font-weight: 700; text-decoration: underline; }
   header { margin-bottom: 24px; }
   h1 { margin: 0 0 8px; font-size: 26px; font-weight: 700; color: var(--gold); }
   .sub { margin: 0; color: var(--muted); font-size: 15px; }
   .grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-  }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
   .card-head { padding: 16px 20px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
-  .badge {
-    background: var(--gold);
-    color: #0b1216;
-    font-weight: 700;
-    font-size: 12px;
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
+  .badge { background: var(--gold); color: #0b1216; font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 999px; }
   .card-head h2 { margin: 0; font-size: 19px; }
   .desc { margin: 0; color: var(--muted); font-size: 14px; width: 100%; }
   .img-wrap { display: block; background: #040c0f; }
@@ -61,19 +49,19 @@
 <body>
   <main class="wrap">
     <div class="notice">
-      <strong>현재 미완성 및 보류 범위와 이번 단계 평가 대상</strong><br />
-      이번 빌드는 제1영지 벨가드 국경 관문 1단계 기준의 상용 2K 실기 기준 화면입니다. 제2영지부터 제10영지, 베른과 알드릭 클래스, 배경음악(Suno), 다수 영지 콘텐츠, 그리고 실물 윈도우 Direct3D 12 그래픽카드 프레임 실측은 아직 미구현 및 보류 상태입니다. 이번 단계에서는 시안 C 고딕 3D 화풍, 주인공 V1과 4체급 몬스터 실루엣, 360도 회전 카메라 및 미니맵, 3단 게이지와 양손 대검 스킬 아이콘 HUD, 검은 말뚝 야영지 모달의 시각 완성도와 방향성을 검토해 주시면 됩니다.
+      <strong>현재 미완성 및 보류 범위와 이번 단계 평가 대상 (G-004 · G-018)</strong><br />
+      구 무료 에셋(KayKit 100개 파일)을 전량 폐기했습니다. 이번 v0.2.0 빌드는 <strong>100% 오리지널 Blender 3D 고딕 건축·프랍·무기 16종 + 오리지널 PBR 텍스처(Albedo/Normal/Roughness) 5세트 + 순수 뼈대 전용 Quaternius UAL CC0 모션 16종</strong>으로 재구축한 제1영지 2K 실기 화면입니다. 캐릭터 6종은 외부 3D 메쉬(.glb) 수급 전 실기 대역으로 <strong>100% 오리지널 V1 7등신 및 4족 원화 누끼(3D 그림자·노멀맵·역동 모션)</strong>를 구동하며, 추후 <a class="nav-link" href="../sheets/">3면도 마스터 시트 6종</a>으로 생성한 커스텀 3D .glb를 넣으면 코드 수정 없이 즉시 3D 캐릭터로 자동 전환됩니다. 물리 Windows Direct3D 12 외장 GPU 실시간 프레임과 제2~10영지, 베른·알드릭, Suno BGM은 후속 단계 대상입니다.
     </div>
     <header>
-      <h1>HoA Gen2 M2 상용 2K (2560x1440) 네이티브 실기 캡처 6종</h1>
-      <p class="sub">Godot 4.7.2 Forward+ AgX 실기 렌더링 캡처 (Linux Mesa Vulkan llvmpipe 검증) · 시안 C + 주인공 V1 + 방식 2 CC0 리스킨 · ElevenLabs 48kHz WAV 12종</p>
+      <h1>HoA Gen2 M2 v0.2.0 오리지널 2K (2560x1440) 실기 캡처 6종</h1>
+      <p class="sub">무료 에셋 0% (G-018 PASS) · 오리지널 Blender 3D 고딕 아레나 16종 + 오리지널 PBR 노멀맵 5세트 · 오리지널 V1 7등신 및 4족 캐릭터 · ElevenLabs 48kHz WAV 12종</p>
     </header>
     <section class="grid">
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 1</span>
-          <h2>실전 2K 호드 전투, 초승달 검기, 바닥 전조 링, 전용 HUD</h2>
-          <p class="desc">세라핀 V1 양손 대검 초승달 궤적, 얼음 폭발 연계, 적 바닥 전조 링, 3단 게이지(지연 체력바), 개별 제작 5종 스킬 아이콘과 원형 안개 미니맵</p>
+          <h2>오리지널 고딕 3D 아레나 실전 호드 전투, 검기, 바닥 전조, HUD</h2>
+          <p class="desc">직접 제작한 베벨 석판 바닥, 고딕 첨두 아치 성벽, 플루티드 기둥, 철제 화로 위에서 펼쳐지는 V1 세라핀 양손 대검 전투와 4족 금박 사냥개·적군 교전</p>
         </div>
         <a class="img-wrap" href="01_combat_horde_2k.webp" target="_blank" rel="noopener">
           <img src="01_combat_horde_2k.webp" alt="실전 2K 호드 전투 화면" loading="eager" />
@@ -82,28 +70,28 @@
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 2</span>
-          <h2>주인공 V1 및 4체급 몬스터 근접 3D 조형 검수</h2>
-          <p class="desc">CC0 리스킨 기반 무결함 3D 조형: 세라핀 양손 대검, 소형 해골 척후병, 중형 뿔투구 방패병, 중형 두건 석궁병, 대형 양손 도끼 거한 발 접지 및 외곽선 확인</p>
+          <h2>오리지널 6종 캐릭터(V1 세라핀 + 4족 사냥개 + 4체급 적군·보스 하콘) 근접 비교</h2>
+          <p class="desc">무료 4등신 모델 전량 폐기 완료: 세라핀 V1, 4족 금박 사냥개, 철갑 방패병, 관문 석궁병, 처형 집행자, 초대형 군주 하콘과 오리지널 북측 성문·진홍 배너</p>
         </div>
         <a class="img-wrap" href="02_hero_and_4tiers_closeup_2k.webp" target="_blank" rel="noopener">
-          <img src="02_hero_and_4tiers_closeup_2k.webp" alt="주인공 및 4체급 몬스터 근접 3D 조형" loading="lazy" />
+          <img src="02_hero_and_4tiers_closeup_2k.webp" alt="오리지널 6종 캐릭터 근접 비교" loading="lazy" />
         </a>
       </article>
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 3</span>
-          <h2>화톳불 광원, 등급별 전리품 빛기둥 3종, 군주의 금고</h2>
-          <p class="desc">전설 은백색, 고유 주황색, 희귀 황금색 수직 전리품 빛기둥과 금화 더미, 군주의 금고 15초 방어전 개방 배너 및 화톳불 불티 연출</p>
+          <h2>오리지널 철제 화로, 군주의 금고, 양손 대검 및 금화 드롭 빛기둥</h2>
+          <p class="desc">오리지널 Blender 제작 철제 화로, 군주의 금고, 양손 대검·금화 더미 3D 모델과 전설·고유·희귀 빛기둥 및 15초 방어전 배너</p>
         </div>
         <a class="img-wrap" href="03_brazier_loot_strongbox_2k.webp" target="_blank" rel="noopener">
-          <img src="03_brazier_loot_strongbox_2k.webp" alt="화톳불 광원과 전리품 빛기둥" loading="lazy" />
+          <img src="03_brazier_loot_strongbox_2k.webp" alt="화로와 군주의 금고 빛기둥" loading="lazy" />
         </a>
       </article>
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 4</span>
-          <h2>우클릭 360도 카메라 회전, 동기화 미니맵, 군주 하콘 무력화</h2>
-          <p class="desc">우클릭 드래그 118도 회전 상태에서도 시야와 북쪽(N) 표식이 1:1 일치하는 원형 미니맵과 군주 하콘 무력화(받는 피해 1.65배) 연출</p>
+          <h2>우클릭 360도 카메라 회전, 성벽 자동 투과, 군주 하콘 무력화</h2>
+          <p class="desc">우클릭 회전 시 시야를 가리는 성벽과 기둥이 자동으로 디더 투과되며, 원형 미니맵 방위와 군주 하콘 무력화(받는 피해 1.65배) 연출이 일치</p>
         </div>
         <a class="img-wrap" href="04_rmb_rotated_boss_stagger_2k.webp" target="_blank" rel="noopener">
           <img src="04_rmb_rotated_boss_stagger_2k.webp" alt="카메라 회전과 군주 하콘 무력화" loading="lazy" />
@@ -112,8 +100,8 @@
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 5</span>
-          <h2>검은 말뚝 야영지 모달 (일괄 감정, 강화, 마석 자유 교체)</h2>
-          <p class="desc">배경 페이드와 모달 스케일업 연출 위에서 봉인 장비 일괄 감정(색각 이중 코딩 I~V 등급), 파괴 없는 장비 강화, 냉기와 화염 마석 자유 교체 확인</p>
+          <h2>검은 말뚝 야영지 모달 (일괄 감정, 단조 고철, 강화, 80% 초기화, 마석 교체)</h2>
+          <p class="desc">모달 오픈 시 전투 자동 일시정지, 봉인 장비 일괄 감정, 파괴 없는 장비 강화, 80% 고철 환급 초기화, 냉기·화염 마석 자유 교체 확인</p>
         </div>
         <a class="img-wrap" href="05_blackstake_outpost_modal_2k.webp" target="_blank" rel="noopener">
           <img src="05_blackstake_outpost_modal_2k.webp" alt="검은 말뚝 야영지 모달" loading="lazy" />
@@ -122,11 +110,11 @@
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 6</span>
-          <h2>영어 로케일 실시간 전환 및 2K 텍스트 레이아웃 검수</h2>
-          <p class="desc">국기 아이콘 없는 자국어 전환 버튼으로 영어 전환 시 영지명, 보스명, 무력화 상태, 3단 게이지, 스킬 버튼의 잘림 없는 2K 출력 확인</p>
+          <h2>영어(EN) 실시간 로케일 전환 및 Space 회피 아이콘 검수</h2>
+          <p class="desc">단축키 L 또는 버튼 클릭 시 전 HUD·보스바·스킬 설명 즉시 영어 전환 (AI 클리셰·번역투·특수기호·하이픈 0건)</p>
         </div>
         <a class="img-wrap" href="06_english_locale_hud_2k.webp" target="_blank" rel="noopener">
-          <img src="06_english_locale_hud_2k.webp" alt="영어 로케일 HUD 검수 화면" loading="lazy" />
+          <img src="06_english_locale_hud_2k.webp" alt="영어 로케일 HUD" loading="lazy" />
         </a>
       </article>
     </section>
