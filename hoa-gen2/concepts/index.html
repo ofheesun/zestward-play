@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HoA Gen2 2K 대작 비주얼 및 모델링 파이프라인 시안 3안</title>
+<style>
+  :root {
+    --bg: #0c0f14;
+    --panel: #151a23;
+    --border: #2a3342;
+    --text: #edf1f7;
+    --muted: #9aa7b8;
+    --accent: #e0a94c;
+    --warn: #d97757;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .notice {
+    background: #1b2230;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+  .notice strong { color: var(--accent); }
+  header { margin-bottom: 24px; }
+  h1 { margin: 0 0 8px; font-size: 26px; font-weight: 700; }
+  .sub { margin: 0; color: var(--muted); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .card-head { padding: 18px 20px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .badge {
+    background: var(--accent);
+    color: #11151c;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .card-head h2 { margin: 0; font-size: 20px; }
+  .bench { margin: 0; color: var(--muted); font-size: 14px; width: 100%; }
+  .img-wrap { display: block; background: #07090d; }
+  .img-wrap img { display: block; width: 100%; height: auto; }
+  .meta { padding: 16px 20px 20px; display: grid; gap: 10px; font-size: 14px; }
+  .row { display: grid; grid-template-columns: 128px 1fr; gap: 12px; }
+  .row strong { color: #cfd8e5; }
+  .row.warn strong { color: var(--warn); }
+  @media (max-width: 680px) {
+    .row { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="notice">
+      <strong>현재 미완성 범위 및 이번 단계 평가 대상</strong><br />
+      아직 엔진 코드, 캐릭터 정면과 측면 원화 시트, 사운드, 윈도우 설치파일 착수 전 단계입니다. 이번 단계에서는 기존 HoA 이미지를 전혀 쓰지 않고 새로 제작한 실제 게임화면 시안 3안 중 원하시는 화풍과 무결함 모델링 파이프라인 1안을 선택해 주시면 됩니다.
+    </div>
+    <header>
+      <h1>HoA Gen2 2K 대작 비주얼 및 모델링 파이프라인 후보 3안</h1>
+      <p class="sub">Zestward Studio OS v4.11.1 기준, 최대 2K(2560x1440) 목표, 기존 HoA 이미지 재사용 0%, Python bmesh 코드 캐릭터 조각 영구 폐기</p>
+    </header>
+    <section class="grid">
+      
+        <article class="card">
+          <div class="card-head">
+            <span class="badge">후보 A</span>
+            <h2>시안 A 페인티드 고딕 PBR 3D</h2>
+            <p class="bench">No Rest for the Wicked, Diablo IV 계보</p>
+          </div>
+          <a class="img-wrap" href="concept_a_painted_pbr.webp" target="_blank" rel="noopener">
+            <img src="concept_a_painted_pbr.webp" alt="시안 A 페인티드 고딕 PBR 3D" loading="eager" />
+          </a>
+          <div class="meta">
+            <div class="row"><strong>제작 파이프라인</strong><span>외부 전문 AI 3D(Tripo AI, Meshy 등 승인 도구) 원본 GLB 확보 후 Blender 리토폴로지, 표준 60fps 리타게팅, glTF Validator 0에러 검수, Godot 4 AgX PBR 구동</span></div>
+            <div class="row"><strong>핵심 강점</strong><span>대작 3D 입체감과 젖은 석판 반사, 360도 자유 회전, 9부위 무기 교체, Jolt 3D 물리 완벽 지원</span></div>
+            <div class="row warn"><strong>현실적 고려점</strong><span>VM에 GPU가 없어 캐릭터 원본 GLB 추출 단계에서 외부 AI 3D 웹 도구나 승인 API 협업 필요</span></div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-head">
+            <span class="badge">후보 B</span>
+            <h2>시안 B 다크 일러스트 HD 2D 디오라마</h2>
+            <p class="bench">Hades II, Octopath Traveler HD 2D 계보</p>
+          </div>
+          <a class="img-wrap" href="concept_b_hd2d_illustrated.webp" target="_blank" rel="noopener">
+            <img src="concept_b_hd2d_illustrated.webp" alt="시안 B 다크 일러스트 HD 2D 디오라마" loading="eager" />
+          </a>
+          <div class="meta">
+            <div class="row"><strong>제작 파이프라인</strong><span>3D 입체 광원 디오라마 전장 위에 2D 노멀맵 고밀도 회화 스프라이트(3D 프리렌더 또는 마젠타 누끼 2.5D) 결합</span></div>
+            <div class="row"><strong>핵심 강점</strong><span>3D 스키닝 찢어짐과 관절 클리핑 버그를 구조적으로 원천 제거, 압도적 일러스트 밀도와 저사양 최적화</span></div>
+            <div class="row warn"><strong>현실적 고려점</strong><span>360도 연속 회전보다 고정 시점 또는 90도 4방위 스냅에 최적, 방어구 전체 외형 실시간 교체 제한</span></div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-head">
+            <span class="badge">후보 C</span>
+            <h2>시안 C 스타일라이즈드 고딕 액션 3D</h2>
+            <p class="bench">Ravenswatch, Curse of the Dead Gods 계보</p>
+          </div>
+          <a class="img-wrap" href="concept_c_stylized_gothic.webp" target="_blank" rel="noopener">
+            <img src="concept_c_stylized_gothic.webp" alt="시안 C 스타일라이즈드 고딕 액션 3D" loading="eager" />
+          </a>
+          <div class="meta">
+            <div class="row"><strong>제작 파이프라인</strong><span>전문 아티스트 검증 CC0, 허용 라이선스 스타일라이즈드 3D 베이스 + 4K 핸드페인팅 UV 리스킨 + 강체 무기 소켓(코드 bmesh 조형 0%)</span></div>
+            <div class="row"><strong>핵심 강점</strong><span>호드 다수전 가독성 최상, 360도 회전과 2K 120fps 방어 유리, 추가 유료 3D 툴 없이 VM에서 즉시 무버그 빌드 가능</span></div>
+            <div class="row warn"><strong>현실적 고려점</strong><span>초근접 인물 묘사는 양식화된 절제미 중심이므로 초상화와 감정 연출을 고밀도 2D 일러스트로 보완</span></div>
+          </div>
+        </article>
+        
+    </section>
+  </main>
+</body>
+</html>
