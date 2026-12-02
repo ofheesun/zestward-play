@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>HoA Gen2 M2 v0.2.0 오리지널 3D 고딕 아레나 2K 실기 검수 갤러리 (G-018)</title>
+<title>HoA Gen2 M3 v0.3.0 골든 버티컬 슬라이스 &amp; 4방향 360° 캐릭터 2K 실기 갤러리</title>
 <style>
   :root {
     --bg: #07151a;
@@ -50,28 +50,29 @@
   <main class="wrap">
     <div class="notice">
       <strong>현재 미완성 및 보류 범위와 이번 단계 평가 대상 (G-004 · G-018)</strong><br />
-      구 무료 에셋(KayKit 100개 파일)을 전량 폐기했습니다. 이번 v0.2.0 빌드는 <strong>100% 오리지널 Blender 3D 고딕 건축·프랍·무기 16종 + 오리지널 PBR 텍스처(Albedo/Normal/Roughness) 5세트 + 순수 뼈대 전용 Quaternius UAL CC0 모션 16종</strong>으로 재구축한 제1영지 2K 실기 화면입니다. 캐릭터 6종은 외부 3D 메쉬(.glb) 수급 전 실기 대역으로 <strong>100% 오리지널 V1 7등신 및 4족 원화 누끼(3D 그림자·노멀맵·역동 모션)</strong>를 구동하며, 추후 <a class="nav-link" href="../sheets/">3면도 마스터 시트 6종</a>으로 생성한 커스텀 3D .glb를 넣으면 코드 수정 없이 즉시 3D 캐릭터로 자동 전환됩니다. 물리 Windows Direct3D 12 외장 GPU 실시간 프레임과 제2~10영지, 베른·알드릭, Suno BGM은 후속 단계 대상입니다.
+      이번 <strong>M3 v0.3.0 골든 버티컬 슬라이스</strong> 빌드는 <strong>무료 완성 시각 에셋 0% (G-018 PASS)</strong> 기준 위에 ① <strong>6종 오리지널 캐릭터 4방향(Front / Side-L / Side-R / Back · 총 18장 #FF00FF 누끼 + Sobel 노멀맵 + 각도 히스테리시스) 360° 카메라 연동</strong>, ② <strong>제1영지 1~30단계 순환 + 보스 군주 하콘 2페이즈 광폭화·소환</strong>, ③ <strong>5속성 마석 연쇄(냉기·화염·번개·부식·물리) + 커스텀 3D VFX 메쉬</strong>, ④ <strong>세라핀 V1 12특성 + 군주 하콘 심장 + 3탭 검은 말뚝 야영지(감정·장착·90% 분해·강화·80% 초기화·4버스 볼륨)</strong>, ⑤ <strong>실물 성벽 StaticBody3D 물리 충돌 + 원자적 .tmp/.bak 세이브</strong>를 완비한 2K 실기 화면입니다.
+      외부 3D <code>.glb</code> 캐릭터 6종(<a class="nav-link" href="../sheets/">3면도 마스터 시트</a>) 투입 시 코드 수정 0줄로 자동 교체되며, 물리 Windows Direct3D 12 외장 GPU 60fps+ 실기 프레임, 제2~10영지, 베른·알드릭 클래스, Suno BGM은 후속 단계(M4~M6) 대상입니다.
     </div>
     <header>
-      <h1>HoA Gen2 M2 v0.2.0 오리지널 2K (2560x1440) 실기 캡처 6종</h1>
-      <p class="sub">무료 에셋 0% (G-018 PASS) · 오리지널 Blender 3D 고딕 아레나 16종 + 오리지널 PBR 노멀맵 5세트 · 오리지널 V1 7등신 및 4족 캐릭터 · ElevenLabs 48kHz WAV 12종</p>
+      <h1>HoA Gen2 M3 v0.3.0 골든 버티컬 슬라이스 2K (2560x1440) 실기 캡처 7종</h1>
+      <p class="sub">무료 에셋 0% (G-018 PASS) · 6종 4방향 360° 오리지널 캐릭터 18장 + Sobel 노멀맵 · 제1영지 1~30단계 · 5속성 연쇄 · 12특성 · 3탭 야영지 · 50/50 테스트 통과</p>
     </header>
     <section class="grid">
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 1</span>
-          <h2>오리지널 고딕 3D 아레나 실전 호드 전투, 검기, 바닥 전조, HUD</h2>
-          <p class="desc">직접 제작한 베벨 석판 바닥, 고딕 첨두 아치 성벽, 플루티드 기둥, 철제 화로 위에서 펼쳐지는 V1 세라핀 양손 대검 전투와 4족 금박 사냥개·적군 교전</p>
+          <h2>5속성 연쇄 전투, 커스텀 3D 얼음 결정·번개 사슬, 세라핀 측면 질주</h2>
+          <p class="desc">오리지널 고딕 3D 아레나 위 세라핀 V1 측면 자세 전환, 다면체 3D 얼음 파열 결정과 톱니 3D 연쇄 번개 리본, 적 바닥 전조 및 지연 체력바</p>
         </div>
         <a class="img-wrap" href="01_combat_horde_2k.webp" target="_blank" rel="noopener">
-          <img src="01_combat_horde_2k.webp" alt="실전 2K 호드 전투 화면" loading="eager" />
+          <img src="01_combat_horde_2k.webp" alt="5속성 연쇄 전투 2K 화면" loading="eager" />
         </a>
       </article>
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 2</span>
-          <h2>오리지널 6종 캐릭터(V1 세라핀 + 4족 사냥개 + 4체급 적군·보스 하콘) 근접 비교</h2>
-          <p class="desc">무료 4등신 모델 전량 폐기 완료: 세라핀 V1, 4족 금박 사냥개, 철갑 방패병, 관문 석궁병, 처형 집행자, 초대형 군주 하콘과 오리지널 북측 성문·진홍 배너</p>
+          <h2>오리지널 6종 캐릭터(세라핀 V1 + 4족 사냥개 + 4체급 적군·군주 하콘) 정면 근접 비교</h2>
+          <p class="desc">세라핀 V1, 4족 갑주 잿빛 사냥개, 철갑 방패병, 관문 석궁병, 처형 집행자, 초대형 군주 하콘의 정면 7등신·4족 비율과 오리지널 북측 성문</p>
         </div>
         <a class="img-wrap" href="02_hero_and_4tiers_closeup_2k.webp" target="_blank" rel="noopener">
           <img src="02_hero_and_4tiers_closeup_2k.webp" alt="오리지널 6종 캐릭터 근접 비교" loading="lazy" />
@@ -80,38 +81,48 @@
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 3</span>
-          <h2>오리지널 철제 화로, 군주의 금고, 양손 대검 및 금화 드롭 빛기둥</h2>
-          <p class="desc">오리지널 Blender 제작 철제 화로, 군주의 금고, 양손 대검·금화 더미 3D 모델과 전설·고유·희귀 빛기둥 및 15초 방어전 배너</p>
+          <h2>세라핀 진홍 망토 후면 전환, 철제 화로, 군주의 금고 및 등급별 빛기둥</h2>
+          <p class="desc">카메라 회전과 이동 방향에 따라 자연스럽게 전환되는 세라핀 진홍 반망토 후면 뷰와 오리지널 3D 화로·군주의 금고·전설/고유/희귀 빛기둥</p>
         </div>
         <a class="img-wrap" href="03_brazier_loot_strongbox_2k.webp" target="_blank" rel="noopener">
-          <img src="03_brazier_loot_strongbox_2k.webp" alt="화로와 군주의 금고 빛기둥" loading="lazy" />
+          <img src="03_brazier_loot_strongbox_2k.webp" alt="세라핀 후면과 군주의 금고 빛기둥" loading="lazy" />
         </a>
       </article>
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 4</span>
-          <h2>우클릭 360도 카메라 회전, 성벽 자동 투과, 군주 하콘 무력화</h2>
-          <p class="desc">우클릭 회전 시 시야를 가리는 성벽과 기둥이 자동으로 디더 투과되며, 원형 미니맵 방위와 군주 하콘 무력화(받는 피해 1.65배) 연출이 일치</p>
+          <h2>우클릭 360° 회전 시 군주 하콘·방패병·사냥개 후면/측면 자동 전환 및 보스 무력화</h2>
+          <p class="desc">우클릭 회전(+125°) 시 군주 하콘 진홍 누더기 망토 후면·방패병 후면·사냥개 후면·집행자 측면이 자동 전환되며 성벽 디더 투과와 미니맵 방위가 일치</p>
         </div>
         <a class="img-wrap" href="04_rmb_rotated_boss_stagger_2k.webp" target="_blank" rel="noopener">
-          <img src="04_rmb_rotated_boss_stagger_2k.webp" alt="카메라 회전과 군주 하콘 무력화" loading="lazy" />
+          <img src="04_rmb_rotated_boss_stagger_2k.webp" alt="360도 카메라 회전과 후면/측면 캐릭터 전환" loading="lazy" />
         </a>
       </article>
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 5</span>
-          <h2>검은 말뚝 야영지 모달 (일괄 감정, 단조 고철, 강화, 80% 초기화, 마석 교체)</h2>
-          <p class="desc">모달 오픈 시 전투 자동 일시정지, 봉인 장비 일괄 감정, 파괴 없는 장비 강화, 80% 고철 환급 초기화, 냉기·화염 마석 자유 교체 확인</p>
+          <h2>3탭 검은 말뚝 야영지 — 탭 1: 대장간·장비 (감정, 장착, 90% 분해, 강화, 80% 초기화)</h2>
+          <p class="desc">일괄 감정으로 일반 등급 자동 분해, 무기/갑옷/장화 슬롯 실시간 장착 및 90% 고철 분해, 파괴 없는 +1~+20 강화와 80% 고철 환급 초기화</p>
         </div>
         <a class="img-wrap" href="05_blackstake_outpost_modal_2k.webp" target="_blank" rel="noopener">
-          <img src="05_blackstake_outpost_modal_2k.webp" alt="검은 말뚝 야영지 모달" loading="lazy" />
+          <img src="05_blackstake_outpost_modal_2k.webp" alt="검은 말뚝 야영지 대장간과 장비 탭" loading="lazy" />
+        </a>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <span class="badge">장면 7</span>
+          <h2>3탭 검은 말뚝 야영지 — 탭 3: 세라핀 V1 12특성(4티어) &amp; 제1영지 1~30단계 선택</h2>
+          <p class="desc">4티어 x 3선택지(총 12종 전투 구조 변형 특성), 군주 하콘 심장, 해금된 제1영지 1~30단계 이동 및 4버스(전체/효과음/메뉴 효과음) 볼륨 연동</p>
+        </div>
+        <a class="img-wrap" href="07_outpost_traits_and_stage_2k.webp" target="_blank" rel="noopener">
+          <img src="07_outpost_traits_and_stage_2k.webp" alt="세라핀 12특성과 1~30단계 선택 탭" loading="lazy" />
         </a>
       </article>
       <article class="card">
         <div class="card-head">
           <span class="badge">장면 6</span>
-          <h2>영어(EN) 실시간 로케일 전환 및 Space 회피 아이콘 검수</h2>
-          <p class="desc">단축키 L 또는 버튼 클릭 시 전 HUD·보스바·스킬 설명 즉시 영어 전환 (AI 클리셰·번역투·특수기호·하이픈 0건)</p>
+          <h2>영어(EN) 실시간 로케일 전환 및 무방해 2K 전투 HUD 검수</h2>
+          <p class="desc">단축키 L 또는 버튼 전환 시 140종 EN/KO 키 100% 일치 (AI 클리셰·번역투·특수기호·하이픈 0건 · G-014 LQA PASS)</p>
         </div>
         <a class="img-wrap" href="06_english_locale_hud_2k.webp" target="_blank" rel="noopener">
           <img src="06_english_locale_hud_2k.webp" alt="영어 로케일 HUD" loading="lazy" />
