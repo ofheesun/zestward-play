@@ -13,7 +13,6 @@
       --text: #eef2f6;
       --muted: #9aa7b8;
       --gold: #eab962;
-      --crimson: #d9535f;
       --cyan: #7ecfd8;
     }
     * { box-sizing: border-box; }
@@ -77,6 +76,7 @@
       display: flex;
       flex-direction: column;
     }
+    .card.recommended { border-color: var(--gold); }
     .img-box {
       position: relative;
       background: #080a0d;
@@ -96,13 +96,17 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(13, 16, 20, 0.86);
+      background: rgba(13, 16, 20, 0.88);
       border: 1px solid var(--gold);
       color: var(--gold);
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
+    }
+    .badge.secondary {
+      border-color: var(--muted);
+      color: var(--muted);
     }
     .body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px; }
     .body h2 { margin: 0; font-size: 1.15rem; }
@@ -153,7 +157,7 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>HoA_Gen3 기준 시안 3안 및 무결함 모델링 파이프라인 비교</h1>
+        <h1>HoA_Gen3 기준 시안 3안 비교 갤러리 (Zestward v4.15.0)</h1>
         <div class="sub">기존 HoA 이미지 재사용 0%, 최대 2K QHD 대작 1:1 비주얼 기준, 이미지를 눌러 크게 확인할 수 있습니다.</div>
       </div>
       <div class="controls">
@@ -163,62 +167,62 @@
 
     <div class="notice">
       <strong>현재 미완성 범위 및 이번 단계 평가 대상:</strong>
-      본 화면은 엔진 코딩 전 화풍과 무결함 캐릭터 모델링 파이프라인을 확정하기 위한 실제 인게임 기준 시안 3안입니다.
-      시안과 모델링 트랙이 확정되면 곧바로 <code>DESIGN.md</code> 수치 역설계, 주인공 세라핀 3면도 원화 컨펌, 1캐릭터 4단계 격리 리깅 검증, 상용 2K 1화면 실기 빌드와 Windows 설치파일 제작으로 직행합니다.
+      본 화면은 엔진 코딩 전 화풍과 버그 없는 캐릭터 파이프라인을 확정하기 위한 실제 인게임 기준 시안 3안입니다.
+      시안이 확정되면 곧바로 DESIGN.md 수치 역설계, 세라핀 1캐릭터 Gate 2D 1~6 해부학 대조 시트 및 3초 라이브 루프 10초 육안 승인, 상용 2K 1화면 실기 빌드와 Windows 설치파일 제작으로 직행합니다.
     </div>
 
     <div class="grid">
-      <article class="card">
-        <div class="img-box" onclick="openModal('concept_a_painterly_pbr.webp', '시안 A 다크 페인터리 리얼 PBR 3D')">
-          <span class="badge">시안 A</span>
-          <img src="concept_a_painterly_pbr.webp" alt="시안 A 다크 페인터리 리얼 PBR 3D" />
+      <article class="card recommended">
+        <div class="img-box" onclick="openModal('concept_a_track21_2d.webp', '시안 A 3등신 스타일라이즈드 다크 고딕 2D (Track 2+1 추천)')">
+          <span class="badge">시안 A (1순위 추천 · Track 2+1)</span>
+          <img src="concept_a_track21_2d.webp" alt="시안 A 3등신 스타일라이즈드 다크 고딕 2D" />
         </div>
         <div class="body">
-          <h2>다크 페인터리 리얼 PBR 3D</h2>
-          <div class="meta">벤치마크: No Rest for the Wicked, Diablo IV</div>
-          <p class="desc">비에 젖은 북부 성채 석판 바닥, 차가운 은빛 달빛과 화톳불 난색 반사가 어우러진 중후한 정통 다크 판타지 풀 3D입니다.</p>
+          <h2>스타일라이즈드 3등신 다크 고딕 2D 액션</h2>
+          <div class="meta">벤치마크: 컬트 오브 더 램, 다키스트 던전, 하데스</div>
+          <p class="desc">배경과 캐릭터가 100% 동일한 손그림 2D 페인팅 화풍으로 통일되고, 화톳불과 검기 빛이 2D 노멀맵으로 실시간 반사되는 실시간 호드 액션입니다.</p>
           <div class="spec">
-            <div><b>카메라:</b> 풀 3D 쿼터뷰 42도, 우클릭 360도 자유 회전</div>
-            <div><b>모델링 파이프라인:</b> 승인 4K 원화 기반 Colab Step1X 3D 원형 추출, 2K ORM 베이킹, 53본 UAL 46종 CC0 모션 리깅, 강체 무기 소켓 분리</div>
-            <div><b>핵심 강점:</b> 진정한 풀 3D 중후함, 실시간 동적 그림자, 장비 소켓 교체와 360도 자유 회전</div>
+            <div><b>카메라와 공간:</b> 고정 탑다운 45도, 100% 통일 2D 페인팅 전장, 50마리 호드 2K 120fps 유지</div>
+            <div><b>파이프라인 (v4.15.0 1순위 Track 2+1):</b> 독립 폐곡선 파츠 60fps 정방향 스프링 보행과 망토 물리, 공격 정점 1장 전신 키포즈 스왑, Gate 2D 3~6 정밀 검수</div>
+            <div><b>핵심 강점:</b> 3D 모델링과 스키닝 버그 0%, 외부 GPU 없이 무료 오픈소스로 100% 자체 완결, 실시간 보행과 장비 교체에 최적</div>
           </div>
-          <div class="risk">솔직한 조건: 캐릭터 1종당 Colab GPU 원형 추출 1회 협업과 4족 사냥개 비인간형 리깅 검증이 필요합니다.</div>
+          <div class="risk">참고 사항: 7등신 실사 비율 대신 3등신 스타일라이즈드 체형을 채택합니다.</div>
         </div>
       </article>
 
       <article class="card">
-        <div class="img-box" onclick="openModal('concept_b_hades_25d.webp', '시안 B 핸드페인팅 일러스트 2.5D + 동적 노멀맵 광원')">
-          <span class="badge">시안 B</span>
-          <img src="concept_b_hades_25d.webp" alt="시안 B 핸드페인팅 일러스트 2.5D + 동적 노멀맵 광원" />
+        <div class="img-box" onclick="openModal('concept_b_hades_25d.webp', '시안 B 7등신 고밀도 회화풍 2D (Track 1)')">
+          <span class="badge">시안 B (1순위 · Track 1)</span>
+          <img src="concept_b_hades_25d.webp" alt="시안 B 7등신 고밀도 회화풍 2D" />
         </div>
         <div class="body">
-          <h2>핸드페인팅 일러스트 2.5D와 동적 노멀맵 광원</h2>
-          <div class="meta">벤치마크: Hades II, Dead Cells, Diablo II</div>
-          <p class="desc">예리한 2px 윤곽선과 붓터치 회화 질감 위에 화톳불과 검기 빛이 실시간 노멀맵으로 반사되는 고시인성 아이소메트릭입니다.</p>
+          <h2>7등신 고밀도 회화풍 2D 아이소메트릭</h2>
+          <div class="meta">벤치마크: 바닐라웨어, 유니콘 오버로드, 하데스 II</div>
+          <p class="desc">예리한 2px 윤곽선과 붓터치 회화 질감을 살린 7등신 일러스트 원화 위에 화톳불과 검기가 멀티스케일 2D 노멀맵 광원으로 실시간 반응합니다.</p>
           <div class="spec">
-            <div><b>카메라:</b> 고정 아이소메트릭 45도, 전투 조준 직관성 극대화</div>
-            <div><b>모델링 파이프라인:</b> Blender 3D 리깅과 UAL 46종 CC0 모션을 2배 슈퍼샘플링과 탄젠트 노멀맵으로 8방향 12에서 16fps 스프라이트 자동 추출</div>
-            <div><b>핵심 강점:</b> 인게임 3D 스키닝 찢어짐과 무기 관통 버그가 구조적으로 0%이며, 50마리 호드 전투도 2K 120fps를 철벽 유지합니다.</div>
+            <div><b>카메라와 공간:</b> 고정 아이소메트릭 45도, 100% 통일 2D 페인팅 전장, 2K 120fps 유지</div>
+            <div><b>파이프라인 (v4.15.0 1순위 Track 1):</b> 캐릭터당 고밀도 키포즈 3~4장, 양발 실제 좌표 2점 접촉 그림자, 발 고정 버텍스 호흡 셰이더, 1:1 해부학 확대 대조 시트(Gate 2D 1~2)</div>
+            <div><b>핵심 강점:</b> 7등신 다크 판타지 원화 밀도 최상, 3D 스키닝 버그 0%, 무료 오픈소스 100% 자체 완결</div>
           </div>
-          <div class="risk">솔직한 조건: 360도 자유 카메라 회전을 포기하고 고정 아이소메트릭 시점으로 진행합니다.</div>
+          <div class="risk">참고 사항: 연속 다리 보행 대신 대시, 스텝, 공격 키포즈 전환과 잔상 연출 중심의 액션 리듬으로 설계합니다.</div>
         </div>
       </article>
 
       <article class="card">
-        <div class="img-box" onclick="openModal('concept_c_gildslag_3d.webp', '시안 C 흑철과 용융 황금 광재 스타일라이즈드 3D 디오라마')">
-          <span class="badge">시안 C</span>
-          <img src="concept_c_gildslag_3d.webp" alt="시안 C 흑철과 용융 황금 광재 스타일라이즈드 3D 디오라마" />
+        <div class="img-box" onclick="openModal('concept_c_gildslag_3d.webp', '시안 C 흑철과 용융 황금 광재 3D 디오라마 (2순위 3D 대안)')">
+          <span class="badge secondary">시안 C (2순위 참고 · 3D)</span>
+          <img src="concept_c_gildslag_3d.webp" alt="시안 C 흑철과 용융 황금 광재 3D 디오라마" />
         </div>
         <div class="body">
           <h2>흑철과 용융 황금 광재 스타일라이즈드 3D 디오라마</h2>
           <div class="meta">벤치마크: Darksiders Genesis, Ruined King</div>
-          <p class="desc">화산재 현무암, 칠흑 주철, 바닥 수로와 보스 갑옷 틈새로 녹아 흐르는 황금 광재로 벨가드 조폐 내란의 개성을 극대화한 3D입니다.</p>
+          <p class="desc">화산재 현무암과 바닥을 흐르는 용융 황금 광재 수로로 벨가드 조폐 내란의 개성을 살린 풀 3D 디오라마 대안입니다.</p>
           <div class="spec">
-            <div><b>카메라:</b> 입체 3D 디오라마 42도, 360도 회전 또는 고정 시점 선택 가능</div>
-            <div><b>모델링 파이프라인:</b> MPFB2 CC0 53본 완벽 웨이트 베이스에 커스텀 하드서페이스 갑주와 바이저 투구 결합, 2K ORM과 용융금 발광 베이크, UAL 46종 직결</div>
-            <div><b>핵심 강점:</b> 외부 GPU 협업 없이도 즉시 100% 오리지널 풀 3D 관절 모션 구축이 가능하며 추후 Step1X 3D 원형과도 1명령어 호환됩니다.</div>
+            <div><b>카메라와 공간:</b> 풀 3D 쿼터뷰 42도, 우클릭 360도 자유 회전 가능</div>
+            <div><b>파이프라인 (2순위 참고 09_LEGACY_3D):</b> Blender MPFB2 CC0과 커스텀 하드서페이스 갑주 또는 Colab Step1X 3D 원형, 2K ORM 베이크, 53본 UAL 46종 모션</div>
+            <div><b>핵심 강점:</b> 반드시 360도 3D 회전과 실시간 3D 그림자가 필요할 때 선택하는 정통 3D 대안</div>
           </div>
-          <div class="risk">솔직한 조건: 외부 GPU 없이 완전 자동 제작할 경우 맨얼굴 노출보다 바이저 투구와 후드 디자인이 훨씬 깔끔합니다.</div>
+          <div class="risk">솔직한 리스크: v4.15.0 기준 2순위 3D 경로로 Blender 환경 구축과 3D 리깅, 비인간형 사냥개 리깅 검증 공수가 크게 늘어납니다.</div>
         </div>
       </article>
     </div>
