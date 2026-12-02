@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vaultbreaker (가칭) — G-006 실제 인게임 2K 대작 시안 3안 비교</title>
+<style>
+  :root {
+    --bg: #111318;
+    --surface: #191d26;
+    --border: #2c3342;
+    --text: #eef1f7;
+    --muted: #a6b0c3;
+    --accent: #eab308;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 18px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1460px; margin: 0 auto; }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.02em; }
+  .notice {
+    background: #1f2533;
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #dbe3f2;
+    margin-top: 12px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+  }
+  .grid.single { grid-template-columns: 1fr; max-width: 1180px; margin: 0 auto; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card.hidden { display: none; }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(234, 179, 8, 0.16);
+    color: #fde047;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .track { font-size: 12px; color: var(--muted); }
+  .img-wrap {
+    position: relative;
+    cursor: zoom-in;
+    background: #0b0d11;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s ease;
+  }
+  .img-wrap:hover img { transform: scale(1.015); }
+  .zoom-hint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(0, 0, 0, 0.68);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .card-body { padding: 16px 18px 20px; }
+  .card-body h2 { margin: 0 0 10px; font-size: 19px; }
+  .card-body p { margin: 0 0 8px; font-size: 14px; color: #d5dce8; }
+  .card-body p.watch { color: var(--muted); margin-bottom: 0; }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 11, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    z-index: 999;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 84vh;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  }
+  .lb-bar {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Vaultbreaker (가칭) · G-006 실제 인게임 2K 대작 시안 3안 비교</h1>
+    <div class="notice">
+      <strong>[현재 미완성/보류 범위 및 이번 단계 평가 대상 · G-004]</strong><br/>
+      본 갤러리는 Phase 02 Pre-production <strong>시각 화풍·명도 극성·캐릭터 파이프라인 선컨펌(G-006)</strong>용 실제 인게임 목표 시안입니다.
+      Godot 4 실기 빌드, 1캐릭터 Gate 2D-1~6 3초 모션 루프, 48kHz WAV 사운드, Win64 설치파일은 아래 3안 중 1안을 확정해 주신 직후 착수합니다.
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn active" onclick="setView('all', this)">3안 나란히 비교</button>
+    <button class="btn" onclick="setView('A', this)">시안 A 크게 보기 (태양황금 신화)</button>
+    <button class="btn" onclick="setView('B', this)">시안 B 크게 보기 (아케인 시계태엽)</button>
+    <button class="btn" onclick="setView('C', this)">시안 C 크게 보기 (고딕 왕실 금고)</button>
+  </div>
+
+  <main id="grid" class="grid">
+    
+      <article class="card" data-id="A">
+        <div class="card-top">
+          <span class="badge">시안 A · 비다크 1안 · 추천</span>
+          <span class="track">v4.15.0 Track 2+1 하이브리드 (3.5등신)</span>
+        </div>
+        <div class="img-wrap" onclick="openLightbox('A')">
+          <img id="img-A" src="./concept_a_sun_mythic_track21.webp" alt="태양황금 & 고대 성역 신화풍" loading="eager" />
+          <span class="zoom-hint">클릭하여 1:1 원본 확대</span>
+        </div>
+        <div class="card-body">
+          <h2>태양황금 & 고대 성역 신화풍</h2>
+          <p class="polarity"><strong>명도 극성:</strong> High-Key Vivid (태양광 대리석 · 청록 수로 · 순금)</p>
+          <p class="desc"><strong>핵심 강점:</strong> 밝고 선명한 대리석과 청록 전도 수로 위로 금화 폭포와 진홍·황금 빛기둥이 압도적으로 돋보임. 60fps 정방향 스프링 보행 + 강공격 키포즈 스왑으로 타격 손맛과 Steam 차별화 최상.</p>
+          <p class="watch"><strong>검토 포인트:</strong> 전통 다크 판타지 특유의 어두운 분위기보다 화사하고 경쾌한 인상이 강함.</p>
+        </div>
+      </article>
+      <article class="card" data-id="B">
+        <div class="card-top">
+          <span class="badge">시안 B · 비다크 2안</span>
+          <span class="track">v4.15.0 Track 1 고밀도 2D (6.5등신)</span>
+        </div>
+        <div class="img-wrap" onclick="openLightbox('B')">
+          <img id="img-B" src="./concept_b_arcane_clockwork_track1.webp" alt="아케인 시계태엽 & 보석 연금술풍" loading="eager" />
+          <span class="zoom-hint">클릭하여 1:1 원본 확대</span>
+        </div>
+        <div class="card-body">
+          <h2>아케인 시계태엽 & 보석 연금술풍</h2>
+          <p class="polarity"><strong>명도 극성:</strong> Rich Jewel-Tone (에메랄드 대리석 · 회전 기어 · 시안 광채)</p>
+          <p class="desc"><strong>핵심 강점:</strong> 회전 톱니 바닥 기믹과 에메랄드·황동·보석 대비가 독보적. 6.5등신 회화 밀도와 클래스별 무기·마법 실루엣 차별화가 Steam 상점급으로 강렬함.</p>
+          <p class="watch"><strong>검토 포인트:</strong> 순수 Track 1 채택 시 이동이 대시·스텝 중심이 되므로 M2 3초 루프 육안 검증 필수(원할 경우 이 화풍에 Track 2+1 체형 결합도 가능).</p>
+        </div>
+      </article>
+      <article class="card" data-id="C">
+        <div class="card-top">
+          <span class="badge">시안 C · 정통 다크 1안</span>
+          <span class="track">v4.15.0 Track 2+1 하이브리드 (3.5등신)</span>
+        </div>
+        <div class="img-wrap" onclick="openLightbox('C')">
+          <img id="img-C" src="./concept_c_crimson_gothic_track21.webp" alt="고딕 왕실 지하 금고풍" loading="eager" />
+          <span class="zoom-hint">클릭하여 1:1 원본 확대</span>
+        </div>
+        <div class="card-body">
+          <h2>고딕 왕실 지하 금고풍</h2>
+          <p class="polarity"><strong>명도 극성:</strong> Low-Key High-Contrast Gothic (달빛 석판 · 화로 · 황금 대비)</p>
+          <p class="desc"><strong>핵심 강점:</strong> 디아블로·PoE 정통 팬이 1초 만에 반응하는 묵직한 지하 금고 분위기. 어두운 바닥 대비 쏟아지는 금화 폭포와 디바인급 빛기둥의 명도 폭발감이 가장 극적.</p>
+          <p class="watch"><strong>검토 포인트:</strong> Steam ARPG 내 다크 고딕 경쟁작이 많아 색온도 대비와 금고·물리 격돌 기믹으로 차별화 유지 필요.</p>
+        </div>
+      </article>
+  </main>
+</div>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  <img id="lb-img" src="" alt="확대 시안" />
+  <div class="lb-bar">
+    <button class="btn" onclick="openLightbox('A'); event.stopPropagation();">시안 A</button>
+    <button class="btn" onclick="openLightbox('B'); event.stopPropagation();">시안 B</button>
+    <button class="btn" onclick="openLightbox('C'); event.stopPropagation();">시안 C</button>
+    <button class="btn" onclick="closeLightbox(); event.stopPropagation();">닫기 (ESC)</button>
+  </div>
+</div>
+
+<script>
+  function setView(mode, el) {
+    document.querySelectorAll('.toolbar .btn').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+    const grid = document.getElementById('grid');
+    const cards = document.querySelectorAll('.card');
+    if (mode === 'all') {
+      grid.classList.remove('single');
+      cards.forEach(c => c.classList.remove('hidden'));
+    } else {
+      grid.classList.add('single');
+      cards.forEach(c => c.classList.toggle('hidden', c.dataset.id !== mode));
+    }
+  }
+  function openLightbox(id) {
+    const src = document.getElementById('img-' + id).src;
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(ev) {
+    if (!ev || ev.target.id === 'lightbox') {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  }
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>
