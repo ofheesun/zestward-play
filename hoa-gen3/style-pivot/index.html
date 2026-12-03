@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoA_Gen3 신규 화풍 및 초간소화 SD 시안 3안 비교 (탈 먹선)</title>
+  <style>
+    :root {
+      --bg: #0e1117;
+      --surface: #161b24;
+      --surface-alt: #1e2633;
+      --border: #2e394a;
+      --text: #f0f4f8;
+      --muted: #9aa8ba;
+      --gold: #f0c264;
+      --green: #69db7c;
+      --cyan: #7fd4e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px 16px 56px;
+      background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.45rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    button {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    button.active { background: var(--gold); color: #16130e; border-color: var(--gold); }
+    .notice {
+      background: #18202b; border: 1px solid #35455c; border-left: 4px solid var(--gold);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; font-size: 0.92rem;
+    }
+    .notice strong { color: var(--gold); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; margin-bottom: 22px;
+    }
+    .card-hd {
+      padding: 13px 16px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 1.02rem;
+    }
+    .badge {
+      font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #233329; color: var(--green); border: 1px solid #355741;
+    }
+    .badge.rec { background: #362c18; color: var(--gold); border-color: #634d22; }
+    .media { padding: 12px; background: #090b0f; text-align: center; }
+    .media img { width: 100%; border-radius: 8px; display: block; cursor: zoom-in; }
+    body.grayscale .media img { filter: grayscale(100%) contrast(1.05); }
+    .meta { padding: 14px 18px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .meta-box { background: #121720; border: 1px solid #253042; border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; }
+    .meta-box b { color: var(--cyan); display: block; margin-bottom: 4px; }
+    .modal {
+      position: fixed; inset: 0; background: rgba(5, 7, 10, 0.94);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 96vw; max-height: 88vh; border-radius: 10px; border: 1px solid var(--border); }
+    body.grayscale .modal img { filter: grayscale(100%) contrast(1.05); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>HoA_Gen3 화풍 전환 및 초간소화 SD 시안 3안 비교 (탈 먹선)</h1>
+        <div class="sub">복잡한 9파츠 5.4등신 관절 구조를 버리고, 3~4파츠로 오류를 원천 차단하는 대작 2D 화풍 3안</div>
+      </div>
+      <button id="grayBtn" type="button">흑백 실루엣 시인성 검증 켜기</button>
+    </header>
+
+    <div class="notice">
+      <strong>현재 단계 안내:</strong>
+      실기 엔진 코드와 캐릭터 파츠를 새로 제작하기 전에 먼저 시각 시안 3안 중 하나를 확정받는 단계입니다.
+      3안 모두 먹선 없이, 팔꿈치와 무릎 관절 오류를 구조적으로 제거한 3~4파츠 초간소화 구조로 설계되었습니다.
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span>신규 시안 1: 소프트 구아슈 동화 치비 SD (2.2등신, 4파츠)</span>
+        <span class="badge">귀여움과 직관성 최상</span>
+      </div>
+      <div class="media">
+        <img src="pivot_1_gouache_sd.webp" alt="신규 시안 1 소프트 구아슈 동화 치비 SD" onclick="openModal(this.src)" />
+      </div>
+      <div class="meta">
+        <div class="meta-box"><b>화풍 감성</b>오리, 배스천, 컬트 오브 더 램 계열의 부드러운 구아슈 회화풍, 굵은 먹선 없는 따뜻한 발광 대비</div>
+        <div class="meta-box"><b>초간소화 4파츠</b>머리, 망토 일체형 몸통, 둥근 발 2개, 둥근 건틀릿 손과 대검 (팔꿈치와 무릎 관절 분리 없음)</div>
+        <div class="meta-box"><b>모션 및 양산 강점</b>통통 튀는 스쿼시 뜀걸음과 무기 1장 스왑만으로 장비 파밍 비주얼 즉시 반영, 오류율 대폭 절감</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span>신규 시안 2: 틸트시프트 미니어처 피규어 디오라마 SD (2.5등신, 4파츠)</span>
+        <span class="badge rec">Kai 1순위 추천 (독보적 프리미엄)</span>
+      </div>
+      <div class="media">
+        <img src="pivot_2_diorama_mini.webp" alt="신규 시안 2 틸트시프트 미니어처 피규어 디오라마" onclick="openModal(this.src)" />
+      </div>
+      <div class="meta">
+        <div class="meta-box"><b>화풍 감성</b>젤다 꿈꾸는 섬, 튜닉, 데스 도어 계열의 먹선 0% 매트 세라믹 및 금속 미니어처 장난감 디오라마</div>
+        <div class="meta-box"><b>초간소화 4파츠</b>피규어 머리, 원뿔형 갑옷 망토 몸통, 둥근 미니어처 발 2개, 벙어리 손과 무기 (고급 넨도로이드 문법)</div>
+        <div class="meta-box"><b>모션 및 양산 강점</b>장난감 피규어 문법이라 통통 바운스와 회전 베기만으로 어색함 0%, 스팀 대작급 독창성 확보</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span>신규 시안 3: 망토 은폐형 다크 동화 수채화 (3등신, 3파츠 초미니멀)</span>
+        <span class="badge">최저 오류 3파츠 끝판왕</span>
+      </div>
+      <div class="media">
+        <img src="pivot_3_cloak_painterly.webp" alt="신규 시안 3 망토 은폐형 다크 동화 수채화" onclick="openModal(this.src)" />
+      </div>
+      <div class="meta">
+        <div class="meta-box"><b>화풍 감성</b>할로우 나이트, 엔더 릴리즈, 그리스 계열의 몽환적 수채화 및 빛의 검기, 먹선 없는 대기광 대비</div>
+        <div class="meta-box"><b>초간소화 3파츠</b>후드 머리, 어깨와 팔과 허벅지를 모두 가리는 롱 망토 일체 몸통(+작은 발 2개), 발광 대검</div>
+        <div class="meta-box"><b>모션 및 양산 강점</b>관절 자체가 망토 안에 숨어 해부학 오류 발생 불가, 원작 다크 판타지 분위기와 가장 자연스럽게 융합</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="확대 미리보기" />
+  </div>
+  <script>
+    const grayBtn = document.getElementById("grayBtn");
+    grayBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("grayscale");
+      grayBtn.classList.toggle("active", on);
+      grayBtn.textContent = on ? "컬러 원본으로 복귀" : "흑백 실루엣 시인성 검증 켜기";
+    });
+    function openModal(src) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modal").classList.add("open");
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("modal").classList.remove("open"); });
+  </script>
+</body>
+</html>
