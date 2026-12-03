@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>루트스파이어 (Lootspire) M2 실기 2K 갤러리</title>
+<style>
+  :root{
+    --bg:#0d0f14; --panel:#161922; --panel-hi:#1f2330;
+    --border:#454f63; --gold:#d4a754; --gold-hi:#fff0a8;
+    --moon:#95b8da; --crimson:#c8323e; --text:#eae4d8; --sub:#a9b1c2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:radial-gradient(circle at 50% -10%, #242c3d 0%, var(--bg) 52%);
+    color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:20px 14px 64px}
+  header{
+    background:linear-gradient(180deg, rgba(28,32,44,.95), rgba(20,23,31,.96));
+    border:1px solid var(--gold); border-radius:14px; padding:18px 18px 16px;
+    box-shadow:0 12px 36px rgba(0,0,0,.45);
+  }
+  .eyebrow{font-size:12px; color:var(--moon); letter-spacing:.04em; margin-bottom:4px}
+  h1{margin:0; font-size:clamp(22px,5vw,32px); color:var(--gold-hi); font-weight:700}
+  .subtitle{margin:6px 0 0; font-size:14px; color:var(--sub)}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .badge{
+    font-size:12px; padding:4px 10px; border-radius:999px;
+    background:#1f2433; border:1px solid var(--border); color:var(--text);
+  }
+  .badge.ok{border-color:#4fb874; color:#b9f0cc}
+  .badge.gold{border-color:var(--gold); color:var(--gold-hi)}
+  .cta-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:10px 16px; border-radius:10px; font-size:14px; font-weight:600;
+    text-decoration:none; cursor:pointer; border:1px solid var(--border);
+    background:var(--panel-hi); color:var(--text);
+  }
+  .btn.primary{
+    background:linear-gradient(180deg,#7a242d,#581920);
+    border-color:var(--gold); color:var(--gold-hi);
+  }
+  .notice{
+    margin:14px 0 22px; padding:14px 16px; border-radius:12px;
+    background:rgba(28,22,26,.88); border:1px solid rgba(200,50,62,.55);
+    font-size:13px; color:#f0dfd8;
+  }
+  .notice strong{color:#ffd580}
+  .nav-pills{
+    display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:16px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .nav-pills a{
+    white-space:nowrap; font-size:13px; padding:7px 13px; border-radius:999px;
+    background:var(--panel); border:1px solid var(--border); color:var(--moon);
+    text-decoration:none;
+  }
+  section{margin-top:26px}
+  h2{
+    margin:0 0 10px; font-size:19px; color:var(--gold-hi);
+    border-left:3px solid var(--gold); padding-left:10px;
+  }
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    overflow:hidden; box-shadow:0 8px 26px rgba(0,0,0,.38);
+  }
+  .card.featured{border-color:var(--gold)}
+  .media-box{position:relative; background:#090a0e; line-height:0}
+  .media-box img, .media-box video{
+    width:100%; height:auto; display:block; cursor:zoom-in;
+  }
+  .media-box video{cursor:pointer}
+  .cap{padding:12px 14px; font-size:13px; color:var(--sub); border-top:1px solid rgba(255,255,255,.06)}
+  .cap b{display:block; font-size:14px; color:var(--text); margin-bottom:2px}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media(min-width:820px){.grid.two{grid-template-columns:1fr 1fr}}
+  .seg{display:inline-flex; background:#0f1219; border:1px solid var(--border); border-radius:10px; padding:3px; margin-bottom:10px}
+  .seg button{
+    border:0; background:transparent; color:var(--sub); font-size:13px; font-weight:600;
+    padding:7px 14px; border-radius:8px; cursor:pointer;
+  }
+  .seg button.active{background:#6d2129; color:var(--gold-hi)}
+  table{width:100%; border-collapse:collapse; font-size:13px; background:var(--panel); border-radius:12px; overflow:hidden; border:1px solid var(--border)}
+  th,td{padding:10px 12px; border-bottom:1px solid rgba(255,255,255,.07); text-align:left}
+  th{color:var(--gold-hi); background:#1c202c}
+  .hash{
+    margin-top:8px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:11px; color:var(--sub); word-break:break-all;
+    background:#0f1117; padding:8px 10px; border-radius:8px; border:1px solid #2b3242;
+  }
+  #lightbox{
+    position:fixed; inset:0; z-index:999; background:rgba(5,6,10,.95);
+    display:none; flex-direction:column; align-items:center; justify-content:center; padding:12px;
+  }
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:100%; max-height:84vh; object-fit:contain; border-radius:8px; border:1px solid var(--gold)}
+  #lb-cap{margin-top:10px; font-size:13px; color:var(--text); text-align:center}
+  #lb-close{
+    position:fixed; top:12px; right:14px; padding:8px 14px; border-radius:999px;
+    background:#6d2129; color:var(--gold-hi); border:1px solid var(--gold); font-weight:700; cursor:pointer;
+  }
+  .hidden{display:none !important}
+  footer{margin-top:36px; text-align:center; font-size:12px; color:#778096}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Zestward Studio 상시 열람 모바일 갤러리 (VM 절전 무관)</div>
+    <h1>루트스파이어 (Lootspire) M2 실기 2K</h1>
+    <p class="subtitle">LÖVE 2D 11.5 네이티브 2560x1440, 커스텀 GLSL 4패스 2D 노멀맵 광원, Track 2+1 선봉기사</p>
+    <div class="badges">
+      <span class="badge gold">시안 A 핏빛 성당과 은빛 회랑</span>
+      <span class="badge ok">자동 게이트 0 오류</span>
+      <span class="badge ok">G-014 91키 0 이슈</span>
+      <span class="badge ok">누끼 잔여 0.0000%</span>
+      <span class="badge">WAV 10종 (0 MP3)</span>
+      <span class="badge">무료 에셋 0%</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="https://drive.google.com/file/d/19nN9UN96bRUMtS5Jynnz9kpEjXoxjXjC/view" target="_blank" rel="noopener">Windows 설치파일 받기 (12.50 MB)</a>
+      <a class="btn" href="https://drive.google.com/drive/folders/1oe557Tzdmo4-IQRY19iH6DSzEVG3Oz1t" target="_blank" rel="noopener">Google Drive 폴더 열기</a>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>현재 미완성 및 보류 범위 안내 (M2 평가 기준):</strong><br>
+    이번 빌드는 선봉기사 1클래스, 핏빛 성당 광장 전투 루프, 4체급 몬스터 및 보스 성당 거신, 5등급 빛기둥, 야영지 4탭(감정대, 대장간, 탐욕의 저울, 출정 및 순위표), ElevenLabs 48kHz WAV 10종, Win64 Setup.exe까지 구현된 상태입니다. 추가 2클래스(사수, 마도사), 다중 섹터 연속 맵, 영구 세이브, Suno BGM, Steamworks 실연동은 M3~M5 범위입니다. 본 캡처는 Linux VM 소프트웨어 OpenGL(llvmpipe)로 렌더링되었으며 Windows 실기 GPU 프레임은 로컬 설치파일 실행으로 확인이 필요합니다.
+  </div>
+
+  <nav class="nav-pills">
+    <a href="#loop">30fps 3초 모션 루프</a>
+    <a href="#compare">시안 A vs 실기 1:1</a>
+    <a href="#screens">실기 2K 4화면</a>
+    <a href="#gate2d">Gate 2D-1~7 감사</a>
+    <a href="#qa">검증 및 조작</a>
+  </nav>
+
+  <section id="loop">
+    <h2>1. 선봉기사 30fps 3.0초 라이브 모션 루프 (90프레임)</h2>
+    <div class="seg" role="tablist">
+      <button id="btn-mp4" class="active" onclick="setLoopMode('mp4')">H.264 영상 (모바일 권장)</button>
+      <button id="btn-webp" onclick="setLoopMode('webp')">애니메이션 WebP 원본</button>
+    </div>
+    <div class="card featured">
+      <div class="media-box">
+        <video id="loop-mp4" autoplay loop muted playsinline controls poster="battle_combat_2k.webp" preload="metadata">
+          <source src="hero_loop_30fps.mp4" type="video/mp4">
+        </video>
+        <img id="loop-webp" class="hidden" src="hero_loop_30fps.webp" alt="선봉기사 30fps 3초 애니메이션 WebP 루프" loading="lazy" onclick="openLb(this)">
+      </div>
+      <div class="cap">
+        <b>결정론적 30fps 실기 캡처 (우향 질주, Q 참격, R 강타, 좌향 스냅 반전)</b>
+        방패 파쇄, 결속 연쇄 치명 상호작용과 실시간 금화 획득(420 → 1,099)이 3초 루프 안에서 연속 재생됩니다. 재생 버튼을 눌러 일시정지하거나 구간을 탐색할 수 있습니다.
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>2. 승인 시안 A vs 네이티브 2K 실기 1:1 비교</h2>
+    <div class="seg">
+      <button id="cmp-live" class="active" onclick="setCmp('live')">실기 2K 전투 화면</button>
+      <button id="cmp-ref" onclick="setCmp('ref')">승인 시안 A 원화</button>
+      <button id="cmp-both" onclick="setCmp('both')">나란히 보기</button>
+    </div>
+    <div id="cmp-single" class="card">
+      <div class="media-box">
+        <img id="cmp-img" src="battle_combat_2k.webp" alt="실기 2K 전투 화면" onclick="openLb(this)">
+      </div>
+      <div class="cap" id="cmp-cap">
+        <b>실기 2K LÖVE 11.5 (2560x1440)</b>
+        커스텀 GLSL 4패스 2D 노멀맵 광원, HDR 블룸, ACES 톤매핑, 실시간 화로 불빛과 은빛 달빛 대비. 이미지를 탭하면 확대됩니다.
+      </div>
+    </div>
+    <div id="cmp-grid" class="grid two hidden">
+      <div class="card">
+        <div class="media-box"><img src="concept_a_bloodmoon_abbey.webp" alt="승인 시안 A 기준 원화" loading="lazy" onclick="openLb(this)"></div>
+        <div class="cap"><b>승인 시안 A 기준 원화 (G-006 LOCKED)</b>핏빛 성당과 은빛 회랑</div>
+      </div>
+      <div class="card">
+        <div class="media-box"><img src="battle_combat_2k.webp" alt="실기 2K 전투 화면" loading="lazy" onclick="openLb(this)"></div>
+        <div class="cap"><b>실기 2K LÖVE 11.5 렌더링</b>동일 팔레트와 구도를 실시간 엔진으로 구현</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>3. 네이티브 2K 실기 화면 4종 (탭하여 확대)</h2>
+    <div class="grid two">
+      <div class="card">
+        <div class="media-box"><img src="battle_combat_2k.webp" alt="사냥터 난전 2K 실기" loading="lazy" onclick="openLb(this)"></div>
+        <div class="cap"><b>사냥터 난전 (2K)</b>4체급 몬스터, 성당 거신 보스, 결속 사슬, 참격 검기, 금화 비, 3종 수직 빛기둥</div>
+      </div>
+      <div class="card">
+        <div class="media-box"><img src="battle_loot_2k.webp" alt="황금 잭팟 및 4등급 빛기둥" loading="lazy" onclick="openLb(this)"></div>
+        <div class="cap"><b>황금 잭팟 및 4등급 빛기둥 (2K)</b>마법, 희귀, 유일, 신화 등급별 수직 기둥과 미확인 장비 실루엣, 라벨 자동 분리</div>
+      </div>
+      <div class="card">
+        <div class="media-box"><img src="camp_gacha_2k.webp" alt="야영지 가챠 유물 감정대" loading="lazy" onclick="openLb(this)"></div>
+        <div class="cap"><b>야영지 유물 감정대 (2K)</b>스모크 글래스 너머 성당 제단 원화, 신화 등급 돌파 각성 연출</div>
+      </div>
+      <div class="card">
+        <div class="media-box"><img src="camp_forge_2k.webp" alt="야영지 4재화 대장간 제작" loading="lazy" onclick="openLb(this)"></div>
+        <div class="cap"><b>야영지 4재화 대장간 제작 (2K)</b>장착, 재련, 핵심 옵션 추출, 이식, 장비 단계 승격 원클릭 동선</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gate2d">
+    <h2>4. Gate 2D-1~7 캐릭터 해부학, 비율, 6프레임 감사</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="media-box"><img src="hero_audit_2k.webp" alt="3상태 클로즈업 비율 감사" loading="lazy" onclick="openLb(this)"></div>
+        <div class="cap"><b>3상태 클로즈업 비율 및 접지 감사 (2.75배 확대)</b>대기(2H 파지), 질주 정점(18도 기울기), 참격 키포즈(Track 2+1). 2점 본 매핑으로 관절 틈새 0.0px, 양발 수평 접지, 신장 ±2% 일치</div>
+      </div>
+      <div class="card">
+        <div class="media-box"><img src="hero_motion_strip_6f.webp" alt="6프레임 실기 모션 스트립" loading="lazy" onclick="openLb(this)"></div>
+        <div class="cap"><b>6프레임 실기 모션 스트립</b>F005 우향 질주, F016 방패 파쇄, F028 금화 비, F036 결속 연쇄 치명, F056 R 강타, F076 좌향 스냅 반전</div>
+      </div>
+      <div class="card">
+        <div class="media-box"><img src="hero_parts_and_keyposes_diff_sheet.webp" alt="전 캐릭터 몬스터 1:1 누끼 대조 시트" loading="lazy" onclick="openLb(this)"></div>
+        <div class="cap"><b>전 파츠 및 몬스터 1:1 누끼, 양발 접지 좌표 시트</b>마젠타(#FF00FF) 크로마키 잔여 0.0000%, 총 25쌍 알베도 및 2D 노멀맵</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qa">
+    <h2>5. 자동화 검증 결과 및 Windows 설치 정보</h2>
+    <table>
+      <thead><tr><th>검증 항목</th><th>실측 결과</th></tr></thead>
+      <tbody>
+        <tr><td>LÖVE 11.5 모듈 및 셀프테스트</td><td>통과 (21개 Lua 파일, 최대 341줄, kills 14, gold 1448, 1000단계 배율 6.42배)</td></tr>
+        <tr><td>스튜디오 마스터 게이트</td><td>통과 (0 오류, 0 경고)</td></tr>
+        <tr><td>다국어 정밀 검수 (G-014)</td><td>통과 (한영 91키, 번역투 및 금지 기호 0건)</td></tr>
+        <tr><td>오디오 (G-003)</td><td>ElevenLabs eleven_text_to_sound_v3, 48kHz 16-bit WAV 10종 (MP3 0건)</td></tr>
+        <tr><td>해상도 및 에셋 (G-016, G-018)</td><td>가상 2560x1440 (2K), 기본 창 1920x1080, 무료 완성 시각 에셋 0%</td></tr>
+        <tr><td>주요 조작</td><td>WASD 또는 좌클릭 이동, Q W E R 스킬, Space 또는 우클릭 회피, Z 자동 사냥, T 야영지, F11 전체화면</td></tr>
+      </tbody>
+    </table>
+    <div class="hash">Lootspire_v0.1.0_Win64_Setup.exe (12.50 MB) SHA-256: 2b6ce30c710a9a8afb5338354897d64115b0ccc6ee7602cec37622eeb84a19ad</div>
+  </section>
+
+  <footer>Zestward Studio · Lootspire M2 Static Showcase (Commit 8a2f524)</footer>
+</div>
+
+<div id="lightbox" onclick="closeLb()">
+  <button id="lb-close" onclick="closeLb()">닫기</button>
+  <img id="lb-img" src="" alt="">
+  <div id="lb-cap"></div>
+</div>
+
+<script>
+function setLoopMode(m){
+  var v=document.getElementById('loop-mp4'), w=document.getElementById('loop-webp');
+  document.getElementById('btn-mp4').classList.toggle('active', m==='mp4');
+  document.getElementById('btn-webp').classList.toggle('active', m==='webp');
+  if(m==='mp4'){ v.classList.remove('hidden'); w.classList.add('hidden'); v.play().catch(function(){}); }
+  else{ v.pause(); v.classList.add('hidden'); w.classList.remove('hidden'); }
+}
+function setCmp(m){
+  ['live','ref','both'].forEach(function(k){
+    document.getElementById('cmp-'+k).classList.toggle('active', k===m);
+  });
+  var single=document.getElementById('cmp-single'), grid=document.getElementById('cmp-grid');
+  if(m==='both'){ single.classList.add('hidden'); grid.classList.remove('hidden'); return; }
+  grid.classList.add('hidden'); single.classList.remove('hidden');
+  var img=document.getElementById('cmp-img'), cap=document.getElementById('cmp-cap');
+  if(m==='live'){
+    img.src='battle_combat_2k.webp'; img.alt='실기 2K 전투 화면';
+    cap.innerHTML='<b>실기 2K LÖVE 11.5 (2560x1440)</b>커스텀 GLSL 4패스 2D 노멀맵 광원, HDR 블룸, ACES 톤매핑, 실시간 화로 불빛과 은빛 달빛 대비. 이미지를 탭하면 확대됩니다.';
+  } else {
+    img.src='concept_a_bloodmoon_abbey.webp'; img.alt='승인 시안 A 기준 원화';
+    cap.innerHTML='<b>승인 시안 A 기준 원화 (G-006 LOCKED)</b>핏빛 성당과 은빛 회랑. 이미지를 탭하면 확대됩니다.';
+  }
+}
+function openLb(el){
+  document.getElementById('lb-img').src=el.src;
+  document.getElementById('lb-cap').textContent=el.alt||'';
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLb(){
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
+</script>
+</body>
+</html>
