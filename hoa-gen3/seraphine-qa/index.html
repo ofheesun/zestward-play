@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HoA_Gen3 세라핀 Track 2+1 디렉터 10초 육안 승인 패키지</title>
+  <title>HoA_Gen3 세라핀 v2.1 G-019 정밀 개편 디렉터 10초 육안 승인 패키지</title>
   <style>
     :root {
       --bg: #0d1014;
@@ -25,7 +25,7 @@
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
     }
-    .wrap { max-width: 1280px; margin: 0 auto; }
+    .wrap { max-width: 1320px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
@@ -39,9 +39,18 @@
     button.active { background: var(--gold); color: #14120e; border-color: var(--gold); }
     .notice {
       background: #171d26; border: 1px solid #384457; border-left: 4px solid var(--gold);
-      border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; font-size: 0.92rem;
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; font-size: 0.92rem;
     }
     .notice strong { color: var(--gold); }
+    .fixes {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;
+      margin-bottom: 24px;
+    }
+    .fix-pill {
+      background: var(--surface); border: 1px solid #2f4238; border-radius: 10px;
+      padding: 10px 12px; font-size: 0.86rem;
+    }
+    .fix-pill b { color: var(--green); display: block; margin-bottom: 3px; }
     h2 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--gold); }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -49,7 +58,7 @@
     }
     .card-hd {
       padding: 12px 16px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
-      font-weight: 700; font-size: 0.96rem; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 0.96rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .tag { color: var(--green); font-size: 0.82rem; font-weight: 700; }
     .media { padding: 12px; background: #080a0d; text-align: center; }
@@ -73,31 +82,51 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>HoA_Gen3 주인공 세라핀 Track 2+1 디렉터 10초 육안 승인 패키지</h1>
-        <div class="sub">Godot 4.7.2 결정론적 30fps 라이브 루프, 2K 배경 통합, Gate 2D 1~6 해부학 및 접지 검수</div>
+        <h1>HoA_Gen3 세라핀 v2.1 디렉터 10초 육안 승인 패키지 (G-019 전면 개편)</h1>
+        <div class="sub">전 모션 5.4등신 비율 0.15% 일치, 양손 대검 파지, 2분절 관절 IK 질주, 은발 및 망토 2차 물리</div>
       </div>
       <button id="grayBtn" type="button">흑백 실루엣 시인성 검증 켜기</button>
     </header>
 
     <div class="notice">
       <strong>현재 미완성 범위 및 이번 단계 평가 대상:</strong>
-      몬스터와 UI, 전투 시스템을 양산하기 전 주인공 세라핀 1종의 파츠 접합, 정방향 보행, 공격 클라이맥스 스왑, 2D 노멀맵 화톳불 광원을 먼저 검증하는 단계입니다.
-      이 품질을 확정하시면 곧바로 몬스터, 전투, 3단 게이지 HUD, 일레븐랩스 사운드, Windows 설치파일(M2)로 직행합니다.
+      몬스터와 UI, 전투 시스템을 양산하기 전 주인공 세라핀 v2.1의 전 모션 등신 비율 통일, 좌우 팔 안팎면 해부학, 양손 대검 파지, 2분절 무릎 굴곡 질주, 은발 및 망토 생동감 디테일을 최종 확정하는 단계입니다.
+      이 품질을 확정하시면 곧바로 제1영지 적과 보스, 전투, 3단 게이지 HUD, 일레븐랩스 사운드, Windows 설치파일(M2)로 직행합니다.
     </div>
 
-    <h2>1. 3초 라이브 모션 루프 (Godot 30fps 결정론적 캡처) 및 6프레임 스트립</h2>
+    <div class="fixes">
+      <div class="fix-pill"><b>1. 전 모션 5.4등신 비율 통일</b>머리 크기를 대폭 축소해 대기, 질주, 공격 클라이맥스 간 머리 높이 오차 0.15% 잠금</div>
+      <div class="fix-pill"><b>2. 좌우 팔 안팎면 오류 제거</b>근경 오른팔 바깥면과 원경 왼팔 안쪽 손바닥 및 전완을 해부학적으로 분리</div>
+      <div class="fix-pill"><b>3. 양손 대검 자연 파지</b>대기, 질주, 예비, 참격 전 구간 양손이 대검 자루를 파지하며 철제 견갑 캡으로 소켓 마감</div>
+      <div class="fix-pill"><b>4. 2분절 관절 IK 질주 보법</b>허벅지와 정강이 2분절 무릎 굴곡(최대 115도 접힘) 및 전방 20도 기울기로 아장아장 걸음 제거</div>
+      <div class="fix-pill"><b>5. 생동감 있는 2차 모션</b>얼굴 잠금 은발 바람 셰이더, 망토 지연 파동, 호흡 및 착지 스쿼시, 스모키 돌바닥 먼지 동기화</div>
+    </div>
+
+    <h2>1. 동일 배율 3단 비율 및 해부학 대조 (대기, 질주 정점, 공격 클라이맥스)</h2>
     <div class="card">
       <div class="card-hd">
-        <span>대기, 정방향 보행, 예비동작, Track 2+1 클라이맥스 참격, 복귀 및 방향 반전 (3초 무한 루프)</span>
-        <span class="tag">Gate 2D-3 정방향 보행 PASS</span>
+        <span>실기 2.05배 동일 배율 3단 비교 (G-019 비율, 좌우 손, 양손 대검, 2분절 무릎 굴곡 검증)</span>
+        <span class="tag">Gate 2D-7 PASS (머리 비율 오차 0.15%)</span>
       </div>
       <div class="media">
-        <video autoplay loop muted playsinline controls poster="beauty_2k_climax_slash.webp">
-          <source src="seraphine_3s_loop.mp4" type="video/mp4" />
-          <img src="seraphine_3s_loop.webp" alt="세라핀 3초 라이브 모션 루프" />
+        <img src="seraphine_closeup_compare.png?v=21" alt="3단 동일 배율 비교" onclick="openModal(this.src)" />
+      </div>
+      <div class="cap">동일한 카메라 배율과 바닥선에서 대기, 2분절 관절 질주, 공격 클라이맥스 스왑의 등신 비율, 철제 견갑, 양손 파지, 접지 그림자를 한눈에 비교합니다.</div>
+    </div>
+
+    <h2>2. 3초 라이브 모션 루프 (Godot 30fps 결정론적 캡처) 및 6프레임 스트립</h2>
+    <div class="card">
+      <div class="card-hd">
+        <span>대기, 2분절 관절 IK 질주, 예비동작, Track 2+1 클라이맥스 참격, 복귀 및 방향 반전 (3초 무한 루프)</span>
+        <span class="tag">Gate 2D-3 문워크 0% PASS</span>
+      </div>
+      <div class="media">
+        <video autoplay loop muted playsinline controls poster="beauty_2k_climax_slash.webp?v=21">
+          <source src="seraphine_3s_loop.mp4?v=21" type="video/mp4" />
+          <img src="seraphine_3s_loop.webp?v=21" alt="세라핀 v2.1 3초 라이브 모션 루프" />
         </video>
       </div>
-      <div class="cap">발이 들릴 때 앞으로 전진하고 땅을 딛을 때 뒤로 미는 정방향 보행 공식과, 강공격 정점 0.24초 전신 키포즈 스왑 및 초승달 검기 셰이더를 실시간 확인합니다.</div>
+      <div class="cap">착지 발은 바닥에 고정된 채 뒤로 밀어내고 스윙 발은 무릎을 접어 앞으로 당기는 코사인 법칙 2분절 IK 보법과 은발, 망토의 실시간 물결을 확인합니다.</div>
     </div>
 
     <div class="card">
@@ -106,56 +135,45 @@
         <span class="tag">30fps 실기 추출</span>
       </div>
       <div class="media">
-        <img src="seraphine_6frame_motion_strip.png" alt="세라핀 6프레임 모션 스트립" onclick="openModal(this.src)" />
-      </div>
-    </div>
-
-    <h2>2. 2.2배 확대 소켓 및 스왑 검수, 1:1 해부학 대조 시트 (Gate 2D 1~6)</h2>
-    <div class="card">
-      <div class="card-hd">
-        <span>실기 2.2배 확대 비교 (조립형 7파츠 퍼펫 대 클라이맥스 공격 스왑)</span>
-        <span class="tag">Gate 2D-1, 2D-6 PASS</span>
-      </div>
-      <div class="media">
-        <img src="seraphine_closeup_compare.png" alt="2.2배 확대 비교" onclick="openModal(this.src)" />
-      </div>
-      <div class="cap">목과 어깨 소켓 이음새, 근경과 원경 양발 구분, 무기 손 파지, 양발 2점 접촉 그림자 및 스왑 시 체형 비율 일치를 확대 검증합니다.</div>
-    </div>
-
-    <div class="grid2">
-      <div class="card">
-        <div class="card-hd">
-          <span>Track 2 독립 7파츠 1:1 검수 시트</span>
-          <span class="tag">잔여 마젠타 0.0%</span>
-        </div>
-        <div class="media">
-          <img src="seraphine_parts_qa_diff_sheet.png" alt="Track 2 7파츠 검수 시트" onclick="openModal(this.src)" />
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-hd">
-          <span>Track 2+1 클라이맥스 키포즈 1:1 해부학 및 양발 접지 시트</span>
-          <span class="tag">잔여 마젠타 0.0%</span>
-        </div>
-        <div class="media">
-          <img src="seraphine_climax_qa_diff_sheet.png" alt="클라이맥스 해부학 검수 시트" onclick="openModal(this.src)" />
-        </div>
+        <img src="seraphine_6frame_motion_strip.png?v=21" alt="세라핀 v2.1 6프레임 모션 스트립" onclick="openModal(this.src)" />
       </div>
     </div>
 
     <h2>3. 네이티브 2K (2560x1440) 배경 통합 실기 캡처 3종</h2>
     <div class="grid3">
       <div class="card">
-        <div class="card-hd"><span>2K 실기: 전투 대기 및 화톳불 광원</span></div>
-        <div class="media"><img src="beauty_2k_idle.webp" alt="2K 대기" onclick="openModal(this.src)" /></div>
+        <div class="card-hd"><span>2K 실기: 양손 대검 전투 대기</span></div>
+        <div class="media"><img src="beauty_2k_idle.webp?v=21" alt="2K 대기" onclick="openModal(this.src)" /></div>
       </div>
       <div class="card">
-        <div class="card-hd"><span>2K 실기: 정방향 질주 및 망토 물리</span></div>
-        <div class="media"><img src="beauty_2k_run.webp" alt="2K 질주" onclick="openModal(this.src)" /></div>
+        <div class="card-hd"><span>2K 실기: 2분절 관절 전방 질주</span></div>
+        <div class="media"><img src="beauty_2k_run.webp?v=21" alt="2K 질주" onclick="openModal(this.src)" /></div>
       </div>
       <div class="card">
         <div class="card-hd"><span>2K 실기: 클라이맥스 대검 참격 스왑</span></div>
-        <div class="media"><img src="beauty_2k_climax_slash.webp" alt="2K 참격" onclick="openModal(this.src)" /></div>
+        <div class="media"><img src="beauty_2k_climax_slash.webp?v=21" alt="2K 참격" onclick="openModal(this.src)" /></div>
+      </div>
+    </div>
+
+    <h2>4. 1:1 독립 파츠 및 클라이맥스 해부학 검수 시트 (잔여 마젠타 0.0%)</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-hd">
+          <span>Track 2 독립 8파츠 및 견갑 캡 1:1 검수 시트</span>
+          <span class="tag">잔여 마젠타 0.0%</span>
+        </div>
+        <div class="media">
+          <img src="seraphine_parts_qa_diff_sheet.png?v=21" alt="Track 2 독립 파츠 검수 시트" onclick="openModal(this.src)" />
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">
+          <span>Track 2+1 5.4등신 클라이맥스 키포즈 해부학 및 양발 접지 시트</span>
+          <span class="tag">양발 보폭 487px, 마젠타 0.0%</span>
+        </div>
+        <div class="media">
+          <img src="seraphine_climax_qa_diff_sheet.png?v=21" alt="클라이맥스 해부학 검수 시트" onclick="openModal(this.src)" />
+        </div>
       </div>
     </div>
   </div>
