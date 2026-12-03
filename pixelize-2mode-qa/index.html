@@ -209,6 +209,39 @@
   </header>
 
   <section class="featured">
+    <h2><span class="tag-new">STANDARD</span>0. 다중 프레임 배치 (--in-dir · --palette-ref) — 3프레임 Godot 스프라이트 시트 &amp; 실시간 재생기</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-lbl">전 프레임 합의 피치</div><div class="k-val">5.0px (3/3 완전 일치)</div></div>
+      <div class="kpi"><div class="k-lbl">공유 마스터 팔레트</div><div class="k-val">17색 잠금 (이질색 0)</div></div>
+      <div class="kpi"><div class="k-lbl">Godot 규격 셀 크기</div><div class="k-val">159×171 (hframes=3)</div></div>
+      <div class="kpi"><div class="k-lbl">이진 알파 · 마젠타 스필</div><div class="k-val">100% True · 0.000%</div></div>
+    </div>
+    <p class="desc"><strong>3프레임 정렬 시트 QA 보드:</strong> 시안 세로선(상체 중심 X=87)과 초록 가로선(발바닥 기준선 Y=169)에 전 프레임이 고정되어, 3번 캐스팅 포즈에서 지팡이를 멀리 뻗어도 몸통과 발이 튀지 않습니다. (2·3번 프레임은 무광원 프롬프트 적용으로 물약 안개 0%)</p>
+    <img class="board-img" src="qa_board_multiframe_batch.png" alt="Multi-Frame 3-Frame Aligned Sprite Sheet QA" onclick="openLb(this.src)">
+    <div class="controls">
+      <span class="ctrl-label">실시간 1×1 애니메이션 재생기:</span>
+      <button class="active" id="btn-play" onclick="toggleAnim()">일시정지</button>
+      <button onclick="stepAnim(0)">01_idle</button>
+      <button onclick="stepAnim(1)">02_walk</button>
+      <button onclick="stepAnim(2)">03_cast</button>
+      <span class="ctrl-label" style="margin-left:8px;">속도:</span>
+      <button onclick="setFps(2, this)">2 FPS</button>
+      <button class="active" onclick="setFps(4, this)">4 FPS</button>
+      <button onclick="setFps(8, this)">8 FPS</button>
+    </div>
+    <div class="sprite-card highlight" style="max-width:540px;margin:0 auto;">
+      <div class="stage" style="min-height:380px;position:relative;">
+        <img id="anim-img" class="px-img" src="fox_batch_01_idle_1x.png" style="width:318px;height:342px;" alt="Live 1x1 Animation">
+      </div>
+      <div class="meta">
+        <strong id="anim-label">재생 중: Frame 1 / 3 (01_idle) · 2× 정수 배율</strong>
+        <span class="badge">공유 17색 팔레트 (0% 깜빡임)</span>
+        <span class="badge">상체 X=87 · 발 Y=169 고정</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
     <h2><span class="tag-new">NEW</span>1. UNFAKE --polish 3단계 정밀 교정 — Before vs After 전신 &amp; 4대 부위 매크로 비교</h2>
     <div class="kpi-grid">
       <div class="kpi"><div class="k-lbl">팔레트 정예화</div><div class="k-val">28색 → 19색 (중복 0쌍)</div></div>
@@ -320,6 +353,54 @@ function openLb(src) {
   document.getElementById('lightbox').classList.add('open');
 }
 setZoom(3, null);
+
+const animFrames = [
+  { src: 'fox_batch_01_idle_1x.png', name: 'Frame 1 / 3 (01_idle)' },
+  { src: 'fox_batch_02_walk_1x.png', name: 'Frame 2 / 3 (02_walk)' },
+  { src: 'fox_batch_03_cast_1x.png', name: 'Frame 3 / 3 (03_cast)' },
+];
+let animIdx = 0, animPlaying = true, animFps = 4, animTimer = null;
+function renderAnimFrame() {
+  const el = document.getElementById('anim-img');
+  const lbl = document.getElementById('anim-label');
+  if (!el) return;
+  el.src = animFrames[animIdx].src;
+  if (lbl) lbl.textContent = (animPlaying ? '재생 중: ' : '정지: ') + animFrames[animIdx].name + ' · 2× 정수 배율';
+}
+function restartAnim() {
+  if (animTimer) clearInterval(animTimer);
+  if (animPlaying) {
+    animTimer = setInterval(() => {
+      animIdx = (animIdx + 1) % animFrames.length;
+      renderAnimFrame();
+    }, Math.round(1000 / animFps));
+  }
+}
+function toggleAnim() {
+  animPlaying = !animPlaying;
+  document.getElementById('btn-play').textContent = animPlaying ? '일시정지' : '재생';
+  renderAnimFrame();
+  restartAnim();
+}
+function stepAnim(i) {
+  animPlaying = false;
+  document.getElementById('btn-play').textContent = '재생';
+  animIdx = i;
+  renderAnimFrame();
+  restartAnim();
+}
+function setFps(fps, btn) {
+  animFps = fps;
+  if (btn) {
+    btn.parentElement.querySelectorAll('button').forEach((b, idx) => {
+      if (idx >= 4) b.classList.remove('active');
+    });
+    btn.classList.add('active');
+  }
+  restartAnim();
+}
+restartAnim();
+
 </script>
 </body>
 </html>
