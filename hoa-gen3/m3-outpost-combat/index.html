@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoA_Gen3 M3 검은 말뚝 야영지 및 2K 전투 실기 갤러리 (v0.2.0)</title>
+  <style>
+    :root {
+      --bg: #14100d; --surface: #1e1814; --surface-alt: #29211b;
+      --border: #4a3b2e; --text: #faf4ec; --muted: #c7b5a1;
+      --gold: #ffca4a; --green: #7ce38b; --crimson: #f05a68;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px 16px 56px; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.44rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    a.btn, button {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    a.btn.dl { background: var(--gold); color: #1a120a; border-color: var(--gold); }
+    button.active { background: var(--gold); color: #1a120a; border-color: var(--gold); }
+    .notice {
+      background: #241c16; border: 1px solid #594635; border-left: 4px solid var(--gold);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; font-size: 0.92rem;
+    }
+    .notice strong { color: var(--gold); }
+    .pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .pill { background: var(--surface); border: 1px solid #4a3d30; border-radius: 10px; padding: 10px 12px; font-size: 0.86rem; }
+    .pill b { color: var(--green); display: block; margin-bottom: 3px; }
+    h2 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--gold); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 18px; }
+    .card-hd {
+      padding: 12px 16px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      font-weight: 700; font-size: 0.96rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .tag { color: var(--green); font-size: 0.82rem; font-weight: 700; }
+    .media { padding: 12px; background: #0e0b09; text-align: center; }
+    .media img, .media video { width: 100%; max-width: 100%; border-radius: 8px; display: block; margin: 0 auto; cursor: zoom-in; }
+    body.grayscale .media img, body.grayscale .media video { filter: grayscale(100%) contrast(1.05); }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .cap { padding: 10px 14px 14px; color: var(--muted); font-size: 0.88rem; }
+    .modal { position: fixed; inset: 0; background: rgba(8, 6, 4, 0.94); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .modal.open { display: flex; }
+    .modal img { max-width: 96vw; max-height: 88vh; border-radius: 10px; border: 1px solid var(--border); }
+    body.grayscale .modal img { filter: grayscale(100%) contrast(1.05); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>HoA_Gen3 M3 검은 말뚝 야영지 및 2K 전투 실기 (v0.2.0)</h1>
+        <div class="sub">Godot 4.7.2 네이티브 2K (2560x1440), 한국어/English 실시간 전환, 13종 48kHz WAV, 3245/3245 테스트 통과</div>
+      </div>
+      <div class="nav-row">
+        <a class="btn dl" href="https://drive.google.com/file/d/1w6vW1xQRhJ-bm1bZ3_RRoPYmpOcsJm0B/view" target="_blank" rel="noopener">HoA_Gen3_v0.2.0_Win64_Setup.exe 다운로드 (45.43 MB)</a>
+        <a class="btn" href="../visual-audit/">2.0x 픽셀 시각 감사 갤러리 보기</a>
+        <button id="grayBtn" type="button">흑백 실루엣 검증 켜기</button>
+      </div>
+    </header>
+
+    <div class="notice">
+      <strong>현재 미완성 및 보류 범위 안내 (G-004):</strong>
+      Suno BGM(원격 VM 미연동, 현재 ElevenLabs v3 모닥불 환경음 및 전투/야영지 13종 48kHz WAV 적용), 물리 Windows 11 GPU 실기 체감 테스트, M4~M6 추가 직업 및 상위 챕터는 후속 단계 대상입니다. 이번 단계는 M3 야영지 순환 루프, 한국어/영어 I18N, 크리스탈 돔 HUD, 방패병 및 하콘 곰덫 기믹, 2.0x 픽셀 무결함 교정을 검토하는 빌드입니다.
+    </div>
+
+    <div class="pills">
+      <div class="pill"><b>검은 말뚝 야영지 허브</b>출정(1~10단), 일괄 감정, 파괴 없는 +20 강화, 보관소 장착/90% 분해, 수배 게시판 5탭 원클릭</div>
+      <div class="pill"><b>창발적 전투 심화 (G-012)</b>45도 마름모 성벽 격돌, 방패병 정면 방어/파훼, 하콘 곰덫 역이용(+95 피해/무력화), 유물 2택, 승리 이중 관문</div>
+      <div class="pill"><b>고유 크리스탈 유리 돔 HUD</b>crystal_bar_2d 셰이더(보호막, 체력, 투지, 보스, 무력화), 마름모 나침반 미니맵, MSDF Pretendard</div>
+      <div class="pill"><b>이중 네이티브 EN / KO 및 세이브</b>121키 100% 대칭, G-014 위반 0건, 국기 아이콘 0개, SHA-256 원자적 세이브 및 검증 백업</div>
+    </div>
+
+    <h2>1. 검은 말뚝 야영지 거점 2K 실기 (한국어 / 대장간 / English 즉시 전환)</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-hd"><span>야영지 출정 탭 (한국어)</span><span class="tag">자동 맞춤 카드, 게시판 비가림</span></div>
+        <div class="media"><img src="outpost_2k_deploy_ko.jpg" alt="검은 말뚝 야영지 한국어 출정" /></div>
+        <div class="cap">촛불/모닥불 7개 동적 광원 옆에 선 세라핀, 우상단 자동 맞춤 카드, 해금된 단계만 선택 가능한 1~10단 원정 버튼입니다.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>대장장이 볼프강의 화로 (파괴 없는 강화)</span><span class="tag">실제 공격력/체력 영구 반영</span></div>
+        <div class="media"><img src="outpost_2k_forge_ko.jpg" alt="대장간 강화 탭" /></div>
+        <div class="cap">무기와 갑옷을 금화와 고철로 파괴 없이 +20까지 강화하며, 강화 수치가 전투 피해와 최대 체력에 즉시 반영됩니다.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>Blackstake Outpost (English 즉시 전환)</span><span class="tag">국기 없음, 121키 100% 대칭</span></div>
+        <div class="media"><img src="outpost_2k_deploy_en.jpg" alt="Blackstake Outpost English" /></div>
+        <div class="cap">우상단 Endonym 버튼 한 번으로 야영지, 전투 HUD, OS 창 제목까지 즉시 자연스러운 영어로 전환됩니다.</div>
+      </div>
+    </div>
+
+    <h2>2. M3 2K 한국어 실기 전투 (방패 막기 / 유물 2택 / 하콘 곰덫 / 승리 이중 관문)</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-hd"><span>1차 공세: 중갑 방패병 정면 막기 및 45도 마름모 미니맵</span><span class="tag">크리스탈 유리 돔 HUD</span></div>
+        <div class="media"><img src="m3_2k_shield_guard_combat.jpg" alt="중갑 방패병 전투" /></div>
+        <div class="cap">우상단 나침반 미니맵에 실제 45도 마름모 성벽 윤곽이 그려지며, 하단 보호막/체력/투지 바가 곡면 크리스탈 유리 광택으로 빛납니다.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>황금 유물 2택 기둥 및 출혈 폭발 / 방패 막기</span><span class="tag">미보유 유물 동적 배정</span></div>
+        <div class="media"><img src="m3_2k_dual_relic_pillars.jpg" alt="황금 유물 2택" /></div>
+        <div class="cap">웨이브 정리 후 미보유 유물 기둥 2개가 솟아오르며, 하나를 고르면 나머지 기둥이 빛가루로 사라집니다.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>군주 결전: 사냥개의 군주 하콘 및 투척 곰덫</span><span class="tag">Q 벽 격돌로 곰덫 역이용 가능</span></div>
+        <div class="media"><img src="m3_2k_hakon_bear_traps.jpg" alt="보스 하콘과 곰덫" /></div>
+        <div class="cap">하콘이 바닥에 던진 곰덫 위로 Q 철벽 돌진으로 적이나 하콘 본인을 밀쳐 넣으면 역이용 추가 피해와 대량 무력화가 터집니다.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>승리 이중 관문: 연속 진격 (+10% 금화) vs 야영지 귀환</span><span class="tag">162px 광폭 관문, 보스 처치 후 함정 해제</span></div>
+        <div class="media"><img src="m3_2k_dual_victory_gates.jpg" alt="승리 이중 관문" /></div>
+        <div class="cap">하콘을 쓰러뜨리면 바닥 곰덫이 자동 해제되며, 붉은 연속 진격 관문과 황금 야영지 귀환 관문이 동시에 열립니다.</div>
+      </div>
+    </div>
+
+    <h2>3. 30fps 결정론적 실기 전투 라이브 루프</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-hd"><span>실기 전투 MP4 영상 (30fps)</span><span class="tag">Godot --fixed-fps 30 실측</span></div>
+        <div class="media">
+          <video controls loop muted playsinline autoplay>
+            <source src="hoa_gen3_m3_combat.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="cap">방패병 정면 막기, Q 돌진 파훼, 황금 유물 2택, 하콘 곰덫 투척, 승리 이중 관문까지 한 호흡으로 이어지는 실기 캡처입니다.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>모바일 즉시 재생 WebP 루프</span><span class="tag">절전 무영향 정적 호스팅</span></div>
+        <div class="media"><img src="hoa_gen3_m3_combat.webp" alt="M3 전투 애니메이션 WebP" /></div>
+        <div class="cap">모바일 브라우저에서도 영상 재생 버튼 없이 바로 모션과 HUD 움직임을 확인할 수 있는 경량 WebP 루프입니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <img id="modalImg" src="" alt="확대 보기" />
+  </div>
+  <script>
+    const grayBtn = document.getElementById("grayBtn");
+    grayBtn.addEventListener("click", () => {
+      document.body.classList.toggle("grayscale");
+      grayBtn.classList.toggle("active");
+      grayBtn.textContent = document.body.classList.contains("grayscale") ? "흑백 실루엣 검증 끄기" : "흑백 실루엣 검증 켜기";
+    });
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    document.querySelectorAll(".media img").forEach((img) => {
+      img.addEventListener("click", () => {
+        modalImg.src = img.src;
+        modal.classList.add("open");
+      });
+    });
+    modal.addEventListener("click", () => modal.classList.remove("open"));
+  </script>
+</body>
+</html>
