@@ -1,55 +1,196 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GEARFORGE (기어포지) M2.5 Isometric Hi-Bit Live Gallery</title>
-<style>
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #14222A; color: #FAF3E6; padding: 24px 16px 64px; }
-  .wrap { max-width: 1180px; margin: 0 auto; }
-  h1 { color: #FFE055; margin: 0 0 8px; font-size: 28px; }
-  .sub { color: #B4CDD4; margin: 0 0 20px; line-height: 1.5; }
-  .banner { background: #1C303B; border: 2px solid #D89A56; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
-  h2 { color: #38ECB4; font-size: 20px; margin: 28px 0 10px; border-left: 4px solid #D89A56; padding-left: 10px; }
-  .card { background: #1A2C36; border: 1px solid #3C5E6B; border-radius: 12px; padding: 12px; margin-bottom: 20px; }
-  .card img { width: 100%; height: auto; border-radius: 8px; display: block; image-rendering: pixelated; }
-  .hero-loop { max-width: 480px; margin: 0 auto; }
-  .cap { color: #D7E3E8; font-size: 14px; margin-top: 8px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEARFORGE v0.4.0 (M2.6) — Live Hi-Bit Isometric Showcase</title>
+  <style>
+    :root {
+      --bg: #17100c;
+      --card: #241711;
+      --border: #c98344;
+      --border-soft: #6c4526;
+      --text: #fff4e2;
+      --sub: #d7bfa4;
+      --emerald: #34f5a4;
+      --gold: #ffe066;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #2c1b12 0%, var(--bg) 62%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 14px 64px;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.02em; color: var(--gold); }
+    .meta { color: var(--sub); font-size: 0.92rem; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      margin-right: 6px;
+    }
+    .cta {
+      display: inline-block;
+      background: linear-gradient(180deg, #e09648, #a95d22);
+      color: #160c07;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid #ffd596;
+      white-space: nowrap;
+    }
+    .cta:hover { filter: brightness(1.08); }
+    .notice {
+      background: #20140f;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      color: var(--sub);
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 6px;
+      margin: 28px 0 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .card img { width: 100%; display: block; height: auto; }
+    .card.pixel img { image-rendering: pixelated; }
+    .cap {
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--sub);
+      border-top: 1px solid #382318;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    footer { text-align: center; color: #9c846d; font-size: 0.82rem; margin-top: 38px; }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>GEARFORGE (기어포지) M2.5 2:1 아이소메트릭 Hi-Bit 실기 갤러리</h1>
-  <p class="sub">Godot 4.7.2-stable 네이티브 실기 렌더링 · 동적 2.0x 정수배 Hi-Bit (1080p 960x540 / 2K 1280x720) · G-020 정밀 픽셀화 &amp; 6프레임 대칭 질주 모션</p>
-  <div class="banner">
-    <strong>[현재 미완성/보류 범위 (G-004)]</strong> 이번 M2.5 단계는 선봉기사 1클래스, 2:1 아이소메트릭 구리 용광로 코어 섹터, Hi-Bit 픽셀화/색감/대칭 6프레임 모션, 디아블로풍 오브 HUD, 뽑기 감정/리듬 대장간을 검증합니다. 추적자·원소술사 2클래스, 몬스터 4프레임 배치, 다중 분기 섹터 체인, Suno BGM, Steam 리더보드 실서버는 M3~M5에서 확장합니다.
-  </div>
+  <div class="wrap">
+    <header>
+      <div>
+        <div>
+          <span class="badge">v0.4.0 M2.6</span>
+          <span class="badge">Godot 4.7.2 Native</span>
+          <span class="badge">8-Dir 3D-to-Pixel</span>
+        </div>
+        <h1>GEARFORGE (기어포지) 실기 비주얼 갤러리</h1>
+        <div class="meta">Diablo II / Dead Cells 하이브리드 전면 개조 · 6종 오리지널 액터 760프레임 · 1080p 정확 2.0x 정수배</div>
+      </div>
+      <a class="cta" href="https://drive.google.com/file/d/1a5zJwFRB9qECuHgX1FnoiOHE2wlECf0-/view?usp=sharing" target="_blank" rel="noopener">
+        Windows 설치파일 다운로드 (32.7 MB)
+      </a>
+    </header>
 
-  <h2>1. 3초 라이브 전투 루프 (30fps 결정론 캡처)</h2>
-  <div class="card">
-    <img src="gearforge_live_3s.webp" alt="GEARFORGE M2.5 3s Live Loop" />
-    <div class="cap">2:1 아이소메트릭 45도 쿼터뷰 · 밝은 햇살 사암-에메랄드 색감 · 6프레임 대칭 질주 + 2단계 검기 베기 + 금화 잭팟 + 보스전</div>
-  </div>
+    <div class="notice">
+      <strong>[현재 미완성/보류 범위 및 이번 단계 평가 대상 (G-004)]</strong><br />
+      이번 단계는 <strong>마스터 시안 1:1 2:1 아이소메트릭 주조장 배경 · 8방향 전신 모션(상체 동결 및 다리 색 점멸 0%) · 바닥 비례 금화/빛기둥 · 조각 구리 픽셀 HUD · 3프레임 검기 VFX</strong> 확정 검수용입니다. 멀티 섹터 연결 확장, 추가 클래스 2종, Suno BGM 멀티트랙, Steam 리더보드 실연동은 M3~M6에서 진행됩니다.
+    </div>
 
-  <h2>2. 선봉기사 6프레임 대칭 질주 단독 확대 루프 (G-019 · G-020)</h2>
-  <div class="card">
-    <div class="hero-loop"><img src="v2_hero_run6f_loop.webp" alt="Vanguard 6-Frame Symmetric Run Cycle" /></div>
-    <div class="cap">Idle 혼입 0% · R-Contact → R-Down → R-Push → L-Contact → L-Down → L-Push 좌우 대칭 6프레임 (~11 FPS), 전 프레임 눈/얼굴 칼핀 유지</div>
-  </div>
+    <h2>1. 승인 마스터 시안 vs 실제 Godot 4.7 빌드 (1:1 직접 비교)</h2>
+    <div class="card">
+      <img src="v3_side_by_side_concept_vs_live.png" alt="Concept Master vs Live Godot 4.7 Build" />
+      <div class="cap">좌: 승인 마스터 시안 (master_concept_b_iso.jpg) | 우: 실제 Godot 4.7.2 실행 빌드 v0.4.0</div>
+    </div>
 
-  <h2>3. Godot 4.7.2 네이티브 실기 캡처 4종</h2>
-  <div class="grid">
-    <div class="card"><img src="shot_01_combat_jackpot.png" alt="Combat" /><div class="cap">샷 01: 2:1 아이소메트릭 전투, 33x30 금화 잭팟, 44px 장비 드랍 빛기둥, 루비/열기 오브 HUD</div></div>
-    <div class="card"><img src="shot_02_boss_nova.png" alt="Boss" /><div class="cap">샷 02: 176px 초대형 증기 심판관 + 126px 골렘 4체급 대비, 대각선 수정 도관, 다이아몬드 미니맵</div></div>
-    <div class="card"><img src="shot_03_camp_appraisal.png" alt="Camp Appraisal" /><div class="cap">샷 03: 야영지 뽑기 감정대 (76x76 Hi-Bit 장비 아이콘 + 도감 각인 + 하위 자동 정수 추출)</div></div>
-    <div class="card"><img src="shot_04_camp_forge_minigame.png" alt="Forge Minigame" /><div class="cap">샷 04: 직관 대장간 1초 리듬 망치질 보너스 + 옵션 재련 + 티어 승격</div></div>
-  </div>
+    <h2>2. 실제 3초 전투 루프 (WebP 애니메이션 · 12fps 캡처)</h2>
+    <div class="card">
+      <img src="v3_live_combat_3s.webp" alt="Live 3s Combat Animated WebP" />
+      <div class="cap">반자동 8방향 이동, 청록 초승달 검기, 결속사 에메랄드 링크, 초대형 보스 증기 심판관 등장, 금화 자동 루팅 (420 → 1287)</div>
+    </div>
 
-  <h2>4. G-020 픽셀 정교도 &amp; 10프레임 눈/얼굴 전수 검수 보드</h2>
-  <div class="card"><img src="v2_hero_10f_audit_sheet.png" alt="Hero 10-Frame Audit" /><div class="cap">선봉기사 10프레임(질주 6 + 대기 2 + 공격 2) 4배 확대 &amp; 눈/얼굴 5배 확대 검수 시트 (33색 고정, 외래색 0개)</div></div>
-  <div class="card"><img src="v2_all_sprites_audit_sheet.png" alt="All Sprites Audit" /><div class="cap">아이템 6종(30~44px), 2:1 아이소메트릭 프랍 6종(54~134px), 4체급 몬스터 5종(49~176px) 정수배 검수 보드</div></div>
-  <div class="card"><img src="gearforge_motion_strip_6f.png" alt="6-Frame Strip" /><div class="cap">실기 전투 6프레임 연속 모션 스트립</div></div>
-</div>
+    <h2>3. 3D→픽셀 8방향 전신 모션 단독 확대 루프 (G-019 · G-020 검증)</h2>
+    <div class="grid-4">
+      <div class="card pixel">
+        <img src="v3_hero_run8f_se.webp" alt="Vanguard 8-Frame SE Run Loop" />
+        <div class="cap"><strong>선봉기사 8f SE 질주</strong><br />투구 깃털·망토·상체·대검·양다리 전신 연동 (동일 강철+구리 다리, 점멸 0%)</div>
+      </div>
+      <div class="card pixel">
+        <img src="v3_hero_attack6f_se.webp" alt="Vanguard 6-Frame SE Attack Loop" />
+        <div class="cap"><strong>선봉기사 6f SE 강베기</strong><br />예비 동작 → 전진 런지 베기 → 회수</div>
+      </div>
+      <div class="card pixel">
+        <img src="v3_hero_8dir_spin.webp" alt="Vanguard 8-Direction Turntable" />
+        <div class="cap"><strong>실제 8방향 렌더링</strong><br />비대칭 대검·방패 좌우반전 꼼수 없이 8방위 개별 출력</div>
+      </div>
+      <div class="card pixel">
+        <img src="v3_golem_walk6f_se.webp" alt="Steam Golem 6-Frame SE Stomp" />
+        <div class="cap"><strong>용광로 골렘 6f SE 보행</strong><br />수직 쌍둥이 배기관·용광로 흉갑 (110px)</div>
+      </div>
+    </div>
+
+    <h2>4. 실제 1920×1080 네이티브 캡처 4컷</h2>
+    <div class="grid-2">
+      <div class="card">
+        <img src="v3_shot_01_combat_jackpot.png" alt="Shot 01 Combat Jackpot" />
+        <div class="cap"><strong>Shot 01.</strong> 사냥터 전투 · 4종 몬스터 동시 배치 · 개별 금화 카펫 &amp; PoE 빛기둥</div>
+      </div>
+      <div class="card">
+        <img src="v3_shot_02_boss_nova.png" alt="Shot 02 Boss Nova" />
+        <div class="cap"><strong>Shot 02.</strong> 초대형 보스 증기 심판관 &amp; 용광로 폭발(R) · NE 3/4 후면 8방향 시선</div>
+      </div>
+      <div class="card">
+        <img src="v3_shot_03_camp_appraisal.png" alt="Shot 03 Camp Appraisal" />
+        <div class="cap"><strong>Shot 03.</strong> 야영지 뽑기 감정대 (따뜻한 앤티크 구리·에스프레소 톤 통일 + 44px 아이콘)</div>
+      </div>
+      <div class="card">
+        <img src="v3_shot_04_camp_forge_minigame.png" alt="Shot 04 Camp Forge" />
+        <div class="cap"><strong>Shot 04.</strong> 야영지 직관 대장간 1초 리듬 망치질 미니게임</div>
+      </div>
+    </div>
+
+    <h2>5. 정밀 QA 증빙 시트 (비례 · 픽셀 차분 · 2D 수제 에셋)</h2>
+    <div class="card pixel">
+      <img src="v3_all6_actors_lineup.png" alt="All 6 Original Actors Lineup" />
+      <div class="cap">전 6종 오리지널 조각 액터 2x 공통 지면선 비례 (37px · 68px · 76px · 85px · 110px · 128px)</div>
+    </div>
+    <div class="card pixel">
+      <img src="v3_hero_run8f_diff_audit.png" alt="Hero 8f Run Diff Sheet" />
+      <div class="cap">선봉기사 8프레임 SE 질주 프레임별 차분(붉은색 = Frame 0 대비 실제 변위 픽셀 · 전신 100% 연동 증명)</div>
+    </div>
+    <div class="card">
+      <img src="v3_motion_strip_6f.png" alt="Live Combat 6-Frame Strip" />
+      <div class="cap">3초 실전 전투 6컷 연속 스트립 (T=0.00s → 2.40s)</div>
+    </div>
+    <div class="card pixel">
+      <img src="v3_2d_assets_audit.png" alt="v3 2D Assets Audit" />
+      <div class="cap">수제 구리 HUD 프레임 · 픽셀 스킬 아이콘 6종 · 3프레임 검기 VFX · 바닥 비례 금화/수정/장비 드랍</div>
+    </div>
+
+    <footer>Zestward Studio · GEARFORGE v0.4.0 · Godot 4.7.2 · Blender 4.0.2 Offline 3D-to-Pixel Pipeline</footer>
+  </div>
 </body>
 </html>
