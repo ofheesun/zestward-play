@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zestward 진짜 픽셀화 · 격자 복원 2모드 QA 갤러리</title>
+<style>
+  :root {
+    --bg: #0f131b;
+    --card: #181e2b;
+    --line: #2c364c;
+    --text: #eef2ff;
+    --muted: #9aa7c2;
+    --gold: #ffd97d;
+    --cyan: #59e3ff;
+    --ok: #5be49b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px 56px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #171e2d 0%, #1f2940 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  h1 { margin: 0 0 6px; font-size: 22px; color: var(--gold); }
+  .sub { margin: 0; color: var(--muted); font-size: 14px; }
+  .notice {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(89, 227, 255, 0.08);
+    border: 1px solid rgba(89, 227, 255, 0.25);
+    font-size: 13px;
+    color: #cdeeff;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  h2 { margin: 0 0 10px; font-size: 17px; color: #fff; }
+  .desc { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+  .board-img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    cursor: zoom-in;
+    display: block;
+    background: #121620;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .ctrl-label { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  button {
+    background: #242d42;
+    color: var(--text);
+    border: 1px solid #394766;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.active {
+    background: #33558c;
+    border-color: var(--cyan);
+    color: #fff;
+    font-weight: 600;
+  }
+  .sprite-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .sprite-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #121620;
+  }
+  .stage {
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 16px;
+    background-image:
+      linear-gradient(45deg, #222836 25%, transparent 25%),
+      linear-gradient(-45deg, #222836 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #222836 75%),
+      linear-gradient(-45deg, transparent 75%, #222836 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #2c3345;
+  }
+  .stage.bg-dark { background: #10131a; }
+  .stage.bg-light { background: #e8ecf5; }
+  .px-img {
+    image-rendering: -moz-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    display: block;
+  }
+  .meta {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .meta strong { color: var(--gold); display: block; margin-bottom: 4px; }
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(91, 228, 155, 0.14);
+    color: var(--ok);
+    margin: 2px 4px 2px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  th { color: var(--gold); font-weight: 600; }
+  #lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 14, 0.94);
+    z-index: 9999;
+    padding: 18px;
+    overflow: auto;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 96vw;
+    max-height: 94vh;
+    border-radius: 10px;
+    border: 1px solid #49597a;
+    image-rendering: pixelated;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Zestward 진짜 픽셀화 · 격자 복원 2모드 QA 갤러리</h1>
+    <p class="sub">pixelize_and_snap.py ($0 순수 Python NumPy+Pillow) · 원격 절전 무관 영구 열람본</p>
+    <div class="notice">
+      <strong>평가 범위 안내 (G-004):</strong> 정지 캐릭터 1종(코발트 여우 연금술사)의 픽셀화 2모드(unfake · hibit) 및 #FF00FF 누끼(G-010) 실측 검증 갤러리입니다. 이미지를 누르면 전체화면 확대(Lightbox)됩니다.
+    </div>
+  </header>
+
+  <section>
+    <h2>1. Mode 1 (UNFAKE 가짜 픽셀 격자 복원) vs Mode 2 (HIBIT 96px · 64px)</h2>
+    <p class="desc">AI가 1024×1024에 소수점 격자·노이즈로 그린 가짜 픽셀아트(1번)를 2D Joint Harmonic Comb으로 5.0px 실격자 자동 검출해 126×169px 28색으로 복원한 결과(2번)와, 일반 셀 일러스트를 96px/64px 도트로 변환한 결과(3·4번)를 고배율 얼굴/눈 줌과 함께 비교합니다.</p>
+    <img class="board-img" src="qa_board_mode1_vs_mode2.png" alt="Mode 1 UNFAKE vs Mode 2 HIBIT Comparison" onclick="openLb(this.src)">
+  </section>
+
+  <section>
+    <h2>2. Mode 2 (HIBIT 64px) vs 단순 LANCZOS · NEAREST 벤치마크</h2>
+    <p class="desc">단순 리사이즈(LANCZOS 1,397색·반투명 헤일로 860px / NEAREST 1,131색·선 끊김)와 Zestward Center-Core 대비 보존 픽셀화(21색 OKLab · 이진 알파 True · 눈/랜턴 빛 보존)의 실측 차이입니다.</p>
+    <img class="board-img" src="qa_board_hibit64_vs_naive.png" alt="Mode 2 HIBIT 64px vs Naive Benchmark" onclick="openLb(this.src)">
+  </section>
+
+  <section>
+    <h2>3. 실제 1×1 논리 픽셀 스프라이트 실시간 정수 배율 검사기</h2>
+    <p class="desc">아래 3장은 실제 게임 엔진에 바로 넣는 진짜 1×1 PNG 파일입니다. 배율과 배경색을 바꿔 외곽선 헤일로 0px와 1:1 정방 픽셀을 직접 확인하세요.</p>
+    <div class="controls">
+      <span class="ctrl-label">정수 배율:</span>
+      <button onclick="setZoom(1, this)">1×</button>
+      <button onclick="setZoom(2, this)">2×</button>
+      <button class="active" onclick="setZoom(3, this)">3×</button>
+      <button onclick="setZoom(4, this)">4×</button>
+      <button onclick="setZoom(6, this)">6×</button>
+      <span class="ctrl-label" style="margin-left:10px;">배경:</span>
+      <button class="active" onclick="setBg('checker', this)">체커</button>
+      <button onclick="setBg('dark', this)">다크</button>
+      <button onclick="setBg('light', this)">화이트</button>
+    </div>
+    <div class="sprite-grid">
+      <div class="sprite-card">
+        <div class="stage"><img class="px-img" data-w="126" data-h="169" src="fox_mode1_unfake_1x.png" alt="Mode 1 UNFAKE 1x"></div>
+        <div class="meta">
+          <strong>Mode 1 · UNFAKE (자동 5.0px 복원)</strong>
+          <span class="badge">126 × 169 px</span>
+          <span class="badge">28색 OKLab</span>
+          <span class="badge">이진 알파</span>
+          <span class="badge">스필 0.000%</span>
+        </div>
+      </div>
+      <div class="sprite-card">
+        <div class="stage"><img class="px-img" data-w="70" data-h="96" src="fox_mode2_hibit96_1x.png" alt="Mode 2 HIBIT 96px 1x"></div>
+        <div class="meta">
+          <strong>Mode 2 · HIBIT 96px (Owlboy 체급)</strong>
+          <span class="badge">70 × 96 px</span>
+          <span class="badge">27색 OKLab</span>
+          <span class="badge">이진 알파</span>
+          <span class="badge">구멍 0px</span>
+        </div>
+      </div>
+      <div class="sprite-card">
+        <div class="stage"><img class="px-img" data-w="47" data-h="64" src="fox_mode2_hibit64_1x.png" alt="Mode 2 HIBIT 64px 1x"></div>
+        <div class="meta">
+          <strong>Mode 2 · HIBIT 64px (클래식 SNES 체급)</strong>
+          <span class="badge">47 × 64 px</span>
+          <span class="badge">21색 OKLab</span>
+          <span class="badge">이진 알파</span>
+          <span class="badge">구멍 0px</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. 정량 실측 요약 (report.json)</h2>
+    <table>
+      <thead>
+        <tr><th>모드 · 입력</th><th>격자 검출 / 방식</th><th>출력 1×1 크기</th><th>색상 압축</th><th>이진 알파 · 스필</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Mode 1 (unfake) · AI 가짜 픽셀</td><td>자동 5.0px (joint_comb 1.3206)</td><td>126 × 169 px</td><td>72,637 → 28색</td><td>True · 0.000%</td></tr>
+        <tr><td>Mode 1 (unfake) · 일반 셀 원화</td><td>비격자 판별 (0.0787) → 안전 폴백</td><td>59 × 79 px</td><td>55,965 → 26색</td><td>True · 0.000%</td></tr>
+        <tr><td>Mode 2 (hibit 96px) · 일반 셀 원화</td><td>Center-Core 대비 보존</td><td>70 × 96 px</td><td>55,965 → 27색</td><td>True · 0.000%</td></tr>
+        <tr><td>Mode 2 (hibit 64px) · 일반 셀 원화</td><td>Center-Core 대비 보존</td><td>47 × 64 px</td><td>55,965 → 21색</td><td>True · 0.000%</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<div id="lightbox" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="zoom"></div>
+
+<script>
+function setZoom(scale, btn) {
+  document.querySelectorAll('.px-img').forEach(img => {
+    const w = parseInt(img.dataset.w, 10);
+    const h = parseInt(img.dataset.h, 10);
+    // Cap large 126x169 sprite at reasonable display width only if scale > 4 on narrow screens
+    img.style.width = (w * scale) + 'px';
+    img.style.height = (h * scale) + 'px';
+  });
+  if (btn) {
+    btn.parentElement.querySelectorAll('button').forEach((b, idx) => {
+      if (idx < 5) b.classList.remove('active');
+    });
+    btn.classList.add('active');
+  }
+}
+function setBg(mode, btn) {
+  document.querySelectorAll('.stage').forEach(st => {
+    st.classList.remove('bg-dark', 'bg-light');
+    if (mode === 'dark') st.classList.add('bg-dark');
+    if (mode === 'light') st.classList.add('bg-light');
+  });
+  if (btn) {
+    btn.parentElement.querySelectorAll('button').forEach((b, idx) => {
+      if (idx >= 5) b.classList.remove('active');
+    });
+    btn.classList.add('active');
+  }
+}
+function openLb(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+setZoom(3, null);
+</script>
+</body>
+</html>
