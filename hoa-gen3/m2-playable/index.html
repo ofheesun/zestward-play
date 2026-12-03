@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoA_Gen3 M2 플레이 가능 2K 미니어처 전투 및 Win64 설치파일</title>
+  <style>
+    :root {
+      --bg: #14100d; --surface: #1e1814; --surface-alt: #29211b;
+      --border: #4a3b2e; --text: #faf4ec; --muted: #c7b5a1;
+      --gold: #ffca4a; --green: #7ce38b; --crimson: #f05a68;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px 16px 56px; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.48rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    a.btn, button {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    a.btn.dl { background: var(--gold); color: #1a120a; border-color: var(--gold); }
+    button.active { background: var(--gold); color: #1a120a; border-color: var(--gold); }
+    .notice {
+      background: #241c16; border: 1px solid #594635; border-left: 4px solid var(--gold);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; font-size: 0.92rem;
+    }
+    .notice strong { color: var(--gold); }
+    .pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .pill { background: var(--surface); border: 1px solid #4a3d30; border-radius: 10px; padding: 10px 12px; font-size: 0.86rem; }
+    .pill b { color: var(--green); display: block; margin-bottom: 3px; }
+    h2 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--gold); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 18px; }
+    .card-hd {
+      padding: 12px 16px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      font-weight: 700; font-size: 0.96rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .tag { color: var(--green); font-size: 0.82rem; font-weight: 700; }
+    .media { padding: 12px; background: #0e0b09; text-align: center; }
+    .media img, .media video { width: 100%; max-width: 100%; border-radius: 8px; display: block; margin: 0 auto; cursor: zoom-in; }
+    body.grayscale .media img, body.grayscale .media video { filter: grayscale(100%) contrast(1.05); }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .cap { padding: 10px 14px 14px; color: var(--muted); font-size: 0.88rem; }
+    .modal { position: fixed; inset: 0; background: rgba(8, 6, 4, 0.94); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .modal.open { display: flex; }
+    .modal img { max-width: 96vw; max-height: 88vh; border-radius: 10px; border: 1px solid var(--border); }
+    body.grayscale .modal img { filter: grayscale(100%) contrast(1.05); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>HoA_Gen3 M2 플레이 가능 2K 버티컬 슬라이스</h1>
+        <div class="sub">벨가드 미니어처 안뜰 3웨이브 실기 전투, 보스 하콘, 벽 격돌, 황금 빛기둥, 일레븐랩스 v3 WAV, Win64 설치파일</div>
+      </div>
+      <div class="nav-row">
+        <a class="btn dl" href="https://drive.google.com/file/d/1T4zcz7Jikab1ghLGynH84d7fvAYypeSq/view" target="_blank" rel="noopener">HoA_Gen3_v0.1.0_Win64_Setup.exe 다운로드</a>
+        <a class="btn" href="../seraphine-qa/">세라핀 v3.1 클로즈업 검수</a>
+        <button id="grayBtn" type="button">흑백 실루엣 시인성 검증 켜기</button>
+      </div>
+    </header>
+
+    <div class="notice">
+      <strong>현재 미완성 범위 및 이번 단계 평가 대상:</strong>
+      본 M2 빌드는 벨가드 제1영지 안뜰 3웨이브 전투(광재 사냥개, 중갑 방패병, 보스 사냥개의 군주 하콘), 정본 조작(LMB, AUTO, Q 철벽 돌진, W 칼바람, E 전술 물약, Space 완벽 회피), 벽 격돌과 출혈 폭발 시너지, 황금 빛기둥 유물 3종, 크리스탈 3단 HUD, 일레븐랩스 v3 48kHz 스테레오 WAV 효과음 8종을 실제 플레이 가능한 Windows 64비트 설치파일로 완성한 단계입니다.
+      검은 말뚝 야영지 5인 NPC 정비, 장비 강화와 감정 미니게임, Suno BGM, 나머지 9개 영지와 2인 추가 클래스(베른, 알드릭)는 M3 이후 단계에서 확장합니다.
+    </div>
+
+    <div class="pills">
+      <div class="pill"><b>1. 100% 오리지널 미니어처 4캐릭터</b>세라핀 v3.1, 광재 사냥개, 중갑 방패병, 보스 하콘 전 21파츠 잔여 마젠타 0.0% 및 무료 에셋 0%</div>
+      <div class="pill"><b>2. 창발적 맞물림 (G-012)</b>Q 철벽 돌진 넉백 벽 격돌(+65% 기절), 완벽 회피 시 출혈 폭발 및 쿨다운 단축, 황금 유물 3종 시너지</div>
+      <div class="pill"><b>3. 일레븐랩스 v3 48kHz WAV 8종</b>실시간 최신 모델 검증 후 8종 스테레오 48kHz 16bit 무손실 마스터링 (MP3 0%)</div>
+      <div class="pill"><b>4. Windows 64비트 설치파일</b>Godot 4.7.2 네이티브 Export + NSIS 설치 마법사(37.74 MB, 바로가기, OpenGL3 호환모드, 제거 지원)</div>
+    </div>
+
+    <h2>1. 2K 실기 전투 라이브 릴 (Godot 30fps 결정론적 캡처)</h2>
+    <div class="card">
+      <div class="card-hd">
+        <span>제1물결 교전, Q 철벽 돌진, 보스 하콘 예고장판과 황금 빛기둥, W 단죄의 칼바람</span>
+        <span class="tag">103/103 테스트 · Gate 0 errors · G-014 0건</span>
+      </div>
+      <div class="media">
+        <video autoplay loop muted playsinline controls poster="m2_2k_boss_hakon_fight.webp?v=1">
+          <source src="m2_combat_loop.mp4?v=1" type="video/mp4" />
+          <img src="m2_combat_loop.webp?v=1" alt="HoA_Gen3 M2 30fps 실기 전투 루프" />
+        </video>
+      </div>
+    </div>
+
+    <h2>2. 네이티브 2K (2560x1440) 핵심 전투 스크린샷 4종</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-hd"><span>1) 제1물결: 광재 사냥개 및 중갑 방패병 교전</span></div>
+        <div class="media"><img src="m2_2k_wave1_combat.webp?v=1" alt="제1물결 전투" onclick="openModal(this.src)" /></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>2) Q 철벽 돌진: 넉백, 벽 격돌 및 충격파</span></div>
+        <div class="media"><img src="m2_2k_wall_slam_q.webp?v=1" alt="Q 철벽 돌진" onclick="openModal(this.src)" /></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>3) 보스 하콘 결전: 붉은 예고 장판, 보스 바 및 황금 빛기둥</span></div>
+        <div class="media"><img src="m2_2k_boss_hakon_fight.webp?v=1" alt="보스 하콘 전투" onclick="openModal(this.src)" /></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>4) W 단죄의 칼바람 회전 참격 및 글로시 크리스탈 HUD</span></div>
+        <div class="media"><img src="m2_2k_whirlwind_loot.webp?v=1" alt="W 칼바람 및 HUD" onclick="openModal(this.src)" /></div>
+      </div>
+    </div>
+
+    <h2>3. 오리지널 미니어처 피규어 적 3종 1:1 파츠 검수 시트 (잔여 마젠타 0.0%)</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-hd"><span>광재 사냥개 (근경/원경 다리 분리)</span><span class="tag">spill 0.0%</span></div>
+        <div class="media"><img src="slag_hound_qa_diff_sheet.png?v=1" alt="광재 사냥개 검수 시트" onclick="openModal(this.src)" /></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>중갑 방패병 (근경/원경 부츠 분리)</span><span class="tag">spill 0.0%</span></div>
+        <div class="media"><img src="iron_shielder_qa_diff_sheet.png?v=1" alt="중갑 방패병 검수 시트" onclick="openModal(this.src)" /></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span>보스 하콘 (양손 대부 통합 파지)</span><span class="tag">spill 0.0%</span></div>
+        <div class="media"><img src="boss_hakon_qa_diff_sheet.png?v=1" alt="보스 하콘 검수 시트" onclick="openModal(this.src)" /></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="확대 미리보기" />
+  </div>
+  <script>
+    const grayBtn = document.getElementById("grayBtn");
+    grayBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("grayscale");
+      grayBtn.classList.toggle("active", on);
+      grayBtn.textContent = on ? "컬러 원본으로 복귀" : "흑백 실루엣 시인성 검증 켜기";
+    });
+    function openModal(src) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modal").classList.add("open");
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("modal").classList.remove("open"); });
+  </script>
+</body>
+</html>

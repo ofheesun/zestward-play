@@ -3,24 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HoA_Gen3 시안 2 미니어처 피규어 디오라마 세라핀 v3.0 10초 육안 승인</title>
+  <title>HoA_Gen3 시안 2 세라핀 v3.1 양손 파지 및 독립 망토 정밀 검수</title>
   <style>
     :root {
-      --bg: #14100d;
-      --surface: #1e1814;
-      --surface-alt: #29211b;
-      --border: #4a3b2e;
-      --text: #faf4ec;
-      --muted: #c7b5a1;
-      --gold: #ffca4a;
-      --green: #7ce38b;
+      --bg: #14100d; --surface: #1e1814; --surface-alt: #29211b;
+      --border: #4a3b2e; --text: #faf4ec; --muted: #c7b5a1;
+      --gold: #ffca4a; --green: #7ce38b; --blue: #74c4ff;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; padding: 20px 16px 56px;
-      background: var(--bg); color: var(--text);
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.55;
+      margin: 0; padding: 20px 16px 56px; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55;
     }
     .wrap { max-width: 1320px; margin: 0 auto; }
     header {
@@ -29,46 +22,34 @@
     }
     h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
     .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
-    button {
+    .nav-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    a.btn, button {
       background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      padding: 9px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
     }
+    a.btn.primary { background: var(--gold); color: #1a120a; border-color: var(--gold); }
     button.active { background: var(--gold); color: #1a120a; border-color: var(--gold); }
     .notice {
       background: #241c16; border: 1px solid #594635; border-left: 4px solid var(--gold);
       border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; font-size: 0.92rem;
     }
     .notice strong { color: var(--gold); }
-    .fixes {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;
-      margin-bottom: 24px;
-    }
-    .fix-pill {
-      background: var(--surface); border: 1px solid #4a3d30; border-radius: 10px;
-      padding: 10px 12px; font-size: 0.86rem;
-    }
+    .fixes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .fix-pill { background: var(--surface); border: 1px solid #4a3d30; border-radius: 10px; padding: 10px 12px; font-size: 0.86rem; }
     .fix-pill b { color: var(--green); display: block; margin-bottom: 3px; }
     h2 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--gold); }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; margin-bottom: 18px;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 18px; }
     .card-hd {
       padding: 12px 16px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
       font-weight: 700; font-size: 0.96rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .tag { color: var(--green); font-size: 0.82rem; font-weight: 700; }
     .media { padding: 12px; background: #0e0b09; text-align: center; }
-    .media img, .media video {
-      width: 100%; max-width: 100%; border-radius: 8px; display: block; margin: 0 auto; cursor: zoom-in;
-    }
+    .media img, .media video { width: 100%; max-width: 100%; border-radius: 8px; display: block; margin: 0 auto; cursor: zoom-in; }
     body.grayscale .media img, body.grayscale .media video { filter: grayscale(100%) contrast(1.05); }
     .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .cap { padding: 10px 14px 14px; color: var(--muted); font-size: 0.88rem; }
-    .modal {
-      position: fixed; inset: 0; background: rgba(8, 6, 4, 0.94);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
-    }
+    .modal { position: fixed; inset: 0; background: rgba(8, 6, 4, 0.94); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
     .modal.open { display: flex; }
     .modal img { max-width: 96vw; max-height: 88vh; border-radius: 10px; border: 1px solid var(--border); }
     body.grayscale .modal img { filter: grayscale(100%) contrast(1.05); }
@@ -78,86 +59,71 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>HoA_Gen3 시안 2 미니어처 피규어 디오라마 세라핀 v3.0 10초 육안 승인</h1>
-        <div class="sub">먹선 0%, 전 모션 비율 오차 0.00%, 초간소화 2.5등신 넨도로이드 피규어, 2K 틸트시프트 디오라마</div>
+        <h1>HoA_Gen3 시안 2 세라핀 v3.1 정밀 교정 검수</h1>
+        <div class="sub">양손 대검 정식 파지, 2차 스프링 댐퍼 독립 망토 물리, 참격 부츠 0px 접지 및 이마 검기 간극 교정</div>
       </div>
-      <button id="grayBtn" type="button">흑백 실루엣 시인성 검증 켜기</button>
+      <div class="nav-row">
+        <a class="btn primary" href="../m2-playable/">M2 실기 전투 및 Win64 설치파일 보기</a>
+        <button id="grayBtn" type="button">흑백 실루엣 시인성 검증 켜기</button>
+      </div>
     </header>
 
     <div class="notice">
-      <strong>현재 미완성 범위 및 이번 단계 평가 대상:</strong>
-      확정해 주신 시안 2(틸트시프트 미니어처 피규어 디오라마 SD)로 2K 안뜰 전장, 5개 촛불 광원, 틸트시프트 심도 셰이더, 초간소화 넨도로이드 세라핀 v3.0을 1차 실기 구현한 단계입니다.
-      이 품질을 확정하시면 곧바로 미니어처 적과 보스, 실기 전투, 크리스탈 3단 게이지 HUD, 일레븐랩스 사운드, Windows 설치파일(M2)로 직행합니다.
+      <strong>v3.1 핵심 교정 사항:</strong>
+      요청하신 1) 양손 대검 파지(오른손 바깥면 + 왼손 안쪽 손바닥과 엄지 통합), 2) 월드 이동 속도와 공격 반동에 따로 휘날리는 2차 스프링 댐퍼 독립 망토, 3) 참격 정점 부츠 틈새 제거 및 이마 검기 간극 교정을 완료해 30fps 실기 캡처로 검증했습니다.
     </div>
 
     <div class="fixes">
-      <div class="fix-pill"><b>1. 전 모션 비율 오차 0.00%</b>단일 통합 2.5등신 피규어 리그로 대기, 질주, 예비, 참격, 복귀 간 크기 점프 원천 제거</div>
-      <div class="fix-pill"><b>2. 먹선 0% 프리미엄 미니어처</b>매트 세라믹과 브러시드 강철 질감, 상하단 틸트시프트 보케 심도 셰이더 실시간 적용</div>
-      <div class="fix-pill"><b>3. 좌우 손발 해부학 분리</b>밝은 전면 부츠 대 어두운 내측 부츠, 바깥면 대검 건틀릿 대 안쪽 손바닥 왼손 벙어리</div>
-      <div class="fix-pill"><b>4. 관절 오류 0% 초간소화</b>팔꿈치와 무릎 분리 없이 반구 견갑 캡과 탄성 뜀걸음, 용융 황금 리본 검기로 양산 속도 3배</div>
+      <div class="fix-pill"><b>1. 양손 대검 통합 파지</b>오른손 바깥면 건틀릿과 왼손 안쪽 손바닥이 가죽 자루를 나란히 쥐고 잉여 3번째 손을 완전 제거</div>
+      <div class="fix-pill"><b>2. 독립 스프링 댐퍼 망토</b>질주 관성, 예비동작 반동, 참격 후방 채찍질, 복귀 탄성 오버슈트 및 이중 파동 셰이더 독립 구동</div>
+      <div class="fix-pill"><b>3. 참격 0px 부츠 정밀 접지</b>참격 정점 스탠스를 밀착 교정해 치마 갑주와 부츠 사이 틈새 0px 및 이마 시선 비가림 확보</div>
+      <div class="fix-pill"><b>4. 전 모션 비율 오차 0.00%</b>대기, 질주, 예비, 참격, 회전베기, 회피 전 구간 동일 2.5등신 피규어 비율 및 잔여 마젠타 0.0%</div>
     </div>
 
-    <h2>1. 동일 배율 3단 비율 및 동작 대조 (대기, 탄성 질주, 용융 황금 참격)</h2>
+    <h2>1. 동일 배율 3단 비교 (양손 파지, 독립 망토 각도 변화, 0px 부츠 접지)</h2>
     <div class="card">
       <div class="card-hd">
-        <span>실기 2.15배 동일 배율 3단 비교 (비율 오차 0.00%, 먹선 0%, 2점 그림자 검증)</span>
-        <span class="tag">Gate 2D 1~7 전 항목 PASS</span>
+        <span>실기 2.15배 확대 3단 비교 (대기, 질주, 양손 대검 참격)</span>
+        <span class="tag">Gate 2D 1~7 및 G-019 PASS</span>
       </div>
       <div class="media">
-        <img src="seraphine_closeup_compare.png?v=30" alt="시안 2 3단 동일 배율 비교" onclick="openModal(this.src)" />
+        <img src="seraphine_closeup_compare.png?v=31" alt="세라핀 v3.1 3단 비교" onclick="openModal(this.src)" />
       </div>
-      <div class="cap">대기, 정방향 탄성 뜀걸음, 용융 황금 리본 참격 전 구간에서 동일한 2.5등신 넨도로이드 비율과 반구 견갑 소켓 마감, 좌우 부츠 및 손 구분을 확인합니다.</div>
+      <div class="cap">대기에서 차분히 내려앉은 망토가 질주에서 뒤로 나부끼고, 참격 순간 관성으로 높게 치솟는 독립 움직임과 양손 대검 파지를 한눈에 비교할 수 있습니다.</div>
     </div>
 
     <h2>2. 3초 라이브 모션 루프 (Godot 30fps 결정론적 캡처) 및 6프레임 스트립</h2>
     <div class="card">
       <div class="card-hd">
-        <span>대기, 탄성 뜀걸음, 웅크림 예비, 용융 황금 리본 참격, 탄성 복귀 및 방향 반전 (3초 무한 루프)</span>
+        <span>대기, 탄성 뜀걸음, 예비 웅크림, 양손 대검 참격, 망토 탄성 복귀 및 방향 반전</span>
         <span class="tag">문워크 0% PASS</span>
       </div>
       <div class="media">
-        <video autoplay loop muted playsinline controls poster="beauty_2k_climax_slash.webp?v=30">
-          <source src="seraphine_3s_loop.mp4?v=30" type="video/mp4" />
-          <img src="seraphine_3s_loop.webp?v=30" alt="시안 2 세라핀 v3.0 3초 라이브 모션 루프" />
+        <video autoplay loop muted playsinline controls poster="beauty_2k_climax_slash.webp?v=31">
+          <source src="seraphine_3s_loop.mp4?v=31" type="video/mp4" />
+          <img src="seraphine_3s_loop.webp?v=31" alt="세라핀 v3.1 3초 모션 루프" />
         </video>
       </div>
-      <div class="cap">통통 튀는 피규어 스쿼시 질주, 벨벳 진홍 망토 바람 물리, 5개 미니어처 등불 흔들림과 황금 보케 입자를 실시간 30fps로 확인합니다.</div>
     </div>
 
     <div class="card">
       <div class="card-hd">
-        <span>6프레임 핵심 모션 스트립 (정지 화면 단계별 대조)</span>
+        <span>6프레임 핵심 모션 스트립</span>
         <span class="tag">30fps 실기 추출</span>
       </div>
       <div class="media">
-        <img src="seraphine_6frame_motion_strip.png?v=30" alt="시안 2 6프레임 모션 스트립" onclick="openModal(this.src)" />
+        <img src="seraphine_6frame_motion_strip.png?v=31" alt="세라핀 v3.1 6프레임 스트립" onclick="openModal(this.src)" />
       </div>
     </div>
 
-    <h2>3. 네이티브 2K (2560x1440) 미니어처 디오라마 배경 통합 실기 캡처 3종</h2>
-    <div class="grid3">
-      <div class="card">
-        <div class="card-hd"><span>2K 실기: 촛불 디오라마 전투 대기</span></div>
-        <div class="media"><img src="beauty_2k_idle.webp?v=30" alt="2K 대기" onclick="openModal(this.src)" /></div>
-      </div>
-      <div class="card">
-        <div class="card-hd"><span>2K 실기: 탄성 뜀걸음 및 망토 물리</span></div>
-        <div class="media"><img src="beauty_2k_run.webp?v=30" alt="2K 질주" onclick="openModal(this.src)" /></div>
-      </div>
-      <div class="card">
-        <div class="card-hd"><span>2K 실기: 용융 황금 리본 참격</span></div>
-        <div class="media"><img src="beauty_2k_climax_slash.webp?v=30" alt="2K 참격" onclick="openModal(this.src)" /></div>
-      </div>
-    </div>
-
-    <h2>4. 1:1 초간소화 피규어 파츠 검수 시트 (잔여 마젠타 0.0%)</h2>
+    <h2>3. 1:1 피규어 파츠 검수 시트 (양손 대검 통합, 잔여 마젠타 0.0%)</h2>
     <div class="card">
       <div class="card-hd">
-        <span>시안 2 무선 넨도로이드 피규어 8파츠 1:1 확대 검수 시트</span>
+        <span>세라핀 v3.1 7파츠 1:1 확대 검수 시트</span>
         <span class="tag">잔여 마젠타 0.0%, 먹선 0%</span>
       </div>
       <div class="media">
-        <img src="seraphine_parts_qa_diff_sheet.png?v=30" alt="시안 2 피규어 파츠 검수 시트" onclick="openModal(this.src)" />
+        <img src="seraphine_parts_qa_diff_sheet.png?v=31" alt="세라핀 v3.1 파츠 검수 시트" onclick="openModal(this.src)" />
       </div>
     </div>
   </div>
