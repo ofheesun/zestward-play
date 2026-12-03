@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zestward 진짜 픽셀화 · 격자 복원 2모드 QA 갤러리</title>
+<title>Zestward 진짜 픽셀화 · UNFAKE 3단계 정밀 교정 QA 갤러리</title>
 <style>
   :root {
     --bg: #0f131b;
@@ -14,6 +14,7 @@
     --gold: #ffd97d;
     --cyan: #59e3ff;
     --ok: #5be49b;
+    --warn: #ff8c8c;
   }
   * { box-sizing: border-box; }
   body {
@@ -24,9 +25,9 @@
     font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
     line-height: 1.55;
   }
-  .wrap { max-width: 1200px; margin: 0 auto; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
   header {
-    background: linear-gradient(135deg, #171e2d 0%, #1f2940 100%);
+    background: linear-gradient(135deg, #171e2d 0%, #1f2b44 100%);
     border: 1px solid var(--line);
     border-radius: 16px;
     padding: 20px 22px;
@@ -38,10 +39,10 @@
     margin-top: 12px;
     padding: 10px 14px;
     border-radius: 10px;
-    background: rgba(89, 227, 255, 0.08);
-    border: 1px solid rgba(89, 227, 255, 0.25);
+    background: rgba(91, 228, 155, 0.10);
+    border: 1px solid rgba(91, 228, 155, 0.30);
     font-size: 13px;
-    color: #cdeeff;
+    color: #d6ffea;
   }
   section {
     background: var(--card);
@@ -50,7 +51,22 @@
     padding: 18px;
     margin-bottom: 20px;
   }
+  section.featured {
+    border-color: rgba(91, 228, 155, 0.45);
+    box-shadow: 0 0 0 1px rgba(91, 228, 155, 0.15);
+  }
   h2 { margin: 0 0 10px; font-size: 17px; color: #fff; }
+  .tag-new {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--ok);
+    color: #092014;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
   .desc { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
   .board-img {
     width: 100%;
@@ -60,6 +76,7 @@
     cursor: zoom-in;
     display: block;
     background: #121620;
+    margin-bottom: 14px;
   }
   .controls {
     display: flex;
@@ -74,19 +91,25 @@
     color: var(--text);
     border: 1px solid #394766;
     border-radius: 8px;
-    padding: 6px 12px;
+    padding: 7px 13px;
     font-size: 13px;
     cursor: pointer;
   }
   button.active {
-    background: #33558c;
+    background: #2f5b8f;
     border-color: var(--cyan);
     color: #fff;
     font-weight: 600;
   }
+  .ab-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 10px;
+  }
   .sprite-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 14px;
   }
   .sprite-card {
@@ -95,8 +118,9 @@
     overflow: hidden;
     background: #121620;
   }
+  .sprite-card.highlight { border-color: rgba(91, 228, 155, 0.55); }
   .stage {
-    min-height: 290px;
+    min-height: 300px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -134,16 +158,23 @@
     color: var(--ok);
     margin: 2px 4px 2px 0;
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
+  .badge.warn { background: rgba(255, 140, 140, 0.14); color: var(--warn); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  th, td {
-    padding: 9px 10px;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
+  .kpi {
+    background: #121620;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
   }
+  .kpi .k-lbl { font-size: 12px; color: var(--muted); }
+  .kpi .k-val { font-size: 16px; font-weight: 700; color: var(--ok); margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
   th { color: var(--gold); font-weight: 600; }
   #lightbox {
     display: none;
@@ -170,28 +201,31 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Zestward 진짜 픽셀화 · 격자 복원 2모드 QA 갤러리</h1>
-    <p class="sub">pixelize_and_snap.py ($0 순수 Python NumPy+Pillow) · 원격 절전 무관 영구 열람본</p>
+    <h1>Zestward 진짜 픽셀화 · UNFAKE 3단계 정밀 교정 (--polish) QA 갤러리</h1>
+    <p class="sub">pixelize_and_snap.py + pixelize_polish.py ($0 순수 Python NumPy+Pillow) · 원격 절전 무관 영구 열람본</p>
     <div class="notice">
-      <strong>평가 범위 안내 (G-004):</strong> 정지 캐릭터 1종(코발트 여우 연금술사)의 픽셀화 2모드(unfake · hibit) 및 #FF00FF 누끼(G-010) 실측 검증 갤러리입니다. 이미지를 누르면 전체화면 확대(Lightbox)됩니다.
+      <strong>NEW 업데이트:</strong> UNFAKE 결과물에 <strong>① OKLab 중복색 Ward 병합 + 단일 잉크 잠금(#0F0823)</strong> · <strong>② 기하학 세그먼트 De-AA &amp; 고립 도트 스냅</strong> · <strong>③ 클린룸 L-코너 제거 &amp; 위상 보존 2px→1px 세선화</strong>를 적용한 Before vs After 비교입니다. 이미지를 누르면 전체화면 확대(Lightbox)됩니다.
     </div>
   </header>
 
-  <section>
-    <h2>1. Mode 1 (UNFAKE 가짜 픽셀 격자 복원) vs Mode 2 (HIBIT 96px · 64px)</h2>
-    <p class="desc">AI가 1024×1024에 소수점 격자·노이즈로 그린 가짜 픽셀아트(1번)를 2D Joint Harmonic Comb으로 5.0px 실격자 자동 검출해 126×169px 28색으로 복원한 결과(2번)와, 일반 셀 일러스트를 96px/64px 도트로 변환한 결과(3·4번)를 고배율 얼굴/눈 줌과 함께 비교합니다.</p>
-    <img class="board-img" src="qa_board_mode1_vs_mode2.png" alt="Mode 1 UNFAKE vs Mode 2 HIBIT Comparison" onclick="openLb(this.src)">
+  <section class="featured">
+    <h2><span class="tag-new">NEW</span>1. UNFAKE --polish 3단계 정밀 교정 — Before vs After 전신 &amp; 4대 부위 매크로 비교</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-lbl">팔레트 정예화</div><div class="k-val">28색 → 19색 (중복 0쌍)</div></div>
+      <div class="kpi"><div class="k-lbl">외곽선 잉크 통일</div><div class="k-val">3색 얼룩 → 1색 (#0F0823)</div></div>
+      <div class="kpi"><div class="k-lbl">8-이웃 고립 노이즈</div><div class="k-val">929px → 27px (-97.1%)</div></div>
+      <div class="kpi"><div class="k-lbl">경계 1px 잔여 도트</div><div class="k-val">1,559px → 151px (-90.3%)</div></div>
+      <div class="kpi"><div class="k-lbl">2×2 뭉툭한 외곽선</div><div class="k-val">539px → 231px (-57.1%)</div></div>
+    </div>
+    <p class="desc"><strong>Board A (전신 &amp; 얼굴 줌):</strong> AI 원본(72,637색) → UNFAKE 기본(28색·3색 외곽선) → <strong>UNFAKE + --polish(19색·단일 잉크·De-AA·1px 실루엣)</strong> 비교입니다.</p>
+    <img class="board-img" src="qa_board_unfake_polish_overview.png" alt="UNFAKE Polish Overview Before vs After" onclick="openLb(this.src)">
+    <p class="desc"><strong>Board B (4대 핵심 부위 5×~6× 매크로 확대 + 팔레트 스와치):</strong> 얼굴/눈/고글 · 물약/벨트 · 랜턴/지팡이 · 꼬리/부츠 외곽선의 Before(상단) vs After(하단) 및 하단 팔레트 비교입니다.</p>
+    <img class="board-img" src="qa_board_unfake_polish_macro.png" alt="UNFAKE Polish 4-Zone Macro Audit" onclick="openLb(this.src)">
   </section>
 
   <section>
-    <h2>2. Mode 2 (HIBIT 64px) vs 단순 LANCZOS · NEAREST 벤치마크</h2>
-    <p class="desc">단순 리사이즈(LANCZOS 1,397색·반투명 헤일로 860px / NEAREST 1,131색·선 끊김)와 Zestward Center-Core 대비 보존 픽셀화(21색 OKLab · 이진 알파 True · 눈/랜턴 빛 보존)의 실측 차이입니다.</p>
-    <img class="board-img" src="qa_board_hibit64_vs_naive.png" alt="Mode 2 HIBIT 64px vs Naive Benchmark" onclick="openLb(this.src)">
-  </section>
-
-  <section>
-    <h2>3. 실제 1×1 논리 픽셀 스프라이트 실시간 정수 배율 검사기</h2>
-    <p class="desc">아래 3장은 실제 게임 엔진에 바로 넣는 진짜 1×1 PNG 파일입니다. 배율과 배경색을 바꿔 외곽선 헤일로 0px와 1:1 정방 픽셀을 직접 확인하세요.</p>
+    <h2>2. 실제 1×1 논리 픽셀 스프라이트 실시간 정수 배율 검사기 (UNFAKE 교정 전/후 · HIBIT 96px/64px)</h2>
+    <p class="desc">실제 엔진 투입용 1×1 PNG 원본 4종입니다. 배율(1×~6×)과 배경(체커/다크/화이트)을 바꿔가며 UNFAKE 교정 전 vs 후의 1px 선명도를 직접 확인해 보세요.</p>
     <div class="controls">
       <span class="ctrl-label">정수 배율:</span>
       <button onclick="setZoom(1, this)">1×</button>
@@ -205,52 +239,49 @@
       <button onclick="setBg('light', this)">화이트</button>
     </div>
     <div class="sprite-grid">
-      <div class="sprite-card">
-        <div class="stage"><img class="px-img" data-w="126" data-h="169" src="fox_mode1_unfake_1x.png" alt="Mode 1 UNFAKE 1x"></div>
+      <div class="sprite-card highlight">
+        <div class="stage"><img class="px-img" data-w="126" data-h="169" src="fox_mode1_unfake_polished_1x.png" alt="UNFAKE Polished 1x"></div>
         <div class="meta">
-          <strong>Mode 1 · UNFAKE (자동 5.0px 복원)</strong>
+          <strong>NEW · UNFAKE + --polish (최종 추천)</strong>
           <span class="badge">126 × 169 px</span>
-          <span class="badge">28색 OKLab</span>
-          <span class="badge">이진 알파</span>
-          <span class="badge">스필 0.000%</span>
+          <span class="badge">19색 · 단일 잉크</span>
+          <span class="badge">고립 -97.1%</span>
+        </div>
+      </div>
+      <div class="sprite-card">
+        <div class="stage"><img class="px-img" data-w="126" data-h="169" src="fox_mode1_unfake_1x.png" alt="UNFAKE Before 1x"></div>
+        <div class="meta">
+          <strong>UNFAKE 기본 (교정 전 비교)</strong>
+          <span class="badge">126 × 169 px</span>
+          <span class="badge warn">28색 · 잉크 3종</span>
+          <span class="badge warn">고립 929px</span>
         </div>
       </div>
       <div class="sprite-card">
         <div class="stage"><img class="px-img" data-w="70" data-h="96" src="fox_mode2_hibit96_1x.png" alt="Mode 2 HIBIT 96px 1x"></div>
         <div class="meta">
-          <strong>Mode 2 · HIBIT 96px (Owlboy 체급)</strong>
+          <strong>Mode 2 · HIBIT 96px (일반 원화 변환)</strong>
           <span class="badge">70 × 96 px</span>
           <span class="badge">27색 OKLab</span>
           <span class="badge">이진 알파</span>
-          <span class="badge">구멍 0px</span>
         </div>
       </div>
       <div class="sprite-card">
         <div class="stage"><img class="px-img" data-w="47" data-h="64" src="fox_mode2_hibit64_1x.png" alt="Mode 2 HIBIT 64px 1x"></div>
         <div class="meta">
-          <strong>Mode 2 · HIBIT 64px (클래식 SNES 체급)</strong>
+          <strong>Mode 2 · HIBIT 64px (클래식 SNES)</strong>
           <span class="badge">47 × 64 px</span>
           <span class="badge">21색 OKLab</span>
           <span class="badge">이진 알파</span>
-          <span class="badge">구멍 0px</span>
         </div>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>4. 정량 실측 요약 (report.json)</h2>
-    <table>
-      <thead>
-        <tr><th>모드 · 입력</th><th>격자 검출 / 방식</th><th>출력 1×1 크기</th><th>색상 압축</th><th>이진 알파 · 스필</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Mode 1 (unfake) · AI 가짜 픽셀</td><td>자동 5.0px (joint_comb 1.3206)</td><td>126 × 169 px</td><td>72,637 → 28색</td><td>True · 0.000%</td></tr>
-        <tr><td>Mode 1 (unfake) · 일반 셀 원화</td><td>비격자 판별 (0.0787) → 안전 폴백</td><td>59 × 79 px</td><td>55,965 → 26색</td><td>True · 0.000%</td></tr>
-        <tr><td>Mode 2 (hibit 96px) · 일반 셀 원화</td><td>Center-Core 대비 보존</td><td>70 × 96 px</td><td>55,965 → 27색</td><td>True · 0.000%</td></tr>
-        <tr><td>Mode 2 (hibit 64px) · 일반 셀 원화</td><td>Center-Core 대비 보존</td><td>47 × 64 px</td><td>55,965 → 21색</td><td>True · 0.000%</td></tr>
-      </tbody>
-    </table>
+    <h2>3. 기존 참고 보드 — Mode 1 vs Mode 2 전체 비교 및 Naive 축소 벤치마크</h2>
+    <img class="board-img" src="qa_board_mode1_vs_mode2.png" alt="Mode 1 UNFAKE vs Mode 2 HIBIT Comparison" onclick="openLb(this.src)">
+    <img class="board-img" src="qa_board_hibit64_vs_naive.png" alt="Mode 2 HIBIT 64px vs Naive Benchmark" onclick="openLb(this.src)">
   </section>
 </div>
 
@@ -261,7 +292,6 @@ function setZoom(scale, btn) {
   document.querySelectorAll('.px-img').forEach(img => {
     const w = parseInt(img.dataset.w, 10);
     const h = parseInt(img.dataset.h, 10);
-    // Cap large 126x169 sprite at reasonable display width only if scale > 4 on narrow screens
     img.style.width = (w * scale) + 'px';
     img.style.height = (h * scale) + 'px';
   });
