@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Zestward Character Pipeline Lab — 방식 A · B · C 400% 비교 검수</title>
+<style>
+  body { margin:0; padding:24px; background:#141820; color:#eef2f7; font-family:-apple-system,BlinkMacSystemFont,'Pretendard',sans-serif; }
+  .wrap { max-width:1280px; margin:0 auto; }
+  .notice { background:#1f2735; border-left:4px solid #ebb544; padding:16px 20px; border-radius:8px; margin-bottom:24px; line-height:1.6; }
+  h1 { font-size:26px; margin:0 0 8px; color:#f6d06b; }
+  .card { background:#1b212d; border:1px solid #2e384b; border-radius:12px; padding:18px; margin-bottom:24px; }
+  .card h2 { font-size:19px; margin:0 0 8px; color:#8ad0ff; }
+  .card p { font-size:14px; color:#b8c4d6; margin:0 0 14px; line-height:1.5; }
+  .card img { width:100%; height:auto; border-radius:8px; background:#232a36; display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="notice">
+    <h1>Zestward Character Pipeline Lab — 방식 A · B · C 실기 비교 검수 갤러리</h1>
+    <div><strong>[미완성/격리 범위 고지 · G-004]</strong> 본 페이지는 기존 게임과 완전히 격리된 <code>games/char-pipeline-lab/</code> 테스트 랩의 실기 비교 결과입니다. 배경 맵·사운드·전투 AI는 의도적으로 제외하고, 밝은 중립 교정 격자 위에서 캐릭터 조형과 모션 제어 품질만 400% 확대 검증했습니다.</div>
+  </div>
+  
+            <article class="card">
+              <h2>1. 방식 A · B · C 400% 확대 정면 대조표 (Godot 4.7.2 2K 실기)</h2>
+              <p>동일한 마스터 원화(코발트 선봉기사 리나)를 밝은 중립 교정 격자 위에서 400% 크기로 나란히 비교한 실기 캡처입니다.</p>
+              <img src="panel_01.webp" alt="1. 방식 A · B · C 400% 확대 정면 대조표 (Godot 4.7.2 2K 실기)" loading="lazy" />
+            </article>
+            <article class="card">
+              <h2>2. 방식 A 라이브 모션 루프 (무절단 2D 전신 키포즈 · 30fps 결정론적 캡처)</h2>
+              <p>팔과 다리를 절대 자르지 않고 4장의 전신 포즈(머리 오차 0.00%) + 발 고정 셰이더 + 양발 2점 그림자 + 2D 노멀맵 광원 + 검기 VFX로 구동합니다.</p>
+              <img src="panel_02.webp" alt="2. 방식 A 라이브 모션 루프 (무절단 2D 전신 키포즈 · 30fps 결정론적 캡처)" loading="lazy" />
+            </article>
+            <article class="card">
+              <h2>3. 방식 B 라이브 모션 루프 (3D 통합 메쉬 8방향 프리렌더 · 30fps 결정론적 캡처)</h2>
+              <p>Quaternius UAL 53본 CC0 모션을 고정 직교 카메라로 8방향 144프레임 아틀라스로 렌더링하고, Godot 논리 타이머로 구동합니다.</p>
+              <img src="panel_03.webp" alt="3. 방식 B 라이브 모션 루프 (3D 통합 메쉬 8방향 프리렌더 · 30fps 결정론적 캡처)" loading="lazy" />
+            </article>
+            <article class="card">
+              <h2>4. 방식 C 라이브 모션 루프 (실시간 3D 53본 + 실시간 무기 교체 · 30fps 결정론적 캡처)</h2>
+              <p>동일한 3D 통합 메쉬를 Godot 4 Skeleton3D에서 실시간 구동하며, BoneAttachment3D로 코발트 기사검과 솔라리스 미늘창을 0ms 즉시 교체합니다.</p>
+              <img src="panel_04.webp" alt="4. 방식 C 라이브 모션 루프 (실시간 3D 53본 + 실시간 무기 교체 · 30fps 결정론적 캡처)" loading="lazy" />
+            </article>
+            <article class="card">
+              <h2>5. 기준 마스터 원화 SSOT (정면 · 후면 1:1 턴어라운드)</h2>
+              <p>방식 A, B, C 전부가 공통 계승한 오리지널 캐릭터 정본입니다. 우측 금색 견갑+코발트 반망토, 좌측 아이보리 견갑의 비대칭 구조로 좌우 반전 버그를 즉시 검출합니다.</p>
+              <img src="panel_05.webp" alt="5. 기준 마스터 원화 SSOT (정면 · 후면 1:1 턴어라운드)" loading="lazy" />
+            </article>
+            <article class="card">
+              <h2>6. 방식 A Gate 2D-1·2·7 해부학·접지·비율 대조 시트 (0.00% 오차)</h2>
+              <p>4포즈 전체 머리 높이 122px(오차 0.00%), 마젠타 잔여 0.0%, 양발 8개 접지점(녹색) 모두 적색 지면선 일치.</p>
+              <img src="panel_06.webp" alt="6. 방식 A Gate 2D-1·2·7 해부학·접지·비율 대조 시트 (0.00% 오차)" loading="lazy" />
+            </article>
+            <article class="card">
+              <h2>7. 방식 B 8방향 × 3클립 프리렌더 컨택트 시트 (144프레임 중 24컷)</h2>
+              <p>비대칭 우측 금색 견갑과 코발트 반망토가 8방향 전 구간에서 좌우 반전 오류 없이 정확히 유지됩니다.</p>
+              <img src="panel_07.webp" alt="7. 방식 B 8방향 × 3클립 프리렌더 컨택트 시트 (144프레임 중 24컷)" loading="lazy" />
+            </article>
+            <article class="card">
+              <h2>8. 방식 C 실시간 무기 소켓 교체 비교 (코발트 기사검 vs 솔라리스 미늘창)</h2>
+              <p>방식 A나 B처럼 스프라이트를 다시 그릴 필요 없이 BoneAttachment3D(DEF-hand.R) 소켓에 강체 무기 GLB만 갈아끼웁니다.</p>
+              <img src="panel_08.webp" alt="8. 방식 C 실시간 무기 소켓 교체 비교 (코발트 기사검 vs 솔라리스 미늘창)" loading="lazy" />
+            </article>
+            <article class="card">
+              <h2>9. 통제 수칙 #3·#4 실측 결함 적발 기록 (400% Blender 감사 Before -> After)</h2>
+              <p>[1차 불합격] T-Pose 손가락이 Z>1.56에 걸린 UFO 헤어, DATA_TRANSFER 다리 브리징, 손목 늘어남을 400% 중립 격자에서 즉시 적발.</p>
+              <img src="panel_09.webp" alt="9. 통제 수칙 #3·#4 실측 결함 적발 기록 (400% Blender 감사 Before -> After)" loading="lazy" />
+            </article>
+            <article class="card">
+              <h2>10. 통제 수칙 #4 전량 교정 후 최종 3D 400% 감사 통과본 (v4)</h2>
+              <p>[4차 통과] MPFB2-UAL 1:1 53본 매핑으로 다리 브리징 0%, SmoothEdge 갑주 마감, 360도 정수리 빈틈 0%, 오른손 검 파지 정렬 완료.</p>
+              <img src="panel_10.webp" alt="10. 통제 수칙 #4 전량 교정 후 최종 3D 400% 감사 통과본 (v4)" loading="lazy" />
+            </article>
+</div>
+</body>
+</html>
