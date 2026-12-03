@@ -3,74 +3,53 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GEARFORGE M2 실기 빌드 비주얼 갤러리</title>
+<title>GEARFORGE (기어포지) M2.5 Isometric Hi-Bit Live Gallery</title>
 <style>
-  :root { --bg: #0f1b22; --card: #162730; --border: #c98c4b; --accent: #2ad49e; --gold: #ffd84d; --text: #f6efe2; --sub: #9fb8be; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.55; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 64px; }
-  h1 { margin: 0 0 8px; color: var(--gold); font-size: 1.9rem; }
-  .notice { background: #192c36; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin: 16px 0 24px; color: var(--sub); font-size: 0.95rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; background: #1d3642; color: var(--gold); border: 2px solid var(--border); }
-  .btn.alt { color: var(--accent); border-color: var(--accent); }
-  .card { background: var(--card); border: 1px solid #2e4a57; border-radius: 14px; padding: 16px; margin-bottom: 22px; }
-  .card h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--text); }
-  .card p { margin: 0 0 12px; color: var(--sub); font-size: 0.92rem; }
-  .card img { width: 100%; height: auto; border-radius: 8px; image-rendering: pixelated; border: 1px solid #2b4450; display: block; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #14222A; color: #FAF3E6; padding: 24px 16px 64px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { color: #FFE055; margin: 0 0 8px; font-size: 28px; }
+  .sub { color: #B4CDD4; margin: 0 0 20px; line-height: 1.5; }
+  .banner { background: #1C303B; border: 2px solid #D89A56; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+  h2 { color: #38ECB4; font-size: 20px; margin: 28px 0 10px; border-left: 4px solid #D89A56; padding-left: 10px; }
+  .card { background: #1A2C36; border: 1px solid #3C5E6B; border-radius: 12px; padding: 12px; margin-bottom: 20px; }
+  .card img { width: 100%; height: auto; border-radius: 8px; display: block; image-rendering: pixelated; }
+  .hero-loop { max-width: 480px; margin: 0 auto; }
+  .cap { color: #D7E3E8; font-size: 14px; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>GEARFORGE (기어포지) M2 상용 비주얼 1화면 실기 빌드</h1>
-  <div class="notice">
-    <strong>현재 미완성 및 보류 범위 (G004):</strong> 본 빌드는 선봉기사 1클래스, 마도 공방 단일 섹터, 4체급 몬스터 상호작용, 금화 잭팟, 빛기둥 미확인 드랍, 야영지 뽑기 감정대 및 직관 대장간 리듬 미니게임, ElevenLabs 48kHz WAV 8종이 포함된 <strong>M2 코어 슬라이스</strong>입니다. 추적자 및 원소술사 클래스, 3섹터 체인, 몬스터 다중 프레임, Suno BGM은 M3 이후 확장됩니다.
-  </div>
-  <div class="actions">
-    <a class="btn" href="https://drive.google.com/file/d/18TyJI-ELdmYr7qFrGGvUa6GR2kYJqlhn/view" target="_blank" rel="noopener">Windows 설치파일 다운로드 (Gearforge_v0.2.0_Win64_Setup.exe, 30.7MB)</a>
-    <a class="btn alt" href="https://drive.google.com/drive/folders/1Z0oWixGQTCKevxXghyfOoSplSOUbFgO6" target="_blank" rel="noopener">Google Drive 빌드 폴더 열기</a>
+  <h1>GEARFORGE (기어포지) M2.5 2:1 아이소메트릭 Hi-Bit 실기 갤러리</h1>
+  <p class="sub">Godot 4.7.2-stable 네이티브 실기 렌더링 · 동적 2.0x 정수배 Hi-Bit (1080p 960x540 / 2K 1280x720) · G-020 정밀 픽셀화 &amp; 6프레임 대칭 질주 모션</p>
+  <div class="banner">
+    <strong>[현재 미완성/보류 범위 (G-004)]</strong> 이번 M2.5 단계는 선봉기사 1클래스, 2:1 아이소메트릭 구리 용광로 코어 섹터, Hi-Bit 픽셀화/색감/대칭 6프레임 모션, 디아블로풍 오브 HUD, 뽑기 감정/리듬 대장간을 검증합니다. 추적자·원소술사 2클래스, 몬스터 4프레임 배치, 다중 분기 섹터 체인, Suno BGM, Steam 리더보드 실서버는 M3~M5에서 확장합니다.
   </div>
 
+  <h2>1. 3초 라이브 전투 루프 (30fps 결정론 캡처)</h2>
   <div class="card">
-    <h2>1. 3초 라이브 실기 전투 루프 (Godot 4.7.2 OpenGL3, 640x360 4x 정수배 + 2K HUD)</h2>
-    <p>선봉기사 반자동 전투, 물리 넉백, 수정 결속 빔, 금화 바운스 자석 루팅, PoE급 빛기둥, 2D 노멀맵 동적 광원 실기 녹화본입니다.</p>
-    <img src="gearforge_live_3s.webp" alt="3초 실기 루프" />
+    <img src="gearforge_live_3s.webp" alt="GEARFORGE M2.5 3s Live Loop" />
+    <div class="cap">2:1 아이소메트릭 45도 쿼터뷰 · 밝은 햇살 사암-에메랄드 색감 · 6프레임 대칭 질주 + 2단계 검기 베기 + 금화 잭팟 + 보스전</div>
   </div>
 
+  <h2>2. 선봉기사 6프레임 대칭 질주 단독 확대 루프 (G-019 · G-020)</h2>
   <div class="card">
-    <h2>2. 실기 샷 01: 전투 타격감, 금화 잭팟 및 3색 희귀도 빛기둥</h2>
-    <p>구리 석조 2D 노멀맵 광원, 용광로 주광, 에메랄드 수정 도관, 희귀/전설/신화 빛기둥, 4체급 몬스터, 2K MSDF HUD.</p>
-    <img src="shot_01_combat_jackpot.png" alt="실기 전투 및 금화 잭팟" />
+    <div class="hero-loop"><img src="v2_hero_run6f_loop.webp" alt="Vanguard 6-Frame Symmetric Run Cycle" /></div>
+    <div class="cap">Idle 혼입 0% · R-Contact → R-Down → R-Push → L-Contact → L-Down → L-Push 좌우 대칭 6프레임 (~11 FPS), 전 프레임 눈/얼굴 칼핀 유지</div>
   </div>
 
-  <div class="card">
-    <h2>3. 실기 샷 02: 초대형 증기 심판관 보스, 지연 체력바, 4체급 대비</h2>
-    <p>소형 화약 꼬마(30px)부터 초대형 증기 심판관(112px)까지 한 화면 체급 대비, Fly to Saver 금화 비행, 지연 체력바 잔상.</p>
-    <img src="shot_02_boss_nova.png" alt="초대형 보스전" />
+  <h2>3. Godot 4.7.2 네이티브 실기 캡처 4종</h2>
+  <div class="grid">
+    <div class="card"><img src="shot_01_combat_jackpot.png" alt="Combat" /><div class="cap">샷 01: 2:1 아이소메트릭 전투, 33x30 금화 잭팟, 44px 장비 드랍 빛기둥, 루비/열기 오브 HUD</div></div>
+    <div class="card"><img src="shot_02_boss_nova.png" alt="Boss" /><div class="cap">샷 02: 176px 초대형 증기 심판관 + 126px 골렘 4체급 대비, 대각선 수정 도관, 다이아몬드 미니맵</div></div>
+    <div class="card"><img src="shot_03_camp_appraisal.png" alt="Camp Appraisal" /><div class="cap">샷 03: 야영지 뽑기 감정대 (76x76 Hi-Bit 장비 아이콘 + 도감 각인 + 하위 자동 정수 추출)</div></div>
+    <div class="card"><img src="shot_04_camp_forge_minigame.png" alt="Forge Minigame" /><div class="cap">샷 04: 직관 대장간 1초 리듬 망치질 보너스 + 옵션 재련 + 티어 승격</div></div>
   </div>
 
-  <div class="card">
-    <h2>4. 실기 샷 03: 야영지 뽑기 감정대 및 도감 각인</h2>
-    <p>사냥터에서 모은 미확인 장비를 야영지에서 감정, 등급 돌파 반전 연출, 원클릭 하위 자동 정수 추출(쓰레기 0%).</p>
-    <img src="shot_03_camp_appraisal.png" alt="야영지 뽑기 감정대" />
-  </div>
-
-  <div class="card">
-    <h2>5. 실기 샷 04: 직관 대장간 및 1초 리듬 망치질 보너스 미니게임</h2>
-    <p>선택형 1초 리듬 망치질로 옵션 +15% 증폭, 옵션 재련 및 초반 애착 장비 티어 승격.</p>
-    <img src="shot_04_camp_forge_minigame.png" alt="직관 대장간 미니게임" />
-  </div>
-
-  <div class="card">
-    <h2>6. Gate 2D-7 선봉기사 4프레임 비율 및 발 접지 대조 시트 (0% 컬러 깜빡임)</h2>
-    <p>pixelize_and_snap.py 다중 프레임 배치: 17색 공유 마스터 팔레트, 외래색 0개, 마젠타 0.0%, 4프레임 정수리/발바닥 정규화.</p>
-    <img src="vanguard_gate2d_diff_sheet.png" alt="Gate 2D-7 4프레임 대조 시트" />
-  </div>
-
-  <div class="card">
-    <h2>7. 6프레임 전투 모션 스트립</h2>
-    <img src="gearforge_motion_strip_6f.png" alt="6프레임 모션 스트립" />
-  </div>
+  <h2>4. G-020 픽셀 정교도 &amp; 10프레임 눈/얼굴 전수 검수 보드</h2>
+  <div class="card"><img src="v2_hero_10f_audit_sheet.png" alt="Hero 10-Frame Audit" /><div class="cap">선봉기사 10프레임(질주 6 + 대기 2 + 공격 2) 4배 확대 &amp; 눈/얼굴 5배 확대 검수 시트 (33색 고정, 외래색 0개)</div></div>
+  <div class="card"><img src="v2_all_sprites_audit_sheet.png" alt="All Sprites Audit" /><div class="cap">아이템 6종(30~44px), 2:1 아이소메트릭 프랍 6종(54~134px), 4체급 몬스터 5종(49~176px) 정수배 검수 보드</div></div>
+  <div class="card"><img src="gearforge_motion_strip_6f.png" alt="6-Frame Strip" /><div class="cap">실기 전투 6프레임 연속 모션 스트립</div></div>
 </div>
 </body>
 </html>
