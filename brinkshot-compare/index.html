@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRINKSHOT — 기준 인게임 화면 3종 시안 비교 갤러리 (G-006)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1118; color: #eef3fb;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+    padding: 16px; max-width: 1360px; margin: 0 auto;
+  }
+  .banner {
+    background: #171e2b; border: 1px solid #35445e; border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 14px;
+  }
+  .banner h1 { font-size: 18px; color: #ffd98e; margin-bottom: 4px; }
+  .banner p { font-size: 13px; color: #b5c4db; line-height: 1.5; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  button {
+    background: #1a2434; color: #d0ddef; border: 1px solid #334766;
+    border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  button.active { background: #d89b3c; color: #10141c; border-color: #ffe2a4; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 960px) {
+    .grid.all-mode { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .card { background: #141b26; border: 1px solid #2a3950; border-radius: 14px; overflow: hidden; }
+  .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; cursor: zoom-in; }
+  .card-body { padding: 12px 14px; }
+  .card-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .card-desc { font-size: 13px; color: #a7b8d1; line-height: 1.48; margin-bottom: 10px; }
+  .swatches { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: #9db0cc; }
+  .sw { display: inline-flex; align-items: center; gap: 4px; background: #0e141d; padding: 3px 7px; border-radius: 6px; border: 1px solid #27354a; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.35); }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <h1>BRINKSHOT (가칭) · Phase 02 기준 인게임 화면 시안 3안 비교 (G-006 선컨펌)</h1>
+    <p>[현재 미완성/보류 안내 (G-004)] 본 화면은 Godot 4 본 코드 착수 전 시각 방향 확정용 기준 시안입니다 (인게임 100% English-Only UI 적용). 선택 즉시 승인된 시안을 1:1 계승하여 2K Forward+ AgX 상용 비주얼 1화면 실기 빌드 및 Win64 설치파일 제작으로 직행합니다.</p>
+  </div>
+  <div class="toolbar">
+    <button class="active" onclick="filterCards('ALL', this)">3안 한눈에 비교</button>
+    <button onclick="filterCards('A', this)">후보 A 크게 보기 (Grand Salon)</button>
+    <button onclick="filterCards('B', this)">후보 B 크게 보기 (Sky Marble)</button>
+    <button onclick="filterCards('C', this)">후보 C 크게 보기 (Cyber Glass)</button>
+  </div>
+  <div id="grid" class="grid all-mode">
+    <div class="card" data-id="A">
+      <img src="concept_a.webp" alt="후보 A · High-Roller Grand Salon (월넛 & 에메랄드 VIP 클럽 라운지)" onclick="this.classList.toggle('zoomed')">
+      <div class="card-body">
+        <div class="card-title">후보 A · High-Roller Grand Salon (월넛 & 에메랄드 VIP 클럽 라운지)</div>
+        <div class="card-desc">거울 광택 호두나무 상판, 황금·루비 금속 상감(2X→4X→8X→15X BRINK), 브러시드 메탈·비취 디스크, 따뜻한 샹들리에 보케. 물리적 무게감과 장시간 눈 편안함 최상.</div>
+        <div class="swatches"><span class="sw"><span class="dot" style="background:#3A291C"></span>#3A291C</span><span class="sw"><span class="dot" style="background:#4A2E1B"></span>#4A2E1B</span><span class="sw"><span class="dot" style="background:#D9B166"></span>#D9B166</span><span class="sw"><span class="dot" style="background:#C93B4B"></span>#C93B4B</span><span class="sw"><span class="dot" style="background:#5CE6E6"></span>#5CE6E6</span></div>
+      </div>
+    </div>
+    <div class="card" data-id="B">
+      <img src="concept_b.webp" alt="후보 B · Sunlit Sky Marble (구름 절벽 카라라 백색 대리석 & 보석)" onclick="this.classList.toggle('zoomed')">
+      <div class="card-body">
+        <div class="card-title">후보 B · Sunlit Sky Marble (구름 절벽 카라라 백색 대리석 & 보석)</div>
+        <div class="card-desc">푸른 하늘과 구름 바다 위 순백 대리석 활주로, 로즈골드 상감, 사파이어·선스톤 굴절 보석 디스크와 무지개 프리즘 공명 광선. 스팀 썸네일 시인성과 추락 직관성 최상.</div>
+        <div class="swatches"><span class="sw"><span class="dot" style="background:#6DB3E8"></span>#6DB3E8</span><span class="sw"><span class="dot" style="background:#F2F5F8"></span>#F2F5F8</span><span class="sw"><span class="dot" style="background:#C9937B"></span>#C9937B</span><span class="sw"><span class="dot" style="background:#F5BE4F"></span>#F5BE4F</span><span class="sw"><span class="dot" style="background:#2B6CB0"></span>#2B6CB0</span></div>
+      </div>
+    </div>
+    <div class="card" data-id="C">
+      <img src="concept_c.webp" alt="후보 C · Cyber Neon Glass (네온 스카이라인 스모크 강화유리 & 크롬)" onclick="this.classList.toggle('zoomed')">
+      <div class="card-body">
+        <div class="card-title">후보 C · Cyber Neon Glass (네온 스카이라인 스모크 강화유리 & 크롬)</div>
+        <div class="card-desc">비 내리는 미래 도시 보케 위 반투명 스모크 강화유리 활주로, 광섬유 배수 라인, 크롬·티타늄 디스크 간 강렬한 시안 전기 아크와 마찰 스파크. 이펙트 대비 최강.</div>
+        <div class="swatches"><span class="sw"><span class="dot" style="background:#182638"></span>#182638</span><span class="sw"><span class="dot" style="background:#0D1620"></span>#0D1620</span><span class="sw"><span class="dot" style="background:#4DEEEA"></span>#4DEEEA</span><span class="sw"><span class="dot" style="background:#F24C9B"></span>#F24C9B</span><span class="sw"><span class="dot" style="background:#E2C068"></span>#E2C068</span></div>
+      </div>
+    </div>
+  </div>
+<script>
+function filterCards(id, btn) {
+  document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('grid');
+  grid.classList.toggle('all-mode', id === 'ALL');
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.display = (id === 'ALL' || c.dataset.id === id) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
