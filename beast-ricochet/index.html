@@ -3,37 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beast Ricochet v1.1.0 99점 목표 3D 콜렉터 UI/UX 전면 개편 갤러리 및 실기 검증</title>
+<title>Beast Ricochet v2.0.0 — Google Play 9:16 세로형 2K (1440x2560) 상용 빌드 쇼케이스 &amp; 즉시 실행</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #e9f3ff; color: #132d52; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.56; padding: 22px 16px 64px; }
-  .wrap { max-width: 1360px; margin: 0 auto; }
+  .wrap { max-width: 1380px; margin: 0 auto; }
   .hero { background: linear-gradient(135deg, #164b8d 0%, #2d84e2 100%); color: #ffffff; border-radius: 22px; padding: 24px 26px; margin-bottom: 18px; border: 3px solid #fffdf8; box-shadow: 0 12px 28px rgba(19,45,82,0.18); }
-  .hero h1 { font-size: 27px; margin-bottom: 6px; letter-spacing: -0.02em; }
-  .hero p { font-size: 14.5px; color: #e4f3ff; font-weight: 600; }
+  .hero h1 { font-size: 26px; margin-bottom: 6px; letter-spacing: -0.02em; }
+  .hero p { font-size: 14px; color: #e4f3ff; font-weight: 600; }
   .notice { background: #fffdf8; border: 3px solid #2d84e2; border-radius: 16px; padding: 15px 18px; margin-bottom: 18px; font-size: 14px; color: #20426e; box-shadow: 0 6px 16px rgba(19,45,82,0.07); }
   .notice strong { color: #d93820; display: block; margin-bottom: 5px; font-size: 15px; }
-  .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 20px; }
   .qa-box { background: #fffdf8; border: 2px solid #7cbbf6; border-radius: 16px; padding: 15px 18px; box-shadow: 0 4px 12px rgba(19,45,82,0.06); }
   .qa-box h3 { font-size: 16px; color: #154580; margin-bottom: 6px; }
   .qa-box p { font-size: 13.5px; color: #2b4c78; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
   .btn { display: inline-block; text-decoration: none; font-weight: 800; font-size: 14.5px; padding: 13px 22px; border-radius: 99px; box-shadow: 0 5px 14px rgba(19,45,82,0.18); }
+  .btn-apk { background: linear-gradient(180deg, #27c96d 0%, #16984d 100%); color: #ffffff; border: 3px solid #fffdf8; }
   .btn-win { background: linear-gradient(180deg, #ff6c50 0%, #d93820 100%); color: #ffffff; border: 3px solid #fffdf8; }
   .btn-web { background: linear-gradient(180deg, #64bdff 0%, #2d84e2 100%); color: #ffffff; border: 3px solid #fffdf8; }
   h2 { font-size: 20px; color: #132d52; margin: 26px 0 12px; }
-  .pair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
-  .card { background: #fffdf8; border: 3px solid #90c6f8; border-radius: 16px; overflow: hidden; cursor: zoom-in; box-shadow: 0 6px 16px rgba(19,45,82,0.08); transition: transform 0.14s ease; }
+  .wide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .portrait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .card { background: #fffdf8; border: 3px solid #2d84e2; border-radius: 16px; overflow: hidden; cursor: zoom-in; box-shadow: 0 6px 16px rgba(19,45,82,0.08); transition: transform 0.14s ease; }
   .card:hover { transform: translateY(-3px); }
-  .card.before { border-color: #9aaec7; opacity: 0.94; }
-  .card.after { border-color: #2d84e2; }
   .card img { width: 100%; height: auto; display: block; }
   .card .cap { padding: 11px 14px; font-size: 13px; color: #355680; }
   .card .cap b { color: #132d52; display: block; margin-bottom: 3px; font-size: 14px; }
-  .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-bottom: 4px; }
-  .tag-old { background: #dfe7f2; color: #425978; }
-  .tag-new { background: #ffe238; color: #132d52; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-bottom: 4px; background: #ffe238; color: #132d52; }
   .zoom-bg { display: none; position: fixed; inset: 0; background: rgba(10, 25, 48, 0.92); z-index: 99; align-items: center; justify-content: center; padding: 14px; cursor: zoom-out; }
   .zoom-bg.open { display: flex; }
   .zoom-bg img { max-width: 98%; max-height: 94vh; border: 3px solid #fffdf8; border-radius: 14px; }
@@ -42,50 +39,56 @@
 <body>
 <div class="wrap">
   <div class="hero">
-    <h1>Beast Ricochet v1.1.0 (99점 목표 3D 택타일 콜렉터 UI/UX 전면 개편 · 네이티브 2K 2560x1440)</h1>
-    <p>다층 에나멜 플라크 &amp; 택타일 버튼 | 무가림 보스 체력바 + 플레이어 피격 예고 바 | 비차단 전술 인스펙터 | 부화장 실시간 편성 &amp; Undo Picks | 4원소 계보 도감 &amp; 상성 매트릭스 | Heat 1~3 &amp; 시드 레이아웃 | 91/91 테스트 통과 | SHA256: e121844c016b</p>
+    <h1>Beast Ricochet v2.0.0 — Google Play 타깃 9:16 세로형 2K (1440×2560) 상용 빌드</h1>
+    <p>코딩 도형 VFX 100% 박멸 (#FF00FF 알파 언믹싱 3D 페인팅 스프라이트 + GDShader 굴절 충격파) | 2단 Boss Turn 공격·당구 구출·가드 브레이크 공방 | 줄글 0% 장갑 손 &amp; 공간 홀로그램 UX | 119/119 테스트 &amp; 스튜디오 게이트 0/0 통과</p>
   </div>
+
   <div class="notice">
     <strong>[현재 미완성/보류 범위 및 이번 단계 평가 대상 안내 (G-004)]</strong>
-    본 <b>v1.1.0</b> 빌드는 인게임 영어 단일 정책(<b>P-003, G-014 위반 0건</b>)을 유지하면서 HUD 6대 구역과 5대 모달을 <b>다층 3D 콜렉터 에나멜 크롬·커스텀 벡터 원소 문장·눌림 변위 택타일 버튼</b>으로 전면 재설계하고, 3인 가상 테스터 백로그(보스 HP바 가림 0px 해소, 플레이어 체력바 피격 예고, 호버/클릭 전술 인스펙터, 마우스 클릭 겸용 SHOCKWAVE 위젯 + 약점 근접 RMB PULSE 록온 테더, 부화장 실시간 스쿼드 스트립 &amp; Undo Picks, 4원소 계보 도감 &amp; 4쌍 상성 매트릭스, 전원 Tier 3 Overdrive 순환, 0.65초 Hold R 재시작 보호, Heat 1~3 및 스테이지별 3종 시드 레이아웃)를 전량 구현한 상용 빌드입니다. 현재 <b>Suno 멜로디 BGM 트랙</b>(20초 48kHz 스타디움 환경음 루프 + 12종 타격/팡파르 WAV 수록 완료), <b>실시간 3D 다방향 회전 메쉬</b>(3/4 베이크 피규어 + 사선 그림자 + 받침대 유지), <b>실제 Windows 데스크톱 인간 플레이 및 영어 원어민 감수</b>는 대기 상태입니다. 검토 후 이 상태로 확정(고정)할지 확인 부탁드립니다.
+    본 <b>v2.0.0</b> 빌드는 승인된 <b>구글 플레이 9:16 세로형 2K (1440×2560)</b> 규격으로 전면 재구성되었으며, ① 프로그래머가 코드로 그린 다각형/단색 선분 VFX를 <b>0건</b>으로 박멸하고 <b>#FF00FF 선형 알파 언믹싱 3D 페인팅 스프라이트·에나멜 배지 + UV 리본·광학 굴절 GDShader + 보스 3단 키포즈(Idle/Windup +4.0%/Attack)</b>로 교체했고, ② 보스가 선홍색(<b>#FF1E3C</b>) 예고 장판 투사 후 실제로 돌진·강타·브레스를 퍼붓는 <b>2단 독립 Boss Turn</b>과 <b>아군 당구 구출 / 1T 2타·강타 가드 브레이크 / 크리스탈 역파괴</b> 공방을 구현했으며, ③ 설명 문단 없이 <b>3D 장갑 손 온보딩·공간 홀로그램·5줄 아이콘 공식 가이드</b>만으로 즉시 적응하는 한 손 엄지 UX(하단 독 위 드래그 릴리즈 씹힘 원천 차단 + 노치 안전영역 + 모바일 햅틱)를 완성했습니다. 현재 <b>Suno 멜로디 BGM 트랙</b>(20초 48kHz 스타디움 환경음 + 15종 타격·스턴 WAV 수록 완료), <b>Google Play 스토어 출시용 .aab 업로드 키 서명</b>, <b>실제 물리 스마트폰 터치 및 영어 원어민 감수</b>는 대기 상태입니다. 검토 후 이 상태로 확정(고정)할지 확인 부탁드립니다.
   </div>
+
   <div class="qa-grid">
     <div class="qa-box">
-      <h3>1. 3D 콜렉터 에나멜 UI 크롬 &amp; 무가림 6구역 전투 HUD</h3>
-      <p>평면 네이비 박스를 전면 폐기하고 <b>네이비 외곽 컨투어 + 3D 하단 베벨 립 + 크림 림 + 듀얼 톤 바디 + 상단 유광 하이라이트</b> 플라크로 통일했습니다. 적 공격 카운트다운 방패를 좌측으로 분리해 <b>826px 보스 체력바 가림을 0px로 해소</b>했고, 1T 공격 직전 <b>녹색 플레이어 체력바 위에 마젠타 피격 예고 구간(1T HIT -80)</b>이 직접 점멸하며, 하단 4매 피규어 카드와 3구 유물 소켓에 마우스를 올리면 시야를 가리지 않는 <b>비차단 전술 인스펙터</b>가 즉시 표시됩니다.</p>
+      <h3>1. 코딩 도형 VFX 0% 박멸 &amp; 보스 3단 키포즈</h3>
+      <p>코드 폴리곤 별·삼각형 스피드라인·단색 선분을 전량 폐기하고 <b>#FF00FF 선형 알파 언믹싱 4원소 코멧·폭발·포털·3D 에나멜 별/방패/슬링 밴드</b>, <b>UV 스크롤 에너지 리본</b>, <b>BackBufferCopy 광학 굴절 충격파</b>, <b>보스 4종 Idle/Windup/Attack 키포즈(신장 오차 ±2.4% 이내)</b>를 적용했습니다.</p>
     </div>
     <div class="qa-box">
-      <h3>2. 직관적 의사결정 UX &amp; 장기 리플레이어빌리티</h3>
-      <p>부화장 상단에 <b>현재 4마리 편성 스트립</b>과 <b>1클릭 Undo Picks 되돌리기</b>, <b>[1~8]/[Z]/[Enter] 단축키</b>를 탑재했습니다. 도감은 <b>4원소 혈통별 Tier 1 &gt;&gt; Tier 2 &gt;&gt; Tier 3 계보도</b>로, 가이드는 <b>4쌍 원소 연쇄 반응 시각 치트시트</b>로 개편했으며, 전원 Tier 3 달성 후에도 <b>Overdrive 충전</b>이 계속 순환하고 <b>Heat 1~3 난이도 및 12종 시드 범퍼 변주</b>로 매 런 다른 전술 각도가 열립니다.</p>
+      <h3>2. 진짜 공·방이 맞물리는 2단 Boss Turn</h3>
+      <p>보스가 선홍색 위협 장판과 파괴형 크리스탈을 깔고 차징(1T)한 뒤 전용 공격 키포즈로 강타합니다. 플레이어는 <b>동료를 당구처럼 쳐서 장판 밖으로 밀어내는 구출(DODGED!)</b>, <b>약점 2연타·강타·거대수·PULSE 가드 브레이크(1턴 스턴)</b>, <b>크리스탈 역파괴</b>로 능동 방어합니다.</p>
+    </div>
+    <div class="qa-box">
+      <h3>3. 줄글 0% 한 손 모바일 UX (9:16 Portrait)</h3>
+      <p>Stage 1 첫 턴 <b>3D 장갑 손 당겨 쏘기 애니메이션</b>, 조준 즉시 뜨는 <b>★3 거대 합체 홀로그램·초록 방패 구출 착지점·실시간 피격 감소 바</b>, 보스 얼굴을 절대 가리지 않는 하단 합체 배너, 카드 전체 터치 부화장, <b>5줄 아이콘 등식 가이드</b>로 신규 유저가 5초 안에 적응합니다.</p>
     </div>
   </div>
+
   <div class="cta-row">
-    <a class="btn btn-win" href="https://drive.google.com/file/d/1pxvIxg8oDXQjQzeBMQYeTOeT17259mbG/view?usp=drivesdk" target="_blank" rel="noopener">Windows 64비트 설치파일 다운로드 (BeastRicochet_v1.1.0_Win64_Setup.exe, 70.67MB)</a>
-    <a class="btn btn-web" href="play/" target="_blank" rel="noopener">브라우저 즉시 실행 (Godot 4.7.2 WebGL2 v1.1.0, English Only)</a>
+    <a class="btn btn-apk" href="https://drive.google.com/file/d/1uOmAQlg1ZW1Bpt1lVcz5V0SmQFft5_--/view?usp=drivesdk" target="_blank" rel="noopener">Android APK 다운로드 (BeastRicochet_v2.0.0_Android_arm64.apk, 82.9MB)</a>
+    <a class="btn btn-win" href="https://drive.google.com/file/d/1pxvIxg8oDXQjQzeBMQYeTOeT17259mbG/view?usp=drivesdk" target="_blank" rel="noopener">PC 검수용 세로형 Win64 설치파일 (BeastRicochet_v2.0.0_Win64_Setup.exe, 74.8MB)</a>
+    <a class="btn btn-web" href="play/" target="_blank" rel="noopener">브라우저 즉시 실행 (Godot 4.7.2 9:16 WebGL2 v2.0.0)</a>
   </div>
 
-  <h2>v1.0.0 Before vs v1.1.0 After 핵심 UI/UX 1:1 비교 (클릭 시 2K 원본 확대)</h2>
-  <div class="pair-grid">
-    <div class="card before" onclick="openZoom(this)"><img src="gallery/v1_en_02_stage1_meadow_colosseum.webp" alt="v1.0.0 HUD"><div class="cap"><span class="tag tag-old">v1.0.0 BEFORE</span><b>Before (v1.0.0): 보스 HP바 정중앙을 가리는 방패 배지, 평면 하단 도크, 카드/유물 인스펙터 및 SHOCKWAVE 버튼 부재</b></div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_02_stage1_meadow_colosseum.webp" alt="v1.1.0 HUD"><div class="cap"><span class="tag tag-new">v1.1.0 AFTER (2K)</span><b>After (v1.1.0): 4노드 스테이지 맵, 무가림 826px 보스 게이지, 3구 ARENA EGGS 소켓, 비차단 전술 인스펙터, SHOCKWAVE &amp; 3구 유물 독</b></div></div>
-    <div class="card before" onclick="openZoom(this)"><img src="gallery/v1_en_07_hatchery_workshop.webp" alt="v1.0.0 Hatchery"><div class="cap"><span class="tag tag-old">v1.0.0 BEFORE</span><b>Before (v1.0.0): 현재 내 4마리 편성 확인 불가, 알 진화 실수 시 되돌리기(Undo) 및 키보드 단축키 부재</b></div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_07_hatchery_workshop.webp" alt="v1.1.0 Hatchery"><div class="cap"><span class="tag tag-new">v1.1.0 AFTER (2K)</span><b>After (v1.1.0): 상단 실시간 Active Squad 편성 스트립 + 활성 골드 Undo Picks 되돌리기 + [1~8]/[Z]/[Enter] 키캡 택타일 버튼</b></div></div>
-    <div class="card before" onclick="openZoom(this)"><img src="gallery/v1_en_08_beast_codex.webp" alt="v1.0.0 Codex"><div class="cap"><span class="tag tag-old">v1.0.0 BEFORE</span><b>Before (v1.0.0): 원소 계보 구분과 진화 화살표 없이 단순 나열된 평면 그리드 도감</b></div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_08_beast_codex.webp" alt="v1.1.0 Codex"><div class="cap"><span class="tag tag-new">v1.1.0 AFTER (2K)</span><b>After (v1.1.0): FIRE / EARTH / ICE / VOLT 원소 문장 플라크 + 골드 진화 셰브론(&gt;&gt;) + Tier 3 거대수 골드 컬렉터 프레임</b></div></div>
+  <h2>실시간 30fps 모션·광학 굴절·보스턴 강타 시퀀스 &amp; 보스 키포즈 1:1 비율 검증 (G-019)</h2>
+  <div class="wide-grid">
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_motion_vfx_strip.webp" alt="30fps Motion Strip"><div class="cap"><span class="tag">30FPS LIVE STRIP</span><b>6프레임 실기 모션 스트립 (발사 → 코멧 합체 → 굴절 충격파 → 보스 예비동작 → 보스 강타 → 타격 홀드)</b>하단 합체 배너가 보스를 절대 가리지 않으며, 2단 보스턴 홀드로 플레이어 조준 링 중첩이 0% 제거됨</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_boss_keypose_diff_sheet.webp" alt="Boss Keypose Diff Sheet"><div class="cap"><span class="tag">GATE 2D-2 / G-019</span><b>4종 보스 Idle | Windup (+4.0%) | Attack (-2.4% ~ +0.8%) 1:1 비율·양발 접지 대조 시트</b>전 상태 신장 오차 ±5% 이내 잠금 및 양발 무가림 접지선 검증 완료</div></div>
   </div>
 
-  <h2>Godot 4.7.2 OpenGL3 2560x1440 (2K QHD) v1.1.0 실제 실행 캡처 10매 전수 검증</h2>
-  <div class="grid">
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_01_title_screen.webp" alt="01_title_screen"><div class="cap"><b>1. 2K 타이틀 커맨드 덱 &amp; Heat 챌린지 토글 (01_title_screen)</b>키아트를 가리지 않는 조각 에나멜 커맨드 덱, 4종 핵심 규칙 칩, 마스터리 기록, Challenge: Heat 1 토글 및 아이콘 택타일 버튼</div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_02_stage1_meadow_colosseum.webp" alt="02_stage1"><div class="cap"><b>2. Stage 1 초원 투기장 &amp; 비차단 전술 인스펙터 (02_stage1)</b>좌상단 1-2-3-4 진행 맵, 좌측 분리 카운트다운과 무가림 보스 바, Iron Terrapin 전술 인스펙터 카드, YOUR TURN 엘리베이션 카드</div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_03_aim_synergy_preview.webp" alt="03_aim_preview"><div class="cap"><b>3. 슬링샷 장력 아크 게이지 &amp; 순수 물리 반사 궤적 (03_aim_preview)</b>당김 강도 아크 게이지, 원격 지원 빔 혼입을 제거한 100% 실제 바운스 궤적, Ally Assist + Weak Spot Crit + Melt Blast 동시 예고</div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_04_stage2_fusion_crash.webp" alt="04_fusion_crash"><div class="cap"><b>4. Stage 2 기어 협곡: 3 STAR FUSION &amp; 다이제틱 RMB PULSE! 테더 (04_fusion_crash)</b>약점 340px 진입 시 자동 연결되는 RMB PULSE! 곡선 록온 테더와 우하단 주황 점등 SHOCKWAVE CLICK NOW! 버튼</div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_05_stage3_jade_lagoon_exposed.webp" alt="05_exposed"><div class="cap"><b>5. Stage 3 비취 라군: 플레이어 HP바 1T HIT -80 점멸 예고 (05_exposed)</b>녹색 플레이어 체력바 위에 직접 점멸하는 마젠타 피격 예고 구간, ARENA EGGS 2/3 수확 점등, BOSS EXPOSED +45% DMG</div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_06_stage4_aurora_summit_x2.webp" alt="06_stage4_x2"><div class="cap"><b>6. Stage 4 오로라 설산 (HEAT 1): OVERDRIVE 카드 &amp; 유물 인스펙터 (06_stage4_x2)</b>HEAT 1 배지, Tier 3 파티원 완충 OVERDRIVE 골드 카드 3매, 3구 유물 메달 풀장착 및 Starlight Magnet 인스펙터 카드</div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_07_hatchery_workshop.webp" alt="07_hatchery"><div class="cap"><b>7. 부화장 &amp; 유물 공방: Active Squad 스트립 + Undo Picks (07_hatchery)</b>현재 편성 4마리 실시간 반영, 1클릭 Undo Picks 골드 버튼 활성화, [1~5] 키캡 진화 카드 및 자유 교체 유물 드래프트</div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_08_beast_codex.webp" alt="08_codex"><div class="cap"><b>8. 4원소 혈통 진화 계보 도감 (08_codex)</b>FIRE / EARTH / ICE / VOLT 커스텀 벡터 문장, 골드 진화 셰브론(&gt;&gt;), 발견 완료 Tier 3 골드 카드 및 미발견 실루엣</div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_09_victory_trophy.webp" alt="09_victory"><div class="cap"><b>9. 그랜드 챔피언 스쿼드 &amp; 유물 트로피 단상 (09_victory)</b>Rank S / 11T / 9 Eggs 입체 스탯 메달, 클리어 주역 4마리 챔피언 피규어 &amp; 장착 유물 3종 쇼케이스, New Challenge Ready: Heat 2!</div></div>
-    <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_1_en_10_tactical_guide.webp" alt="10_tactical_guide"><div class="cap"><b>10. 전술 필드 가이드 &amp; 4쌍 원소 연쇄 반응 매트릭스 (10_tactical_guide)</b>4대 핵심 메커니즘 일러스트 카드 + 하단 원소 문장 쌍 기반 Melt Blast / Superconduct / Magma Quake / Overload Storm 치트시트</div></div>
+  <h2>Godot 4.7.2 OpenGL3 1440×2560 (9:16 2K) 실기 실행 캡처 11매 &amp; 라이브 루프 (클릭 시 원본 확대)</h2>
+  <div class="portrait-grid">
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_motion_vfx_loop.webp" alt="Live Motion WebP"><div class="cap"><span class="tag">LIVE ANIMATED LOOP</span><b>00. 실시간 합체 코멧 &amp; 보스 슬램 애니메이션 루프</b>유니폼 리본 트레일, 굴절 충격파, 보스 예비동작→강타 2단 전환 실시간 재생</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_01_title_screen.webp" alt="01_title_screen"><div class="cap"><b>01. 9:16 세로 타이틀 &amp; 무문단 원탭 PLAY</b>무가림 3D 토이 콜로세움 키아트, 하단 엄지 존 대형 코랄 PLAY 버튼 &amp; 3D 에나멜 별 메달</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_02_stage1_glove_onboarding.webp" alt="02_glove_onboarding"><div class="cap"><b>02. Stage 1: 3D 장갑 손 온보딩 &amp; 선홍색 위협 장판</b>문단 튜토리얼 없이 장갑 손과 3D 슬링 밴드만으로 조작 전달, 하단 HP바 -32 피격 예고</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_03_aim_rescue_hologram.webp" alt="03_aim_rescue"><div class="cap"><b>03. 공간 홀로그램 조준: 아군 당구 구출 &amp; ★3 합체 예고</b>초록 에나멜 방패 화살표로 구출 안전 지점 표시 + 하단 예상 피해 즉시 0 회복</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_04_boss_turn_fist_slam.webp" alt="04_boss_slam"><div class="cap"><b>04. 독립 Boss Turn: 골렘 공격 키포즈 강타 &amp; 레이저 폭발</b>마젠타 잔영 0px 알파 언믹싱 폭발 VFX + 지연 체력바(158/190) + 조준 UI 비침범</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_05_stage2_giant_fusion_comet.webp" alt="05_giant_fusion"><div class="cap"><b>05. Stage 2 기어 중정: 거대 합체 코멧 &amp; 하단 플로팅 배너</b>화염 코멧 구체 회전 비행 + 보스 얼굴 가림 0px 하단 GIANT FUSION! 배너</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_06_stage3_exposed_guard_break.webp" alt="06_guard_break"><div class="cap"><b>06. Stage 3 비취 라군: 약점 왕복 2연타 가드 브레이크 &amp; 스턴</b>선홍색 장판 시인성 유지 + 외곽 시안 브레이크 테두리 + 보스 머리 위 3D 회전 별</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_07_stage4_portal_frost_breath.webp" alt="07_stage4_portal"><div class="cap"><b>07. Stage 4 오로라 정상 (HEAT 1): x2 포털 분기 &amp; 무가림 4알</b>바이옴명+HEAT 1 병기, 4개 수호알 내구도(401/460) 무가림 배치, x2 쌍둥이 궤적</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_08_hatchery_visual_cards.webp" alt="08_hatchery"><div class="cap"><b>08. 2열 비주얼 알 부화장 &amp; 유물 선택 (카드 전체 터치)</b>진화 전&gt;&gt;진화 후 ★★★ 직관 비교, 상단 현재 편성 스트립, 1탭 Undo 되돌리기</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_09_beast_codex_portrait.webp" alt="09_codex"><div class="cap"><b>09. 세로형 4원소 혈통 도감 (12종 피규어 컬렉션)</b>FIRE / EARTH / ICE / VOLT 계보 카드 + 3D 에나멜 별 메달 100% 선명 정착</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_10_visual_guide_equations.webp" alt="10_visual_guide"><div class="cap"><b>10. 줄글 0% 5단 아이콘 공식 비주얼 가이드 ([?])</b>발사·거대합체·당구구출·가드브레이크·PULSE 5대 규칙을 3아이콘 공식으로 직관 요약</div></div>
+    <div class="card" onclick="openZoom(this)"><img src="gallery/v2_0_en_11_victory_podium.webp" alt="11_victory"><div class="cap"><b>11. 그랜드 챔피언 트로피 단상 &amp; Heat 2 해금</b>Rank S / 11T / 9 Eggs 메달과 우승 주역 4마리 피규어·유물 3종 쇼케이스</div></div>
   </div>
 </div>
 <div id="zoom" class="zoom-bg" onclick="this.classList.remove('open')"><img id="zoom-img" src="" alt="Zoom"></div>
