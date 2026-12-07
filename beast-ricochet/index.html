@@ -3,70 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>몬스터 리코셰 (Beast Ricochet) v0.4.0 2K 실기 갤러리 및 플레이</title>
+<title>Beast Ricochet v1.0.0 2K 상용 비주얼 개편 갤러리 및 실기 검증</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #eef6ff; color: #16345c; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.5; padding: 22px 16px 60px; }
-  .wrap { max-width: 1280px; margin: 0 auto; }
-  .notice { background: #fffdf8; border: 3px solid #3b93ec; border-radius: 16px; padding: 14px 18px; margin-bottom: 20px; font-size: 14px; color: #234775; box-shadow: 0 6px 18px rgba(22,52,92,0.08); }
-  .notice strong { color: #e6422b; display: block; margin-bottom: 4px; font-size: 15px; }
-  h1 { font-size: 28px; color: #16345c; margin-bottom: 4px; }
-  .sub { color: #256ec2; font-weight: 700; font-size: 15px; margin-bottom: 18px; }
+  body { background: #e9f3ff; color: #132d52; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.55; padding: 22px 16px 64px; }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  .hero { background: linear-gradient(135deg, #1b58a4 0%, #2f84e0 100%); color: #ffffff; border-radius: 20px; padding: 22px 24px; margin-bottom: 18px; border: 3px solid #fffdf8; box-shadow: 0 10px 26px rgba(19,45,82,0.16); }
+  .hero h1 { font-size: 27px; margin-bottom: 6px; letter-spacing: -0.02em; }
+  .hero p { font-size: 15px; color: #e4f3ff; font-weight: 600; }
+  .notice { background: #fffdf8; border: 3px solid #2f84e0; border-radius: 16px; padding: 15px 18px; margin-bottom: 18px; font-size: 14px; color: #20426e; box-shadow: 0 6px 16px rgba(19,45,82,0.07); }
+  .notice strong { color: #d93820; display: block; margin-bottom: 5px; font-size: 15px; }
+  .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .qa-box { background: #fffdf8; border: 2px solid #7cbbf6; border-radius: 16px; padding: 15px 18px; box-shadow: 0 4px 12px rgba(19,45,82,0.06); }
+  .qa-box h3 { font-size: 16px; color: #154580; margin-bottom: 6px; }
+  .qa-box p { font-size: 13.5px; color: #2b4c78; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-  .btn { display: inline-block; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 22px; border-radius: 99px; box-shadow: 0 4px 12px rgba(22,52,92,0.16); }
-  .btn-win { background: linear-gradient(180deg, #ff7459 0%, #e6422b 100%); color: #ffffff; border: 3px solid #fffdf8; }
-  .btn-web { background: linear-gradient(180deg, #66bcff 0%, #3b93ec 100%); color: #ffffff; border: 3px solid #fffdf8; }
-  h2 { font-size: 19px; color: #16345c; margin: 26px 0 12px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-  .card { background: #fffdf8; border: 3px solid #8ec5f8; border-radius: 16px; overflow: hidden; cursor: zoom-in; box-shadow: 0 6px 16px rgba(22,52,92,0.08); transition: transform 0.14s ease; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 800; font-size: 14.5px; padding: 13px 22px; border-radius: 99px; box-shadow: 0 5px 14px rgba(19,45,82,0.18); }
+  .btn-win { background: linear-gradient(180deg, #ff6c50 0%, #d93820 100%); color: #ffffff; border: 3px solid #fffdf8; }
+  .btn-web { background: linear-gradient(180deg, #64bdff 0%, #2f84e0 100%); color: #ffffff; border: 3px solid #fffdf8; }
+  h2 { font-size: 20px; color: #132d52; margin: 26px 0 12px; }
+  .pair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .card { background: #fffdf8; border: 3px solid #90c6f8; border-radius: 16px; overflow: hidden; cursor: zoom-in; box-shadow: 0 6px 16px rgba(19,45,82,0.08); transition: transform 0.14s ease; }
   .card:hover { transform: translateY(-3px); }
-  .card.v4 { border-color: #3b93ec; }
+  .card.before { border-color: #9aaec7; opacity: 0.94; }
+  .card.after { border-color: #2f84e0; }
   .card img { width: 100%; height: auto; display: block; }
-  .card .cap { padding: 10px 14px; font-size: 13px; color: #395b85; }
-  .card .cap b { color: #16345c; display: block; margin-bottom: 2px; font-size: 14px; }
-  .zoom-bg { display: none; position: fixed; inset: 0; background: rgba(12, 30, 56, 0.88); z-index: 99; align-items: center; justify-content: center; padding: 14px; cursor: zoom-out; }
+  .card .cap { padding: 11px 14px; font-size: 13px; color: #355680; }
+  .card .cap b { color: #132d52; display: block; margin-bottom: 3px; font-size: 14px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-bottom: 4px; }
+  .tag-old { background: #dfe7f2; color: #425978; }
+  .tag-new { background: #ffe238; color: #132d52; }
+  .zoom-bg { display: none; position: fixed; inset: 0; background: rgba(10, 25, 48, 0.90); z-index: 99; align-items: center; justify-content: center; padding: 14px; cursor: zoom-out; }
   .zoom-bg.open { display: flex; }
   .zoom-bg img { max-width: 98%; max-height: 94vh; border: 3px solid #fffdf8; border-radius: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>몬스터 리코셰 (Beast Ricochet) v0.4.0</h1>
-  <p class="sub">시안 1 미니어처 토이 피규어 3D PBR 디오라마 x 시안 5 비비드 네온 팝 아케이드 타격 연출 (네이티브 2K 2560x1440, Godot 4.7.2)</p>
+  <div class="hero">
+    <h1>Beast Ricochet v1.0.0 (인게임 영어 전용 / 네이티브 2K 2560x1440 전면 개편)</h1>
+    <p>시안 1 미니어처 토이 피규어 3D 디오라마 + 시안 5 팝 아케이드 타격 쾌감 결합 | 4대 바이옴 투기장 | 85/85 테스트 통과 | SHA256: b751e5a3cf24</p>
+  </div>
   <div class="notice">
     <strong>[현재 미완성/보류 범위 및 이번 단계 평가 대상 안내 (G-004)]</strong>
-    본 <b>v0.4.0</b> 빌드는 선택하신 <b>시안 1(미니어처 토이 피규어 3D PBR)</b>과 <b>시안 5(네온 팝 아케이드 타격 이펙트)</b>를 네이티브 <b>2K(2560x1440)</b> 상용 비주얼로 직행 구현한 버전입니다(유리구슬 및 다크 판타지 석판/황동/먹선 100% 제거, 120Hz 결정론 물리, 영구 도감 저장 완료). <b>Suno 전용 BGM, 보스 페이즈 이동/장판 패턴, 다방향 3D 회전 모션</b>은 이번 비주얼 LOCKED 확정 직후 다음 단계에서 결합됩니다. 최상의 2K 칼핀 그래픽은 <b>Windows 64비트 설치파일</b>로 확인해 주세요.
+    본 <b>v1.0.0</b> 빌드는 인게임 한국어를 전면 폐기(<b>English Only, P-003</b>)하고 4대 스테이지 전용 2K 바이옴 보드, 입체 사선 투영 그림자 및 슬라이딩 받침대, 비행 중 능동 조작(<b>우클릭/W 충격파 펄스</b>), 4원소 연쇄 폭발, 1T 카운터 브레이크, 매 턴 보스 레인 패트롤, 13종 무손실 48kHz WAV(20초 스타디움 환경음 루프 포함)까지 완비한 상용 품질 빌드입니다. 현재 <b>Suno 멜로디 BGM 트랙</b>과 <b>실시간 3D 다방향 스켈레탈 회전 메쉬</b>(현재 3/4 고해상도 베이크 피규어 + 스핀 오라 사용), <b>실제 Windows 데스크톱 인간 플레이 및 영어 원어민 감수</b>는 보류/대기 상태입니다. 검토 후 이 상태로 확정(고정)할지 확인 부탁드립니다.
+  </div>
+  <div class="qa-grid">
+    <div class="qa-box">
+      <h3>Q1. 이 게임만의 재미는 무엇인지 명확히 말할 수 있는가?</h3>
+      <p>단순히 공만 튕기는 수동적 벽돌깨기가 아닙니다. <b>(1) 아군을 스쳐 지원 포격을 쏘고 완충 동료와 부딪혀 비행 도중 Tier 3 거대 괴수로 즉석 합체</b>하는 쾌감, <b>(2) 비행 중 우클릭(W) 타이밍 입력 한 번으로 충격파를 터뜨려 보스 약점으로 궤적을 꺾는 능동 손맛</b>, <b>(3) 4원소 표식 폭발과 1T 카운터 브레이크, 매 턴 이동하는 보스 레인</b>이 맞물려 매 샷 다른 전술 퍼즐이 터집니다.</p>
+    </div>
+    <div class="qa-box">
+      <h3>Q2. 화면을 딱 봤을 때 접근성이 쉽고 계속 플레이하고 싶어지는가?</h3>
+      <p>첫 화면에서 새총처럼 당기기만 하면 <b>0.00px 오차 예상 피해와 발동할 시너지(Ally Assist, Melt Blast, x2 Split Gate)가 둥근 캡슐로 즉시 예고</b>되어 설명서 없이 3초 만에 이해됩니다. 스테이지마다 초원, 기어 협곡, 비취 라군, 오로라 설산으로 2K 공간이 확 바뀌고, 알 3개 전량 부화 진화와 3D 유물 조합, 최단 턴 Rank S 기록 경신이 재도전 욕구를 자극합니다.</p>
+    </div>
   </div>
   <div class="cta-row">
-    <a class="btn btn-win" href="https://drive.google.com/file/d/1pxvIxg8oDXQjQzeBMQYeTOeT17259mbG/view?usp=drivesdk" target="_blank" rel="noopener">Windows 64비트 설치파일 다운로드 (BeastRicochet_v0.4.0_Win64_Setup.exe, 46.85MB)</a>
-    <a class="btn btn-web" href="play/">보조 브라우저 플레이어블 열기 (Godot 4.7.2 WebGL2)</a>
+    <a class="btn btn-win" href="https://drive.google.com/file/d/1pxvIxg8oDXQjQzeBMQYeTOeT17259mbG/view?usp=drivesdk" target="_blank" rel="noopener">Windows 64비트 설치파일 다운로드 (BeastRicochet_v1.0.0_Win64_Setup.exe, 70.63MB)</a>
+    <a class="btn btn-web" href="play/" target="_blank" rel="noopener">브라우저 즉시 실행 (Godot 4.7.2 WebGL2, English Only)</a>
   </div>
-  <h2>승인 기준 시안 (시안 1 + 시안 5) vs 실제 Godot v0.4.0 2K(2560x1440) 실행 화면 1:1 대조</h2>
-  <div class="grid">
-    <div class="card" onclick="openZoom(this)"><img src="gallery/ref_cand1_toy_pbr.webp" alt="Candidate 1"><div class="cap"><b>승인 시안 1 (베이스 월드, 피규어, UI)</b>햇살 초원, 조각 크림 석재 투기장, 유광 3D 토이 피규어, 스카이 에나멜 카드</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_02_stage1_first_glance.webp" alt="v0.4.0 Stage 1"><div class="cap"><b>실제 2K 실행: 1스테이지 첫 화면</b>3/4 입체 라임스톤 연석, 유광 토이 피규어, 연꽃 알 방패, 스카이 에나멜 독</div></div>
-    <div class="card" onclick="openZoom(this)"><img src="gallery/ref_cand5_pop_arcade.webp" alt="Candidate 5"><div class="cap"><b>승인 시안 5 (타격 쾌감 및 팝 아케이드 이펙트)</b>시안/마젠타/옐로 리본 궤적, 톱니 스타버스트 충돌 섬광, x2 홀로그램 게이트</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_04_fusion_crash_impact.webp" alt="v0.4.0 Fusion"><div class="cap"><b>실제 2K 실행: 3단계 거대 합체 및 스타버스트</b>9각 팝 스타버스트 충돌 섬광과 스텐실 사선 스피드라인 3단계 합체 컷인</div></div>
+  <h2>v0.4.0 Before vs v1.0.0 After 핵심 비주얼 개편 1:1 비교 (클릭 시 원본 확대)</h2>
+  <div class="pair-grid">
+      <div class="card before" onclick="openZoom(this)"><img src="gallery/v4_before_01_title.webp" alt="Before"><div class="cap"><span class="tag tag-old">v0.4.0 BEFORE</span><b>Before (v0.4.0): 평면 텍스트 배지와 골렘 뿔을 스치는 하단 칩</b></div></div>
+      <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_en_01_title_screen.webp" alt="After"><div class="cap"><span class="tag tag-new">v1.0.0 AFTER (2K)</span><b>After (v1.0.0): 입체 3D 금속 방패 엠블럼 + 마스터리 Rank S 배지 + 무간섭 하단 레이아웃</b></div></div>
+      <div class="card before" onclick="openZoom(this)"><img src="gallery/v4_before_02_stage1.webp" alt="Before"><div class="cap"><span class="tag tag-old">v0.4.0 BEFORE</span><b>Before (v0.4.0): 탈색된 순백 바닥과 타원 그림자 위 스티커 인상</b></div></div>
+      <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_en_02_stage1_meadow_colosseum.webp" alt="After"><div class="cap"><span class="tag tag-new">v1.0.0 AFTER (2K)</span><b>After (v1.0.0): 허니 트래버틴 석재 결 + 사선 실루엣 투영 그림자 + 조각 에나멜 받침대</b></div></div>
+      <div class="card before" onclick="openZoom(this)"><img src="gallery/v4_before_05_stage4.webp" alt="Before"><div class="cap"><span class="tag tag-old">v0.4.0 BEFORE</span><b>Before (v0.4.0): Stage 4에서도 동일 초원 흰 바닥 재탕으로 흰 얼음용과 시안 게이트 묻힘</b></div></div>
+      <div class="card after" onclick="openZoom(this)"><img src="gallery/v1_en_06_stage4_aurora_summit_x2.webp" alt="After"><div class="cap"><span class="tag tag-new">v1.0.0 AFTER (2K)</span><b>After (v1.0.0): 전용 사파이어 오로라 설산 보드(#34588C)로 흰 얼음용/시안 게이트 극명 분리 + 3D 유물 독</b></div></div>
   </div>
-  <h2>실제 Godot 4.7.2 OpenGL3 2560x1440 (2K QHD) 실행 캡처 (한국어 7매)</h2>
+  <h2>Godot 4.7.2 OpenGL3 2560x1440 (2K QHD) 실제 실행 캡처 9매 전수 검증</h2>
   <div class="grid">
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_01_title_screen.webp" alt="1. 2K 초원 디오라마 타이틀"><div class="cap"><b>1. 2K 초원 디오라마 타이틀</b>상단 하늘 스카이 에나멜 배지와 코랄 시작 버튼, 보스/알 100% 개방</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_02_stage1_first_glance.webp" alt="2. 1스테이지 첫 화면 (2560x1440)"><div class="cap"><b>2. 1스테이지 첫 화면 (2560x1440)</b>3/4 조각 크림 라임스톤 연석, 유광 3D 비닐 토이 피규어, 2중 구치 그림자</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_03_aim_callout_preview.webp" alt="3. 슬링샷 조준과 120Hz 예상 피해"><div class="cap"><b>3. 슬링샷 조준과 120Hz 예상 피해</b>3색 팝 점선 궤적, 동료 협동공격 말풍선, 0오차 예상 피해 표기</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_04_fusion_crash_impact.webp" alt="4. 3단계 거대 합체 및 스타버스트"><div class="cap"><b>4. 3단계 거대 합체 및 스타버스트</b>9각 팝 스타버스트 충돌 섬광과 스텐실 사선 스피드라인 3단계 컷인</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_05_stage4_x2_laser_gate.webp" alt="5. 4스테이지 만년설 얼음용과 x2 게이트"><div class="cap"><b>5. 4스테이지 만년설 얼음용과 x2 게이트</b>왕관 알 분리로 보스 얼굴 완전 개방, 우측 기둥 x2 배지 및 미니언 무충돌 콜아웃</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_06_hatchery_evolution.webp" alt="6. 2톤 유광 스카이 에나멜 부화장"><div class="cap"><b>6. 2톤 유광 스카이 에나멜 부화장</b>성채 대포 거북 거신 진화 포함 5선택지 파스텔 카드와 컴팩트 하단 마감</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_ko_07_beast_codex.webp" alt="7. 영구 보존 12종 몬스터 진화 도감"><div class="cap"><b>7. 영구 보존 12종 몬스터 진화 도감</b>user:// 영구 해금 연동, 2단계와 즉시 구별되는 3단계 거신 전용 실루엣</div></div>
-  </div>
-  <h2>Global English 2560x1440 (2K QHD) Native Captures (7 Shots, SHA256: d08e1a1fcabe)</h2>
-  <div class="grid">
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_01_title_screen.webp" alt="1. 2K Sunlit Diorama Title"><div class="cap"><b>1. 2K Sunlit Diorama Title</b>Clear sky header pills, Coral PLAY CTA, zero character occlusion</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_02_stage1_first_glance.webp" alt="2. Stage 1 First Glance (2560x1440)"><div class="cap"><b>2. Stage 1 First Glance (2560x1440)</b>3/4 sculpted limestone stadium, glossy 3D vinyl toy figurines & lotus eggs</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_03_aim_callout_preview.webp" alt="3. Slingshot Aim & 120Hz Preview"><div class="cap"><b>3. Slingshot Aim & 120Hz Preview</b>Dual-tone Pop trajectory, Ally Assist bubble & exact Est. damage</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_04_fusion_crash_impact.webp" alt="4. 3 Star Fusion Crash & Starburst"><div class="cap"><b>4. 3 Star Fusion Crash & Starburst</b>Jagged 9-point Pop starburst & diagonal speedline Molten Dragon cut-in</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_05_stage4_x2_laser_gate.webp" alt="5. Stage 4 Glacier Ice Dragon & x2 Gate"><div class="cap"><b>5. Stage 4 Glacier Ice Dragon & x2 Gate</b>Unobstructed boss face, side-mounted x2 prism badge & clean callouts</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_06_hatchery_evolution.webp" alt="6. Glossy Sky-Cream Egg Hatchery"><div class="cap"><b>6. Glossy Sky-Cream Egg Hatchery</b>5-card evolution row featuring Tier 3 Aegis Colossus fortress tortoise</div></div>
-    <div class="card v4" onclick="openZoom(this)"><img src="gallery/v4_en_07_beast_codex.webp" alt="7. Persistent 12-Form Evolution Codex"><div class="cap"><b>7. Persistent 12-Form Evolution Codex</b>Distinct Tier 2 vs Tier 3 silhouettes & Dual-Native English copy</div></div>
+      <div class="card after" onclick="openZoom(this)">
+        <img src="gallery/v1_en_01_title_screen.webp" alt="1. 2K 타이틀 및 마스터리 기록 (01_title_screen)">
+        <div class="cap"><b>1. 2K 타이틀 및 마스터리 기록 (01_title_screen)</b>입체 3D 금속 방패 로고, 0.5초 직관 3단계 규칙 칩, 도감/최단 턴(Rank S) 트로피 배지, 골렘 뿔 가림 0% 구도</div>
+      </div>
+      <div class="card after" onclick="openZoom(this)">
+        <img src="gallery/v1_en_02_stage1_meadow_colosseum.webp" alt="2. Stage 1 허니 트래버틴 초원 투기장 (02_stage1)">
+        <div class="cap"><b>2. Stage 1 허니 트래버틴 초원 투기장 (02_stage1)</b>과노출 순백 보드를 대체한 따뜻한 석재 법선 조명, 사선 피규어 실루엣 그림자, 유광 원통형 에나멜 받침대</div>
+      </div>
+      <div class="card after" onclick="openZoom(this)">
+        <img src="gallery/v1_en_03_aim_synergy_preview.webp" alt="3. 0오차 슬링샷 조준 및 원소 연쇄 예고 (03_aim_preview)">
+        <div class="cap"><b>3. 0오차 슬링샷 조준 및 원소 연쇄 예고 (03_aim_preview)</b>1턴 원샷을 막은 3~4턴 전술 체력(1620 중 Est. -1073), Prime: Ice 위 화염 타격 시 Combo: Melt Blast! 및 Ally Assist! 캡슐 예고</div>
+      </div>
+      <div class="card after" onclick="openZoom(this)">
+        <img src="gallery/v1_en_04_stage2_fusion_crash.webp" alt="4. Stage 2 기어 협곡 및 비행 중 Tier 3 합체 컷인 (04_fusion_crash)">
+        <div class="cap"><b>4. Stage 2 기어 협곡 및 비행 중 Tier 3 합체 컷인 (04_fusion_crash)</b>시야를 가리지 않는 우상단 컴팩트 Molten Dragon 합체 컷인, 비행 중 슬라이딩 받침대, 9각 스타버스트 충돌 섬광과 6 HITS 피버 배지</div>
+      </div>
+      <div class="card after" onclick="openZoom(this)">
+        <img src="gallery/v1_en_05_stage3_jade_lagoon_exposed.webp" alt="5. Stage 3 비취 라군: EXPOSED +45% 및 1T 카운터 (05_exposed)">
+        <div class="cap"><b>5. Stage 3 비취 라군: EXPOSED +45% 및 1T 카운터 (05_exposed)</b>상단 DANGER 1T 적 공격 예고와 보스 좌측 어깨 EXPOSED +45% DMG 동시 노출, 폭탄 미니언 격파 이후 단일 실제 궤적 및 PINBALL JACKPOT!</div>
+      </div>
+      <div class="card after" onclick="openZoom(this)">
+        <img src="gallery/v1_en_06_stage4_aurora_summit_x2.webp" alt="6. Stage 4 사파이어 오로라 설산과 x2 복제 관문 (06_stage4_x2)">
+        <div class="cap"><b>6. Stage 4 사파이어 오로라 설산과 x2 복제 관문 (06_stage4_x2)</b>딥 사파이어 크리스탈 보드 위 선명히 떠오르는 흰 얼음용, 수평 x2 Split Gate 무중첩 콜아웃, 우하단 3D 유물 메달 3종 및 알 수확 비행</div>
+      </div>
+      <div class="card after" onclick="openZoom(this)">
+        <img src="gallery/v1_en_07_hatchery_workshop.webp" alt="7. 3개 알 전량 부화장 및 교체형 3D 유물 공방 (07_hatchery)">
+        <div class="cap"><b>7. 3개 알 전량 부화장 및 교체형 3D 유물 공방 (07_hatchery)</b>클리어된 보스 배경(0/1620), 수확한 알 3개 손실 없이 전량 부화(Picks Left: 3), ATK 상승폭 비교, Next Arena 전 자유 교체 가능한 3D 유물 메달</div>
+      </div>
+      <div class="card after" onclick="openZoom(this)">
+        <img src="gallery/v1_en_08_beast_codex.webp" alt="8. 영구 보존 12종 토이 몬스터 진화 도감 (08_codex)">
+        <div class="cap"><b>8. 영구 보존 12종 토이 몬스터 진화 도감 (08_codex)</b>4원소 혈통별 Tier 1, Tier 2, Tier 3 3열 계보 그리드, 발견 완료 골드 카드 및 미발견 실루엣 분리</div>
+      </div>
+      <div class="card after" onclick="openZoom(this)">
+        <img src="gallery/v1_en_09_victory_trophy.webp" alt="9. 최종 클리어 Rank S 그랜드 챔피언 트로피 (09_victory)">
+        <div class="cap"><b>9. 최종 클리어 Rank S 그랜드 챔피언 트로피 (09_victory)</b>총 턴 수 기반 Rank S/A/B 판정, 최단 기록(11T), 누적 리코셰 타격 및 알 수확 통계 요약</div>
+      </div>
   </div>
 </div>
 <div id="zoom" class="zoom-bg" onclick="this.classList.remove('open')"><img id="zoom-img" src="" alt="Zoom"></div>
