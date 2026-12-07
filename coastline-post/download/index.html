@@ -1,79 +1,190 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>해안 우편정 (Coastline Post) v10.0 — Zestward OS v4.7.1 Windows 64-bit 설치파일 다운로드</title>
+<title>Coastline Post v11.0 Windows 64bit Installer Download</title>
 <style>
-  :root { --bg:#0f1115; --card:#162436; --lime:#c0f348; --gold:#ffd166; --aqua:#5cebd0; --txt:#f6fbff; --muted:#b0c9e0; }
-  * { box-sizing:border-box; }
-  body { margin:0; padding:24px 16px 48px; font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Segoe UI",sans-serif; background:radial-gradient(circle at 50% 0%,#1d4368 0%,var(--bg) 74%); color:var(--txt); line-height:1.55; }
-  .wrap { max-width:1120px; margin:0 auto; }
-  .notice { background:rgba(255,209,102,0.10); border:1px solid rgba(255,209,102,0.45); border-radius:12px; padding:12px 16px; font-size:13.5px; margin-bottom:22px; }
-  .hero { background:var(--card); border:1.5px solid rgba(192,243,72,0.42); border-radius:18px; padding:24px; margin-bottom:22px; box-shadow:0 14px 36px rgba(0,0,0,0.36); }
-  .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(192,243,72,0.16); color:var(--lime); border:1px solid rgba(192,243,72,0.42); margin-bottom:10px; }
-  h1 { margin:0 0 8px; font-size:26px; }
-  .sub { color:var(--muted); font-size:14px; margin-bottom:18px; }
-  .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:12px; font-weight:700; font-size:15px; text-decoration:none; }
-  .btn-primary { background:#e24737; color:#fff; border:1.5px solid var(--gold); }
-  .btn-secondary { background:rgba(92,235,208,0.14); color:var(--aqua); border:1.5px solid rgba(92,235,208,0.42); }
-  .meta-box { background:rgba(8,18,30,0.65); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px 14px; font-size:13px; color:var(--muted); word-break:break-all; }
-  .meta-box code { color:#ffe08a; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
-  .shot-main { width:100%; border-radius:12px; border:1px solid rgba(255,255,255,0.14); margin-top:16px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; }
-  .card { background:var(--card); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:12px; }
-  .card img { width:100%; border-radius:10px; display:block; }
-  .cap { font-size:13px; color:var(--muted); margin-top:8px; }
-  .cap b { color:#fff; }
+  :root {
+    --sky-top: #5cb4f2;
+    --sky-mid: #cbeeff;
+    --cream-bg: #f6fbfe;
+    --card: #fffdf6;
+    --border: #e8b858;
+    --coral: #e54e3a;
+    --ink: #1c3b57;
+    --sub: #3c5f7d;
+    --sea-pill: #e6f7f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 16px 56px;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 34%, var(--cream-bg) 100%);
+    color: var(--ink);
+    line-height: 1.58;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .notice {
+    background: #fff9e6;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 22px;
+    box-shadow: 0 8px 22px rgba(28, 59, 87, 0.08);
+  }
+  .hero {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 26px;
+    box-shadow: 0 16px 38px rgba(28, 59, 87, 0.14);
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--sea-pill);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    margin-bottom: 12px;
+  }
+  h1 { margin: 0 0 8px; font-size: 30px; color: var(--ink); }
+  .sub { color: var(--sub); font-size: 15px; margin-bottom: 20px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--coral);
+    color: #fffdf8;
+    border: 2px solid var(--border);
+    box-shadow: 0 6px 16px rgba(229, 78, 58, 0.28);
+  }
+  .btn-secondary {
+    background: var(--sea-pill);
+    color: var(--ink);
+    border: 2px solid var(--border);
+  }
+  .meta-box {
+    background: #f4f9fc;
+    border: 1.5px solid #cde2ee;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--sub);
+    word-break: break-all;
+  }
+  .meta-box code {
+    color: var(--ink);
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .shot-main {
+    width: 100%;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    margin-top: 18px;
+    display: block;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 10px 24px rgba(28, 59, 87, 0.10);
+  }
+  .card img { width: 100%; border-radius: 12px; display: block; }
+  .cap { font-size: 13.5px; color: var(--sub); margin-top: 10px; }
+  .cap b { color: var(--ink); display: block; margin-bottom: 3px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="notice">
-    <b style="color:#ffd166;">⚠️ [G-004 현재 프로토타입/보류 요소 선제 고지]</b><br>
-    본 빌드는 <b>Zestward Studio OS v4.7.1</b> 기준 공식 <code>Zestward STUDIO (V4-B)</code> 스플래시 인트로 · <code>Pretendard</code> 단일 폰트 · <code>260m</code> 5대 동화 해안 1:1 동기화 · 우편정 단일 배칭(<code>58 → 1</code>) · <code>G-011</code> 마이크로 모션(<code>Fly-to-Saver</code>, <code>Trailing Sunset Bar</code>, <code>+Time Preview</code>, <code>Overshoot</code>)을 모두 통합한 <b>v10.0 후보 빌드</b>입니다. 부두 주민 세밀 모션과 <code>Suno</code> 기항지별 다중 BGM 확장은 확정 승인 후 <code>EVOLVING</code> 단계 항목입니다.
+    <b>Release Scope Notice (v11.0 Candidate)</b><br>
+    Built on Godot 4.7.2 Native Forward+ at 2560x1440 (2K QHD) with 100% English UI, 5 Deck Mail Pouches, Submerged Tactical Bypass, Sky Hot Air Balloon 2x Jackpots, Today's Breeze daily shared course, Zen Cruise, 10 Sea Postmarks, and 5 Boat Paints. Multiport adaptive music stems and screenshot postcard export remain scheduled for post approval expansion.
   </div>
+
   <div class="hero">
-    <span class="badge">Zestward STUDIO · Windows 10 / 11 (64-bit) · Godot 4.7.2 Forward+ Native</span>
-    <h1>해안 우편정 (Coastline Post) v10.0 설치파일</h1>
-    <div class="sub">바탕화면·시작메뉴 바로가기 자동 생성 · 프로그램 제거(Uninstall) 지원 · 인게임 <code>[?] → 그래픽(자동/저사양 쾌적/동화 고화질)</code> 전환 및 구형 그래픽용 <code>Run_Compatibility_OpenGL3.bat</code> 동봉</div>
+    <span class="badge">Zestward STUDIO, Windows 10 and 11 (64bit), Godot 4.7.2 Vulkan Forward+ 2K</span>
+    <h1>Coastline Post v11.0 Windows Installer</h1>
+    <div class="sub">
+      Creates Desktop and Start Menu shortcuts with clean Uninstall support. Includes in game Graphics presets (Auto, Low Spec 60FPS, Lush 2K Diorama), Fullscreen toggle (F11), and <code>Run_Compatibility_OpenGL3.bat</code> fallback for legacy graphics drivers.
+    </div>
     <div class="cta-row">
-      <a class="btn btn-primary" href="./CoastlinePost_v10.0_Win64_Setup.exe" download>⬇️ Windows 설치파일 다운로드 (CoastlinePost_v10.0_Win64_Setup.exe · 35.7 MB)</a>
-      <a class="btn btn-secondary" href="../">🌐 브라우저 WebGL2 보조 프리뷰 열기</a>
-      <a class="btn btn-secondary" href="./CoastlinePost_v10.0_Win64_Setup.exe.sha256" download>🔐 SHA-256 체크섬</a>
+      <a class="btn btn-primary" href="./CoastlinePost_v11.0_Win64_Setup.exe" download>Download Windows Installer (CoastlinePost_v11.0_Win64_Setup.exe, 35.8 MB)</a>
+      <a class="btn btn-secondary" href="https://drive.google.com/file/d/1hV7N89rsf8Y9o7IqslTKLXkwm0HBsV5w/view" target="_blank" rel="noopener">Google Drive Mirror</a>
+      <a class="btn btn-secondary" href="../">Open Browser WebGL2 Preview</a>
+      <a class="btn btn-secondary" href="./CoastlinePost_v11.0_Win64_Setup.exe.sha256" download>SHA256 Checksum</a>
     </div>
     <div class="meta-box">
-      • <b>파일명:</b> <code>CoastlinePost_v10.0_Win64_Setup.exe</code> (37,458,105 bytes / 35.72 MiB)<br>
-      • <b>SHA-256:</b> <code>eeea199af418273ef97aa922ae4a4cb5178978bc100c3ab6e91f66d9c6525f45</code><br>
-      • <b>안내:</b> 미서명 인디 인스톨러이므로 Windows SmartScreen 창이 뜨면 <b>[추가 정보(More info)] → [실행(Run anyway)]</b>을 눌러 진행하세요 (관리자 권한 없이 <code>%LOCALAPPDATA%\Programs\Zestward\CoastlinePost</code>에 설치).
+      <b>Installer File:</b> <code>CoastlinePost_v11.0_Win64_Setup.exe</code> (37,502,350 bytes, 35.77 MiB)<br>
+      <b>SHA256:</b> <code>f5eae386c34be01e725a3789723ced847e5ff00e23fb9a68e512e0addbd8583b</code><br>
+      <b>Install Path:</b> Installs cleanly without administrator rights under <code>%LOCALAPPDATA%\Programs\Zestward\CoastlinePost</code>. If Windows SmartScreen appears on first launch, choose <b>More info</b> then <b>Run anyway</b>.
     </div>
-    <img class="shot-main" src="./shots/v100_02_lockon_fly_to_saver_ko.webp" alt="Coastline Post v10.0 Gameplay">
+    <img class="shot-main" src="./shots/v110_01_sunlit_harbor_2k.webp" alt="Coastline Post v11.0 Sunlit Harbor 2K">
   </div>
+
   <div class="grid">
     <div class="card">
-      <img src="./shots/v100_01_harbor_pretendard_ko.webp" alt="01 · 민들레 등대포구 (0m) — Pretendard 단일 폰트 & 우체부 강아지 조수">
-      <div class="cap"><b>01 · 민들레 등대포구 (0m) — Pretendard 단일 폰트 & 우체부 강아지 조수</b><br>OS 폴백 없이 광학 일치된 Pretendard-SemiBold 타이포그래피, >=44px 터치/패드 포커스 버튼, 거품 레이스 바다와 수중 바다거북.</div>
+      <img src="./shots/v110_02_jet_stream_5pouches_2k.webp" alt="Underwater Jet Stream and 5 Deck Mail Pouches">
+      <div class="cap">
+        <b>01. Underwater Coral Jet Streams and 5 Deck Pouches</b>
+        Dive beneath sunlit waves through glowing aqua Jet Streams to boost buoyancy, stack 5 plump Mail Pouches on deck, and aim the pearl trajectory arc.
+      </div>
     </div>
     <div class="card">
-      <img src="./shots/v100_02_lockon_fly_to_saver_ko.webp" alt="02 · G-011 실전 연출 — 새총 록온 +Time 예고 · Fly-to-Saver · 리본 투척 궤적 · 비눗방울 방어막">
-      <div class="cap"><b>02 · G-011 실전 연출 — 새총 록온 +Time 예고 · Fly-to-Saver · 리본 투척 궤적 · 비눗방울 방어막</b><br>잠수 록온 시 상단 황혼 게이지에 회복 예정 시간이 민트빛으로 예고되며, 배달된 편지/태양/점수 토큰이 베지어 곡선으로 HUD 카운터에 착탄(Overshoot)!</div>
+      <img src="./shots/v110_03_postburst_sky_balloon_2k.webp" alt="Full Deck Jackpot into Sky Balloon 2x Ring">
+      <div class="cap">
+        <b>02. Postburst Cascade and Sky Balloon 2x Jackpot</b>
+        Bypass low 1x rings underwater to hoard a full 5 Pouch deck, then breach high into pastel Hot Air Balloon 2x Rings for a 6 letter cascade.
+      </div>
     </div>
     <div class="card">
-      <img src="./shots/v100_03_baby_whale_windmill_260m_ko.webp" alt="03 · 꽃바람 풍차곶 (260m 1:1 동기화) — 아기 고래 물분수 & 3-별조개 가이드 아크">
-      <div class="cap"><b>03 · 꽃바람 풍차곶 (260m 1:1 동기화) — 아기 고래 물분수 & 3-별조개 가이드 아크</b><br>260m 기항지 배너와 130m×2 해안 바이옴이 1:1로 맞물리며, 아기 고래 물분수 점프대 위로 3연속 별조개 도-레-미 가이드 아크가 상공 특급 우체통을 안내.</div>
+      <img src="./shots/v110_04_windmill_baby_whale_2k.webp" alt="Blossom Windmill Cape and Baby Whale Spout">
+      <div class="cap">
+        <b>03. Blossom Windmill Cape (260m) and Baby Whale Spout</b>
+        Ride frothy Baby Whale water spouts past 3/4 sunlit pastel cottages, spinning lattice windmills, emerald sea turtles, and coral gardens.
+      </div>
     </div>
     <div class="card">
-      <img src="./shots/v100_04_lemon_train_520m_ko.webp" alt="04 · 레몬 기차다리 마을 (520m 1:1 동기화) — 3량 꼬마기차 & 물수제비 소포 체인">
-      <div class="cap"><b>04 · 레몬 기차다리 마을 (520m 1:1 동기화) — 3량 꼬마기차 & 물수제비 소포 체인</b><br>음수 스케일 법선 뒤집힘을 제거한 양방향 3량 꼬마기차 석조 철교와 수면 위에서 통통 튀어 오르는(Pickup Bounce) 방수 소포 3연속 회수.</div>
+      <img src="./shots/v110_05_terraced_train_viaduct_2k.webp" alt="Lemon Train Viaduct 520m and Royal Navy Paint">
+      <div class="cap">
+        <b>04. Lemon Train Viaduct (520m) and 3 Car Miniature Train</b>
+        Skim floating waterproof parcels beside a five arch limestone railway viaduct with a 3 car coastal train and Royal Navy boat paint.
+      </div>
     </div>
     <div class="card">
-      <img src="./shots/v100_05_sunset_postcard_seal_ko.webp" alt="05 · 별빛 등불포구 (1040m) & 항공우편 결과 엽서 — 우체국장 S등급 봉랍 인장 Overshoot">
-      <div class="cap"><b>05 · 별빛 등불포구 (1040m) & 항공우편 결과 엽서 — 우체국장 S등급 봉랍 인장 Overshoot</b><br>Backdrop Fade + 중앙 Scale In + 수치 Count-up(195ms 완결) + 우체국장 봉랍 인장 탄성 날인 및 재클릭 즉시 완료(Skip-to-End).</div>
+      <img src="./shots/v110_06_sunset_postcard_sp_seal_2k.webp" alt="Sunset Airmail Postcard and S+ Grand Postmaster Seal">
+      <div class="cap">
+        <b>05. Sunset Dispatch Postcard and S+ Wax Seal</b>
+        Warm airmail summary card with C through S+ Postmaster wax seals, next stamp progress bar, and instant Sail Again flow.
+      </div>
     </div>
     <div class="card">
-      <img src="./shots/v100_06_harbor_en_blossom_trim.webp" alt="06 · 글로벌 영문(EN) Dual-Native — 벚꽃 피크닉(Cherry Blossom) 단장 & 황동 명예 날개">
-      <div class="cap"><b>06 · 글로벌 영문(EN) Dual-Native — 벚꽃 피크닉(Cherry Blossom) 단장 & 황동 명예 날개</b><br>우표 수집으로 해금한 벚꽃 단장 트림(강아지 모자·스카프·조타실 줄무늬 어닝)과 선실 황동 명예 날개 장착 화면.</div>
+      <img src="./shots/v110_07_10stamps_album_2k.webp" alt="10 Sea Postmarks Album">
+      <div class="cap">
+        <b>06. Sea Postmark Album (10 Stamps and 5 Boat Paints)</b>
+        Collect 10 coastal postmarks across Mail Voyage, Today's Breeze, and Zen Cruise to unlock 5 Boat Paints and Brass Cabin Wings.
+      </div>
     </div>
   </div>
 </div>
