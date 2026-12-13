@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Beast Ricochet v3.0.0 — 탈프로토타입 상용 UI 시안 3안 (Before vs After)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --coral: #fb7185;
+      --sky: #38bdf8;
+      --mint: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 14px 64px;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #172554 0%, #1e293b 100%);
+      border: 1px solid #3b82f644;
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(20px, 4.5vw, 28px); letter-spacing: -0.02em; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .notice {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f59e0b18;
+      border: 1px solid #f59e0b55;
+      color: #fde68a;
+      font-size: 12.5px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    section { margin-bottom: 32px; }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      max-width: 820px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.rec { border-color: #f59e0b; box-shadow: 0 0 0 1px #f59e0b55; }
+    .card.before { border-color: #ef444488; }
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px 8px;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .b-before { background: #ef444428; color: #fca5a5; border: 1px solid #ef444466; }
+    .b-rec { background: #f59e0b30; color: #fcd34d; border: 1px solid #f59e0b88; }
+    .b-opt { background: #38bdf824; color: #7dd3fc; border: 1px solid #38bdf866; }
+    .tap-hint { font-size: 11px; color: var(--muted); }
+    .img-box {
+      background: #020617;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .img-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cap {
+      padding: 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      border-top: 1px solid var(--border);
+    }
+    .cap strong { color: #fff; display: block; margin-bottom: 4px; font-size: 14px; }
+    .hidden { display: none; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #e2e8f0;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    .close-btn {
+      background: #ef4444;
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Beast Ricochet v3.0.0 — 탈프로토타입 상용 UI 시안 3안</h1>
+      <p class="sub">현재 v2.0.0 프로토타입 UI(Before)와 구글 플레이 상용급 UI 리디자인 시안(After A / B / C) 1:1 비교 · 이미지를 탭하면 전체화면 확대됩니다.</p>
+      <div class="notice">
+        [G-004 · G-006 고지] 아래 After 이미지는 Godot 구현 전 UI 스타일·물성·배치 방향을 확정하기 위한 시각 시안입니다. 시안 일부에 자동 표기된 기호(-, &amp;, ·, →)는 실제 Godot 구현 시 G-014 규칙에 따라 100% 제거하고 3D 화살표 아이콘·공백·배지로 대체합니다.
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('all', this)">전체 보기 (8장)</button>
+      <button class="tab-btn" onclick="showTab('sec-hud', this)">1. 전투 HUD (Before + A/B/C)</button>
+      <button class="tab-btn" onclick="showTab('sec-title', this)">2. 타이틀 로비 (Before vs A)</button>
+      <button class="tab-btn" onclick="showTab('sec-hatchery', this)">3. 부화장 모달 (Before vs A)</button>
+    </div>
+
+    <section id="sec-hud">
+      <h2>1. 전투 HUD — 현재(Before) vs 상용 UI 시안 3안</h2>
+      <div class="grid-4">
+        <article class="card before">
+          <div class="badge-row"><span class="badge b-before">BEFORE · 현재 v2.0.0</span><span class="tap-hint">탭하여 확대</span></div>
+          <div class="img-box" onclick="openZoom(this)"><img src="./img/before_hud.webp" alt="현재 v2.0.0 전투 HUD" /></div>
+          <div class="cap">
+            <strong>개발자 프로토타입 UI (현재)</strong>
+            StyleBoxFlat 평면 파란 사각형, 3중 원 코드 벡터 PULSE 아이콘, 3조각으로 뚝뚝 끊긴 하단 도크.
+          </div>
+        </article>
+
+        <article class="card rec">
+          <div class="badge-row"><span class="badge b-rec">시안 A · 추천 1순위</span><span class="tap-hint">탭하여 확대</span></div>
+          <div class="img-box" onclick="openZoom(this)"><img src="./img/cand_a_hud.webp" alt="시안 A 3D 토이 아케이드 HUD" /></div>
+          <div class="cap">
+            <strong>3D 토이 아케이드 &amp; 골드 크레스트</strong>
+            Brawl Stars / Squad Busters 문법. 3D 골드 보스 문장, 상단 돌파 피규어 카드, 3D 번개 돔 PULSE 버튼, 일체형 하단 콘솔.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="badge-row"><span class="badge b-opt">시안 B · 프리미엄 테이블탑</span><span class="tap-hint">탭하여 확대</span></div>
+          <div class="img-box" onclick="openZoom(this)"><img src="./img/cand_b_hud.webp" alt="시안 B 테이블탑 핀볼 캐비닛 HUD" /></div>
+          <div class="cap">
+            <strong>상아 대리석·원목·샴페인골드 캐비닛</strong>
+            Mario Party / Royal Match 문법. 경기장 돌프레임과 일체화된 상단 아치·오목 슬롯·물리 핀볼 돔 버튼. 유료 소장품 감성.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="badge-row"><span class="badge b-opt">시안 C · 하이퍼 팝 스포츠</span><span class="tap-hint">탭하여 확대</span></div>
+          <div class="img-box" onclick="openZoom(this)"><img src="./img/cand_c_hud.webp" alt="시안 C 사선 스포츠 아케이드 HUD" /></div>
+          <div class="cap">
+            <strong>-5° 사선 아케이드 스포츠 중계 UI</strong>
+            World Flipper / Sonic Rumble 문법. 사선 체브론 스테이지 바, 사다리꼴 원소 카드, 폭발형 스타버스트 PULSE 패드.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sec-title">
+      <h2>2. 타이틀 &amp; 홈 로비 — 현재(Before) vs 시안 A 개편</h2>
+      <div class="grid-2">
+        <article class="card before">
+          <div class="badge-row"><span class="badge b-before">BEFORE · 현재 v2.0.0</span><span class="tap-hint">탭하여 확대</span></div>
+          <div class="img-box" onclick="openZoom(this)"><img src="./img/before_title.webp" alt="현재 v2.0.0 타이틀 화면" /></div>
+          <div class="cap">
+            <strong>HTML 푸터형 남색 박스 (현재)</strong>
+            멋진 3D 디오라마 하단을 거대한 평면 남색 사각형이 가리고 얇은 PLAY 바와 작은 알약 4개가 갇혀 있음.
+          </div>
+        </article>
+
+        <article class="card rec">
+          <div class="badge-row"><span class="badge b-rec">AFTER · 시안 A 로비</span><span class="tap-hint">탭하여 확대</span></div>
+          <div class="img-box" onclick="openZoom(this)"><img src="./img/cand_a_title.webp" alt="시안 A 타이틀 홈 로비" /></div>
+          <div class="cap">
+            <strong>개방형 3D 조형 로비 (박스 제거)</strong>
+            외곽 박스 전면 삭제. 디오라마 위 입체 그림자로 떠 있는 대형 3D PLAY 버튼 + 메타 코인 + SQUAD / CAMP / CODEX / DAILY 독립 배지.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sec-hatchery">
+      <h2>3. 부화장(업그레이드) 모달 — 현재(Before) vs 시안 A 개편</h2>
+      <div class="grid-2">
+        <article class="card before">
+          <div class="badge-row"><span class="badge b-before">BEFORE · 현재 v2.0.0</span><span class="tap-hint">탭하여 확대</span></div>
+          <div class="img-box" onclick="openZoom(this)"><img src="./img/before_hatchery.webp" alt="현재 v2.0.0 부화장 모달" /></div>
+          <div class="cap">
+            <strong>4중 중첩 박스 + TAP 바 8회 도배 (현재)</strong>
+            하늘→크림→흰색→주황 4겹 둥근 사각형과 8번 반복되는 넓적한 TAP 소시지 바, 빈 하늘색 헤더.
+          </div>
+        </article>
+
+        <article class="card rec">
+          <div class="badge-row"><span class="badge b-rec">AFTER · 시안 A 부화장</span><span class="tap-hint">탭하여 확대</span></div>
+          <div class="img-box" onclick="openZoom(this)"><img src="./img/cand_a_hatchery.webp" alt="시안 A 부화장 모달" /></div>
+          <div class="cap">
+            <strong>리본 배너 + 원소 포일 카드 + 유물 단상</strong>
+            상단 프레임 돌파 3D 레드·골드 리본, 중복 TAP 바 제거(카드 자체 터치), 골든 피스트 배너, 유물 단상 카드, 하단 돌파 에메랄드 버튼.
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeZoom()">
+    <img id="zoomImg" src="" alt="" />
+    <div class="lightbox-bar">
+      <span id="zoomCap"></span>
+      <button class="close-btn" onclick="closeZoom()">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    function showTab(target, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['sec-hud', 'sec-title', 'sec-hatchery'].forEach(id => {
+        const el = document.getElementById(id);
+        if (target === 'all' || target === id) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+    }
+    function openZoom(box) {
+      const img = box.querySelector('img');
+      const card = box.closest('.card');
+      const title = card.querySelector('.cap strong')?.textContent || img.alt;
+      document.getElementById('zoomImg').src = img.src;
+      document.getElementById('zoomCap').textContent = title;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeZoom() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
