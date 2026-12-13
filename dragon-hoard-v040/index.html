@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragon Hoard v0.4.0 (M6-C) P0 실기 보고서</title>
+<style>
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Segoe UI",sans-serif; background:#1c1411; color:#f7ecd8; line-height:1.55; }
+  .wrap { max-width:1180px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { margin:0 0 8px; font-size:26px; color:#ffd77a; }
+  h2 { margin:32px 0 12px; font-size:19px; color:#f5c547; border-bottom:1px solid #4a3428; padding-bottom:6px; }
+  .note { background:#2a1d17; border:1px solid #5c3f2e; border-radius:12px; padding:14px 16px; font-size:14px; color:#eadac0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+  .card { margin:0; background:#261a15; border:1px solid #4c3529; border-radius:12px; overflow:hidden; cursor:zoom-in; transition:transform .12s; }
+  .card:hover { transform:translateY(-2px); border-color:#d89c42; }
+  .card img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
+  .card figcaption { padding:10px 12px; font-size:13px; color:#f1e4cd; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; background:#261a15; border-radius:10px; overflow:hidden; }
+  th, td { padding:10px 12px; border-bottom:1px solid #3f2b22; text-align:left; }
+  th { background:#35221a; color:#ffd77a; }
+  .btn { display:inline-block; margin-top:12px; padding:10px 18px; background:#c93d2b; color:#fff6e2; text-decoration:none; border-radius:8px; font-weight:600; }
+  #box { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; flex-direction:column; align-items:center; justify-content:center; padding:16px; z-index:99; }
+  #box img { max-width:96vw; max-height:84vh; border-radius:8px; }
+  #box p { color:#f7ecd8; margin:12px 0 0; font-size:15px; text-align:center; }
+</style></head><body><div class="wrap">
+  <h1>Dragon Hoard v0.4.0 (M6-C) P0 전량 일괄 대개편 실기 보고서</h1>
+  <div class="note">
+    <strong>평가 대상 (G-004):</strong> 치명 버그 6건 수정, 전투 더미 열람·용 버프·적 상태/도망 카운트다운·상점/보상 덱 보기·스크롤, 저주 미끼·녹이기 아키타입 정상화 &amp; 20종 개별 강화, 신규 고유 보스 2종·정예 2종·용사 2페이즈 각성, 300회 봇 승률 <strong>25.7%</strong>.<br>
+    <strong>보류 범위 (P1/Alpha):</strong> 배경 BGM(Suno 미연동), 카드 65~75종·유물 28~30종·사건 15~20종 확장, 저장/이어하기, 설정, Esc/단축키, 영어 현지화.<br>
+    <a class="btn" href="https://drive.google.com/file/d/1HLBo8Cgj-wYxT0N7C-say_cR8n-VFkaE/view" target="_blank" rel="noopener">DragonHoard_v0.4.0_Win64_Setup.exe 다운로드 (97.17 MB)</a>
+  </div>
+  <h2>1. 네이티브 2K 실기 캡처 (클릭 시 확대)</h2>
+  <div class="grid">
+      <figure class="card" onclick="openBox('img/12_boss_bandit_king.webp', this.dataset.cap)" data-cap="밤 1 우두머리 도적단 두목 + 좌상단 용 버프 스트립 + 비용 0 민트 카드">
+        <img src="img/12_boss_bandit_king.webp" alt="밤 1 우두머리 도적단 두목 + 좌상단 용 버프 스트립 + 비용 0 민트 카드" loading="lazy"/>
+        <figcaption>밤 1 우두머리 도적단 두목 + 좌상단 용 버프 스트립 + 비용 0 민트 카드</figcaption>
+      </figure>
+      <figure class="card" onclick="openBox('img/13_elite_paladin_alchemist.webp', this.dataset.cap)" data-cap="밤 2 정예 성기사 & 연금술사 (복합 의도 공격 10 얼림 + 정예 태그)">
+        <img src="img/13_elite_paladin_alchemist.webp" alt="밤 2 정예 성기사 & 연금술사 (복합 의도 공격 10 얼림 + 정예 태그)" loading="lazy"/>
+        <figcaption>밤 2 정예 성기사 & 연금술사 (복합 의도 공격 10 얼림 + 정예 태그)</figcaption>
+      </figure>
+      <figure class="card" onclick="openBox('img/14_boss_archmage.webp', this.dataset.cap)" data-cap="밤 2 우두머리 왕실 대마법사 (공격 10 얼림 + 우두머리 태그)">
+        <img src="img/14_boss_archmage.webp" alt="밤 2 우두머리 왕실 대마법사 (공격 10 얼림 + 우두머리 태그)" loading="lazy"/>
+        <figcaption>밤 2 우두머리 왕실 대마법사 (공격 10 얼림 + 우두머리 태그)</figcaption>
+      </figure>
+      <figure class="card" onclick="openBox('img/16_boss_hero_phase2.webp', this.dataset.cap)" data-cap="밤 3 최종 보스 전설의 용사 2페이즈 각성 (각성 힘 +3, 방어 14, 공격 17)">
+        <img src="img/16_boss_hero_phase2.webp" alt="밤 3 최종 보스 전설의 용사 2페이즈 각성 (각성 힘 +3, 방어 14, 공격 17)" loading="lazy"/>
+        <figcaption>밤 3 최종 보스 전설의 용사 2페이즈 각성 (각성 힘 +3, 방어 14, 공격 17)</figcaption>
+      </figure>
+      <figure class="card" onclick="openBox('img/04b_hoard_pile_modal.webp', this.dataset.cap)" data-cap="전투 중 보물더미 클릭 열람 (맨 위 도둑 표적 / 맨 아래 드워프)">
+        <img src="img/04b_hoard_pile_modal.webp" alt="전투 중 보물더미 클릭 열람 (맨 위 도둑 표적 / 맨 아래 드워프)" loading="lazy"/>
+        <figcaption>전투 중 보물더미 클릭 열람 (맨 위 도둑 표적 / 맨 아래 드워프)</figcaption>
+      </figure>
+      <figure class="card" onclick="openBox('img/08_deck.webp', this.dataset.cap)" data-cap="22장 덱 ScrollContainer + 신규 카드 4종 (불씨 주조, 저주 미끼 주머니 등)">
+        <img src="img/08_deck.webp" alt="22장 덱 ScrollContainer + 신규 카드 4종 (불씨 주조, 저주 미끼 주머니 등)" loading="lazy"/>
+        <figcaption>22장 덱 ScrollContainer + 신규 카드 4종 (불씨 주조, 저주 미끼 주머니 등)</figcaption>
+      </figure>
+      <figure class="card" onclick="openBox('img/08c_goblin_shop.webp', this.dataset.cap)" data-cap="고블린 상점 우상단 덱 보기 버튼 + 리워크 카드">
+        <img src="img/08c_goblin_shop.webp" alt="고블린 상점 우상단 덱 보기 버튼 + 리워크 카드" loading="lazy"/>
+        <figcaption>고블린 상점 우상단 덱 보기 버튼 + 리워크 카드</figcaption>
+      </figure>
+      <figure class="card" onclick="openBox('img/06_reward.webp', this.dataset.cap)" data-cap="보상 화면 우상단 덱 보기 버튼">
+        <img src="img/06_reward.webp" alt="보상 화면 우상단 덱 보기 버튼" loading="lazy"/>
+        <figcaption>보상 화면 우상단 덱 보기 버튼</figcaption>
+      </figure>
+      <figure class="card" onclick="openBox('img/07_hub_wave3_elite.webp', this.dataset.cap)" data-cap="거점 허브 3공세 정예 침입 예고 (연금술사 신규 초상)">
+        <img src="img/07_hub_wave3_elite.webp" alt="거점 허브 3공세 정예 침입 예고 (연금술사 신규 초상)" loading="lazy"/>
+        <figcaption>거점 허브 3공세 정예 침입 예고 (연금술사 신규 초상)</figcaption>
+      </figure></div>
+  <h2>2. 300회 자동 런 밸런스 실측</h2>
+  <table>
+    <tr><th>지표</th><th>v0.3.1 (100회)</th><th>v0.4.0 (300회 실측)</th></tr>
+    <tr><td>그리디 봇 최종 승률</td><td>58.0%</td><td><strong>25.7%</strong> (목표 18~28%)</td></tr>
+    <tr><td>밤별 사망 분포 (밤 1 / 2 / 3)</td><td>역전 편중</td><td><strong>10 / 41 / 172</strong> (완벽 단조 증가)</td></tr>
+    <tr><td>보스 승률 (밤 1 / 2 / 3)</td><td>100% / 97% / 65%</td><td><strong>97% / 88% / 38%</strong></td></tr>
+    <tr><td>자동 테스트 &amp; 게이트</td><td>—</td><td>core_rules 39/39 · sfx 31/31 · view_fixes 0 fail · G-014 0 hit · gate 0 error</td></tr>
+  </table>
+</div>
+<div id="box" onclick="this.style.display='none'"><img id="bimg" src=""/><p id="bcap"></p></div>
+<script>function openBox(src,cap){document.getElementById('bimg').src=src;document.getElementById('bcap').textContent=cap;document.getElementById('box').style.display='flex';}</script>
+</body></html>
